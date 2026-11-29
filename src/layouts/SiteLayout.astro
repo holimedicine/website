@@ -147,6 +147,9 @@ const { title, description, navOverlay = false, canonicalPath, image, type, noin
     if (prefersReduced) {
       revealEls.forEach((el) => el.classList.add('reveal-visible'));
     } else {
+      // A fractional threshold is a share of the observed element, not of the
+      // viewport: a grid taller than ~6.7 viewports can never reach 15% and
+      // would stay at `opacity: 0` forever on phones (one-column card grids).
       const obs = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -156,7 +159,7 @@ const { title, description, navOverlay = false, canonicalPath, image, type, noin
             }
           });
         },
-        { threshold: 0.15 }
+        { threshold: 0, rootMargin: '0px 0px -10% 0px' }
       );
       revealEls.forEach((el) => obs.observe(el));
     }
