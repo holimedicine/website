@@ -3,13 +3,20 @@ interface Props {
   eyebrow: string;
   title: string;
   lead?: string;
+  /** Pull the first content block closer to the header (e.g. a lead-in card). */
+  compact?: boolean;
 }
 
-const { eyebrow, title, lead } = Astro.props;
+const { eyebrow, title, lead, compact = false } = Astro.props;
 const hasAside = Astro.slots.has('aside');
 ---
 
-<header class:list={['page-header', { 'page-header-with-aside': hasAside }]}>
+<header
+  class:list={[
+    'page-header',
+    { 'page-header-with-aside': hasAside, 'page-header-compact': compact },
+  ]}
+>
   <div class="site-container page-header-inner">
     <div class="page-header-body">
       <p class="eyebrow">{eyebrow}</p>

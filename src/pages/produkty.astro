@@ -83,9 +83,10 @@ const productDialogs = await Promise.all(
     eyebrow={page.eyebrow}
     title={page.heading}
     lead={page.lead || undefined}
+    compact
   />
 
-  <section class="section site-container prod-page">
+  <section class="section site-container page-body-tight">
     {page.intro && (
       <div class="prod-intro reveal">
         <p>

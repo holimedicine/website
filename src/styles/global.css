@@ -430,6 +430,9 @@
   .page-header .lead {
     @apply mt-[18px] max-w-[560px] text-[1.02rem];
   }
+  .page-header-compact {
+    @apply pb-8;
+  }
   .page-header-inner {
     @apply grid;
   }
@@ -457,6 +460,10 @@
      section after it starts noticeably closer than the default section padding. */
   .hero + .section {
     padding-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  /* Pairs with a `compact` PageHeader so the first block sits right under it. */
+  .page-body-tight {
+    @apply pt-2;
   }
   .section-head {
     @apply mb-11 max-w-[640px];
@@ -1389,9 +1396,6 @@
   }
 
   /* PRODUCT RECOMMENDATIONS */
-  .prod-page {
-    @apply pt-8;
-  }
   .prod-section {
     @apply mb-12;
   }
