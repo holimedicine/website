@@ -465,6 +465,10 @@
   .page-body-tight {
     @apply pt-2;
   }
+  /* Raises a section heading closer to the divider above it. */
+  .section-tight {
+    @apply pt-10;
+  }
   .section-head {
     @apply mb-11 max-w-[640px];
   }
