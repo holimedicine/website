@@ -21,9 +21,14 @@ const page = pageEntry.data;
   title="Baza wiedzy o zdrowiu — sekcje i artykuły | Holimedicine"
   description="Materiały edukacyjne o zdrowiu: styl życia, żywienie, suplementy, zdrowie według układów i przegląd tego, co mówi nauka — Holimedicine."
 >
-  <PageHeader eyebrow={page.eyebrow} title={page.title} lead={page.lead || undefined} />
+  <PageHeader
+    eyebrow={page.eyebrow}
+    title={page.title}
+    lead={page.lead || undefined}
+    compact
+  />
 
-  <section class="section site-container">
+  <section class="section site-container page-body-tight">
     <div class="kb-hub-top reveal">
       <a class="kb-text-link" href={withBase('/edukacja/')}>{page.allArticlesLabel} →</a>
     </div>

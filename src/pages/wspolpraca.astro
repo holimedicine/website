@@ -25,7 +25,12 @@ const partnersHref = withBase('/wspolpraca/partnerzy/');
   title="Współpraca — warsztaty i projekty o zdrowiu | Holimedicine"
   description="Współpraca z firmami, specjalistami, mediami i markami: warsztaty, wykłady, konsultacje i wspólne projekty o zdrowiu."
 >
-  <PageHeader eyebrow={content.eyebrow} title={content.heading} lead={content.lead}>
+  <PageHeader
+    eyebrow={content.eyebrow}
+    title={content.heading}
+    lead={content.lead}
+    compact
+  >
     <a
       slot="aside"
       href={partnersHref}
@@ -50,7 +55,7 @@ const partnersHref = withBase('/wspolpraca/partnerzy/');
     </a>
   </PageHeader>
 
-  <section class="section site-container">
+  <section class="section site-container page-body-tight">
     <h2 class="sub-title">{content.areasHeading}</h2>
     <div class="collab-grid reveal">
       {areas.map((area) => (
