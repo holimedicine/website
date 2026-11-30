@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-11-27
+- Amended: 2026-11-30 — topic sections group article cards under topic headings on one section page
 
 ## Context
 
@@ -68,3 +69,18 @@ taxonomy also has to be editable in Keystatic without code changes.
 - Content-driven E2E tests read sections, topics and articles from
   `src/content/**`; changing CMS copy does not require touching tests
   (ADR 0013).
+
+## Amendment (2026-11-30)
+
+The section page for a topic section first rendered one card per topic, so
+reaching an article took two clicks and the cards read as tiles inside the
+section tile. The "Zdrowie według układów" page now renders every topic as a
+heading (`.kb-topic-section` with `.kb-topic-title` and `.kb-topic-summary`)
+followed by that topic's article grid (`.kb-grid`, three cards per row on
+desktop). Reading the whole section happens on one page; article cards link
+straight to article pages.
+
+Topic pages at `/baza-wiedzy/<sekcja>/<temat>/` still exist and are reachable
+from article breadcrumbs, but the section page no longer links to them. The
+topic card component and its styles were removed. Draft articles remain
+non-clickable "Wkrótce" cards inside their topic group.

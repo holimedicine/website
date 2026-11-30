@@ -44,7 +44,7 @@ test('a flat section lists its articles in order and marks drafts', async ({ pag
   }
 });
 
-test('the health-by-systems section lists every topic', async ({ page }) => {
+test('the health-by-systems section groups articles under topic headings', async ({ page }) => {
   const section = sections.find((candidate) => candidate.slug === 'uklady');
   expect(section).toBeTruthy();
   if (!section) return;
@@ -53,17 +53,38 @@ test('the health-by-systems section lists every topic', async ({ page }) => {
 
   await page.goto(`baza-wiedzy/${section.slug}/`);
 
-  const cards = page.locator('.kb-topic-card');
-  await expect(cards).toHaveCount(sectionTopics.length);
-  await expect(cards.locator('.kb-topic-card-title')).toHaveText(
+  const groups = page.locator('.kb-topic-section');
+  await expect(groups).toHaveCount(sectionTopics.length);
+  await expect(groups.locator('.kb-topic-title')).toHaveText(
     sectionTopics.map((topic) => topic.title)
   );
 
   for (const [index, topic] of sectionTopics.entries()) {
-    await expect(cards.nth(index)).toHaveAttribute(
-      'href',
-      `/baza-wiedzy/${section.slug}/${topic.slug}/`
+    const topicEntries = articles
+      .filter((article) => article.topic === topic.slug)
+      .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'pl'));
+    const group = groups.nth(index);
+
+    if (topicEntries.length === 0) {
+      await expect(group.locator('.kb-topic-empty')).toContainText('w przygotowaniu');
+      continue;
+    }
+
+    const cards = group.locator('.kb-card');
+    await expect(cards).toHaveCount(topicEntries.length);
+    await expect(cards.locator('h3')).toHaveText(
+      topicEntries.map((entry) => entry.title)
     );
+
+    for (const [cardIndex, entry] of topicEntries.entries()) {
+      const card = cards.nth(cardIndex);
+      if (entry.status === 'draft') {
+        await expect(card.locator('.kb-card-soon')).toHaveText('Wkrótce');
+        await expect(card).not.toHaveAttribute('href', /.+/);
+      } else {
+        await expect(card).toHaveAttribute('href', articleHref(entry));
+      }
+    }
   }
 });
 

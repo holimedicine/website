@@ -1197,29 +1197,23 @@
   .kb-card-draft h3 {
     @apply text-text-muted;
   }
-  .kb-topic-grid {
-    @apply grid grid-cols-3 gap-6;
+  .kb-topic-sections {
+    @apply flex flex-col gap-12;
   }
-  .kb-topic-card {
-    @apply flex flex-col rounded-2xl border border-line bg-bg-card px-[22px] py-6 text-text-primary no-underline transition duration-300;
-    box-shadow: 0 12px 30px rgba(27, 58, 75, 0.05);
+  .kb-topic-section {
+    @apply flex flex-col gap-5;
   }
-  .kb-topic-card:hover,
-  .kb-topic-card:focus-visible {
-    @apply border-accent-soft;
-    transform: translateY(-2px);
+  .kb-topic-head {
+    @apply flex flex-col gap-2;
   }
-  .kb-topic-card:focus-visible {
-    outline-offset: -3px;
+  .kb-topic-title {
+    @apply m-0 font-display text-[1.35rem] font-semibold text-text-primary;
   }
-  .kb-topic-card-title {
-    @apply font-display text-[1.1rem] font-semibold text-text-primary;
+  .kb-topic-summary {
+    @apply m-0 max-w-[720px] text-[0.92rem] text-text-muted;
   }
-  .kb-topic-card-summary {
-    @apply mb-5 mt-2.5 text-[0.88rem] text-text-muted;
-  }
-  .kb-topic-card-count {
-    @apply mt-auto text-[0.72rem] uppercase tracking-[0.08em] text-accent-strong;
+  .kb-topic-empty {
+    @apply m-0 text-[0.9rem] text-text-muted;
   }
   .kb-empty {
     @apply rounded-xl border border-dashed border-line px-4 py-5 text-[0.9rem] text-text-muted;
@@ -1242,7 +1236,7 @@
     @apply text-[0.96rem];
   }
   .kb-article-group {
-    @apply mb-12;
+    @apply mb-12 mt-12;
   }
   .kb-article-group .sub-title {
     @apply mb-5;
@@ -1260,15 +1254,16 @@
     @apply text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-accent-strong underline-offset-4 hover:underline;
   }
   @media (max-width: 1000px) {
-    .kb-grid,
-    .kb-topic-grid {
+    .kb-grid {
       @apply grid-cols-2;
     }
   }
   @media (max-width: 760px) {
-    .kb-grid,
-    .kb-topic-grid {
+    .kb-grid {
       @apply grid-cols-1;
+    }
+    .kb-topic-sections {
+      @apply gap-10;
     }
     .kb-hub-top {
       @apply justify-start;
@@ -1277,10 +1272,7 @@
   @media (prefers-reduced-motion: reduce) {
     .kb-card,
     .kb-card:hover,
-    .kb-card:focus-visible,
-    .kb-topic-card,
-    .kb-topic-card:hover,
-    .kb-topic-card:focus-visible {
+    .kb-card:focus-visible {
       @apply transition-none;
       transform: none;
     }

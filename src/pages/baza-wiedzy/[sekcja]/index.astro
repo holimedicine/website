@@ -3,7 +3,6 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ArticleCard from '../../../components/ArticleCard.astro';
-import TopicCard from '../../../components/TopicCard.astro';
 import {
   articleHref,
   articlesForTopic,
@@ -12,7 +11,6 @@ import {
   isPublished,
   loadKnowledgeBase,
   sectionNumber,
-  topicHref,
   topicsForSection,
 } from '../../../utils/knowledge';
 import { withBase } from '../../../utils/url';
@@ -39,9 +37,9 @@ const sectionIndex = sections.findIndex((candidate) => candidate.id === section.
 const sectionTopics = topicsForSection(topics, section.id);
 const isTopicSection = sectionTopics.length > 0;
 const flatArticles = flatArticlesForSection(articles, section.id);
-const topicCards = sectionTopics.map((topic) => ({
+const topicGroups = sectionTopics.map((topic) => ({
   topic,
-  count: articlesForTopic(articles, topic.id).filter(isPublished).length,
+  articles: articlesForTopic(articles, topic.id),
 }));
 
 const breadcrumbs = [
@@ -65,14 +63,43 @@ const breadcrumbs = [
 
     {
       isTopicSection && (
-        <div class="kb-topic-grid reveal">
-          {topicCards.map(({ topic, count }) => (
-            <TopicCard
-              title={topic.data.title}
-              summary={topic.data.summary || undefined}
-              href={topicHref(section.id, topic.id)}
-              count={count}
-            />
+        <div class="kb-topic-sections reveal">
+          {topicGroups.map(({ topic, articles: topicArticles }) => (
+            <section
+              class="kb-topic-section"
+              aria-labelledby={`temat-${topic.id}`}
+              data-topic={topic.id}
+            >
+              <div class="kb-topic-head">
+                <h2 class="kb-topic-title" id={`temat-${topic.id}`}>
+                  {topic.data.title}
+                </h2>
+                {topic.data.summary && (
+                  <p class="kb-topic-summary">{topic.data.summary}</p>
+                )}
+              </div>
+              {topicArticles.length > 0 ? (
+                <div class="kb-grid">
+                  {topicArticles.map((article) => {
+                    const published = isPublished(article);
+                    return (
+                      <ArticleCard
+                        title={article.data.title}
+                        teaser={article.data.teaser}
+                        status={article.data.status}
+                        href={
+                          published
+                            ? articleHref(section.id, topic.id, article.id)
+                            : undefined
+                        }
+                      />
+                    );
+                  })}
+                </div>
+              ) : (
+                <p class="kb-topic-empty">Materiały w przygotowaniu.</p>
+              )}
+            </section>
           ))}
         </div>
       )

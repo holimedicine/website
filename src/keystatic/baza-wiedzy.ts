@@ -80,7 +80,7 @@ export const tematyBazyWiedzy = collection({
     order: orderField('Kolejność tematu', 'Im mniejsza liczba, tym wcześniej temat pojawia się na stronie sekcji.'),
     summary: fields.text({
       label: 'Krótki opis',
-      description: 'Widoczny na kafelku tematu i pod nagłówkiem strony tematu.',
+      description: 'Widoczny pod nagłówkiem tematu na stronie sekcji i na stronie tematu.',
       multiline: true,
     }),
   },
