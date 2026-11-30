@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-11-27
-- Amended: 2026-11-30 — topic sections group article cards under topic headings on one section page
+- Amended: 2026-11-30 — topic sections group article cards under topic headings and flow them in a responsive three/two/one-column grid
 
 ## Context
 
@@ -74,13 +74,19 @@ taxonomy also has to be editable in Keystatic without code changes.
 
 The section page for a topic section first rendered one card per topic, so
 reaching an article took two clicks and the cards read as tiles inside the
-section tile. The "Zdrowie według układów" page now renders every topic as a
-heading (`.kb-topic-section` with `.kb-topic-title` and `.kb-topic-summary`)
-followed by that topic's article grid (`.kb-grid`, three cards per row on
-desktop). Reading the whole section happens on one page; article cards link
-straight to article pages.
+section tile. The "Zdrowie według układów" page now renders populated topics as
+blocks (`.kb-topic-section`) with a heading and summary above their article
+cards. The blocks flow in a responsive grid: three columns on wide screens, two
+at `761px` and one on phones.
+
+A topic with several articles spans as many columns as it has cards (up to
+three), and its article grid uses the same column count, so single-card topics
+sit side by side while a three-card topic takes a full row. Topics without
+articles are not rendered as empty blocks; they are listed in a compact
+"W przygotowaniu" line below the grid. Reading the whole section happens on one
+page; article cards link straight to article pages.
 
 Topic pages at `/baza-wiedzy/<sekcja>/<temat>/` still exist and are reachable
 from article breadcrumbs, but the section page no longer links to them. The
 topic card component and its styles were removed. Draft articles remain
-non-clickable "Wkrótce" cards inside their topic group.
+non-clickable "Wkrótce" cards inside their topic block.

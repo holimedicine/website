@@ -50,25 +50,26 @@ test('the health-by-systems section groups articles under topic headings', async
   if (!section) return;
 
   const sectionTopics = topics.filter((topic) => topic.section === section.slug);
+  const populatedTopics = sectionTopics.filter((topic) =>
+    articles.some((article) => article.topic === topic.slug)
+  );
+  const emptyTopics = sectionTopics.filter(
+    (topic) => !articles.some((article) => article.topic === topic.slug)
+  );
 
   await page.goto(`baza-wiedzy/${section.slug}/`);
 
   const groups = page.locator('.kb-topic-section');
-  await expect(groups).toHaveCount(sectionTopics.length);
+  await expect(groups).toHaveCount(populatedTopics.length);
   await expect(groups.locator('.kb-topic-title')).toHaveText(
-    sectionTopics.map((topic) => topic.title)
+    populatedTopics.map((topic) => topic.title)
   );
 
-  for (const [index, topic] of sectionTopics.entries()) {
+  for (const [index, topic] of populatedTopics.entries()) {
     const topicEntries = articles
       .filter((article) => article.topic === topic.slug)
       .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'pl'));
     const group = groups.nth(index);
-
-    if (topicEntries.length === 0) {
-      await expect(group.locator('.kb-topic-empty')).toContainText('w przygotowaniu');
-      continue;
-    }
 
     const cards = group.locator('.kb-card');
     await expect(cards).toHaveCount(topicEntries.length);
@@ -86,6 +87,33 @@ test('the health-by-systems section groups articles under topic headings', async
       }
     }
   }
+
+  if (emptyTopics.length > 0) {
+    await expect(page.locator('.kb-topic-pending')).toContainText(
+      emptyTopics.map((topic) => topic.title).join(', ')
+    );
+  }
+});
+
+test('the health-by-systems topics flow in three, two and one columns', async ({ page }) => {
+  const section = sections.find((candidate) => candidate.slug === 'uklady');
+  expect(section).toBeTruthy();
+  if (!section) return;
+
+  await page.goto(`baza-wiedzy/${section.slug}/`);
+
+  const grid = page.locator('.kb-topic-sections');
+  const columns = () =>
+    grid.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').length);
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect.poll(columns).toBe(3);
+
+  await page.setViewportSize({ width: 900, height: 900 });
+  await expect.poll(columns).toBe(2);
+
+  await page.setViewportSize({ width: 700, height: 900 });
+  await expect.poll(columns).toBe(1);
 });
 
 test('a topic page lists its articles', async ({ page }) => {

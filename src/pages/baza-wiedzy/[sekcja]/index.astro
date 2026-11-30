@@ -41,6 +41,12 @@ const topicGroups = sectionTopics.map((topic) => ({
   topic,
   articles: articlesForTopic(articles, topic.id),
 }));
+const populatedTopicGroups = topicGroups.filter(
+  (group) => group.articles.length > 0
+);
+const emptyTopics = topicGroups
+  .filter((group) => group.articles.length === 0)
+  .map((group) => group.topic.data.title);
 
 const breadcrumbs = [
   { label: 'Baza wiedzy', href: withBase('/baza-wiedzy/') },
@@ -62,23 +68,25 @@ const breadcrumbs = [
     <Breadcrumbs items={breadcrumbs} />
 
     {
-      isTopicSection && (
+      isTopicSection && populatedTopicGroups.length > 0 && (
         <div class="kb-topic-sections reveal">
-          {topicGroups.map(({ topic, articles: topicArticles }) => (
-            <section
-              class="kb-topic-section"
-              aria-labelledby={`temat-${topic.id}`}
-              data-topic={topic.id}
-            >
-              <div class="kb-topic-head">
-                <h2 class="kb-topic-title" id={`temat-${topic.id}`}>
-                  {topic.data.title}
-                </h2>
-                {topic.data.summary && (
-                  <p class="kb-topic-summary">{topic.data.summary}</p>
-                )}
-              </div>
-              {topicArticles.length > 0 ? (
+          {populatedTopicGroups.map(({ topic, articles: topicArticles }) => {
+            const span = Math.min(topicArticles.length, 3);
+            return (
+              <section
+                class="kb-topic-section"
+                aria-labelledby={`temat-${topic.id}`}
+                data-topic={topic.id}
+                data-span={span}
+              >
+                <div class="kb-topic-head">
+                  <h2 class="kb-topic-title" id={`temat-${topic.id}`}>
+                    {topic.data.title}
+                  </h2>
+                  {topic.data.summary && (
+                    <p class="kb-topic-summary">{topic.data.summary}</p>
+                  )}
+                </div>
                 <div class="kb-grid">
                   {topicArticles.map((article) => {
                     const published = isPublished(article);
@@ -96,14 +104,18 @@ const breadcrumbs = [
                     );
                   })}
                 </div>
-              ) : (
-                <p class="kb-topic-empty">Materiały w przygotowaniu.</p>
-              )}
-            </section>
-          ))}
+              </section>
+            );
+          })}
         </div>
       )
     }
+
+    {isTopicSection && emptyTopics.length > 0 && (
+      <p class="kb-topic-pending">
+        W przygotowaniu: {emptyTopics.join(', ')}.
+      </p>
+    )}
 
     {
       flatArticles.length > 0 && (
