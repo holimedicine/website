@@ -465,9 +465,14 @@
   .page-body-tight {
     @apply pt-2;
   }
-  /* Raises a section heading closer to the divider above it. */
+  /* Raises a section heading closer to the divider above it, and pulls the
+     preceding section's bottom padding in, so stacked tight sections read as
+     one group instead of two separate bands. */
   .section-tight {
-    @apply pt-10;
+    @apply pt-6;
+  }
+  .section:has(+ .section-tight) {
+    @apply pb-10;
   }
   .section-head {
     @apply mb-11 max-w-[640px];
