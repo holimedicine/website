@@ -5,29 +5,14 @@
   "areasHeading": "Obszary współpracy - kliknij i sprawdź!",
   "areas": [
     {
-      "title": "Firmy i organizacje",
-      "summary": "Wykłady, warsztaty i dni zdrowia dla zespołów.",
-      "body": "Wykłady i warsztaty o śnie, stresie, odżywianiu i regeneracji dla zespołów, a także dni zdrowia i programy profilaktyczne. Edukacja zdrowotna uzupełnia, ale nie zastępuje badań medycyny pracy."
-    },
-    {
       "title": "Specjaliści i placówki",
       "summary": "Wspólne prowadzenie pacjentów i wzajemne konsultacje.",
-      "body": "Współpraca z dietetykami, psychologami, fizjoterapeutami, trenerami i laboratoriami: wzajemne konsultacje, wspólne prowadzenie pacjentów i kierowanie do właściwego specjalisty."
+      "body": "Współpraca z dietetykami, psychologami, fizjoterapeutami, trenerami innymi lekarzami. Wzajemne konsultacje, wspólne prowadzenie pacjentów, a wszystko dla jak najlepszych efektów wsród naszych pacjentów. "
     },
     {
       "title": "Edukacja i media",
       "summary": "Wywiady, podcasty, webinary i komentarze eksperckie.",
-      "body": "Wywiady, komentarze eksperckie, podcasty, webinary i artykuły o medycynie stylu życia, zdrowiu jelit, śnie i profilaktyce. Chętnie gościmy też w szkołach i na uczelniach."
-    },
-    {
-      "title": "Warsztaty i wydarzenia",
-      "summary": "Spotkania i akcje profilaktyczne dla lokalnej społeczności.",
-      "body": "Spotkania dla lokalnej społeczności: warsztaty zdrowego gotowania, wykłady otwarte i akcje profilaktyczne, także w Zawierciu i okolicach."
-    },
-    {
-      "title": "Marki i producenci",
-      "summary": "Rozmowy o produktach, które sami zweryfikowaliśmy.",
-      "body": "Rozmowy o produktach zgodnych z naszym podejściem: skład, jakość, dowody. Do sekcji „Polecane produkty” trafiają wyłącznie te, które sami zweryfikowaliśmy."
+      "body": "Wykłady i warsztaty o śnie, stresie, odżywianiu i regeneracji dla zespołów, a także dni zdrowia i programy profilaktyczne. W dzisiejszych czas coraz powszechniejsze jest podejście, że pracownik zdrowy to pracownik wydajny. Dlatego zadbajcie o swoje zdrowie na przykład poszerzając swoją wiedzę na temat regeneracji i tego co (i jak) robić aby być efektywniejszym. \nPrelekcje i artykuły o medycynie stylu życia, zdrowiu jelit, śnie i profilaktyce. Chętnie gościmy też w szkołach i na uczelniach."
     },
     {
       "title": "Materiały i kampanie",
