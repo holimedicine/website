@@ -1,5 +1,11 @@
 import { collection, fields } from '@keystatic/core';
+import { contentIcon, contentImage, normalizeImageFilename } from './content-components';
 import { authorField, orderField, slugTitle } from './fields';
+
+const recipeImages = {
+  directory: 'public/images/przepisy',
+  publicPath: '/images/przepisy/',
+};
 
 export const przepisy = collection({
   label: 'Przepisy',
@@ -30,6 +36,27 @@ export const przepisy = collection({
     }),
     content: fields.mdx({
       label: 'Pełny przepis (opcjonalnie)',
+      components: {
+        Obraz: contentImage(recipeImages),
+        Ikona: contentIcon(recipeImages),
+      },
+      options: {
+        image: {
+          directory: recipeImages.directory,
+          publicPath: recipeImages.publicPath,
+          transformFilename: normalizeImageFilename,
+          schema: {
+            alt: fields.text({
+              label: 'Opis zdjęcia (alt)',
+              validation: { isRequired: true },
+            }),
+            title: fields.text({
+              label: 'Podpis pod zdjęciem (opcjonalnie)',
+              description: 'Widoczny pod obrazem. Zostaw puste, aby go nie pokazywać.',
+            }),
+          },
+        },
+      },
     }),
   },
 });

@@ -2,6 +2,7 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import ContentRenderer from '../components/ContentRenderer.astro';
 import { withBase } from '../utils/url';
 import { slugify } from '../utils/slug';
 
@@ -213,7 +214,7 @@ const productDialogs = await Promise.all(
 
           {hasContent && (
             <div class="prod-modal-content rich-text">
-              <Content />
+              <ContentRenderer Content={Content} />
             </div>
           )}
 

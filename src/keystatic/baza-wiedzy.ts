@@ -1,6 +1,12 @@
 import { collection, fields, singleton } from '@keystatic/core';
 import { block } from '@keystatic/core/content-components';
+import { contentIcon, contentImage, normalizeImageFilename } from './content-components';
 import { authorField, eyebrowField, headingField, orderField, slugTitle } from './fields';
+
+const articleImages = {
+  directory: 'public/images/edukacja',
+  publicPath: '/images/edukacja/',
+};
 
 export const bazaWiedzyPage = singleton({
   label: 'Strona Bazy wiedzy',
@@ -131,6 +137,8 @@ export const edukacja = collection({
     content: fields.mdx({
       label: 'Treść',
       components: {
+        Obraz: contentImage(articleImages),
+        Ikona: contentIcon(articleImages),
         YouTube: block({
           label: 'Film YouTube',
           description:
@@ -154,6 +162,23 @@ export const edukacja = collection({
             }),
           },
         }),
+      },
+      options: {
+        image: {
+          directory: articleImages.directory,
+          publicPath: articleImages.publicPath,
+          transformFilename: normalizeImageFilename,
+          schema: {
+            alt: fields.text({
+              label: 'Opis zdjęcia (alt)',
+              validation: { isRequired: true },
+            }),
+            title: fields.text({
+              label: 'Podpis pod zdjęciem (opcjonalnie)',
+              description: 'Widoczny pod obrazem. Zostaw puste, aby go nie pokazywać.',
+            }),
+          },
+        },
       },
     }),
   },

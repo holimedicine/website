@@ -896,6 +896,11 @@
   .rich-text th {
     @apply bg-bg-elevated font-semibold text-accent-strong;
   }
+  .rich-text::after {
+    content: '';
+    display: block;
+    clear: both;
+  }
   /* YOUTUBE EMBEDS */
   .youtube-embed {
     @apply my-6;
@@ -911,6 +916,59 @@
   }
   .youtube-embed-caption a {
     @apply text-accent-strong underline-offset-2 hover:underline;
+  }
+  /* CONTENT IMAGES AND ICONS */
+  .content-image {
+    @apply my-6;
+  }
+  .content-image img {
+    @apply block h-auto max-w-full rounded-2xl border border-line bg-bg-elevated;
+  }
+  .content-image figcaption {
+    @apply mt-2 text-center text-[0.8rem] leading-relaxed;
+  }
+  .content-image--center {
+    @apply mx-auto max-w-[620px];
+  }
+  .content-image--left,
+  .content-image--right {
+    @apply my-4 max-w-[46%];
+  }
+  .content-image--left {
+    @apply float-left mr-6 mb-3;
+  }
+  .content-image--right {
+    @apply float-right ml-6 mb-3;
+  }
+  .content-image--left figcaption,
+  .content-image--right figcaption {
+    @apply text-left;
+  }
+  .content-image-inline {
+    @apply block;
+  }
+  .content-image-inline img {
+    @apply block h-auto w-full max-w-full rounded-2xl border border-line bg-bg-elevated;
+  }
+  .content-image-inline-caption {
+    @apply mt-2 block text-center text-[0.8rem] leading-relaxed;
+  }
+  .content-icon {
+    @apply inline-flex h-[1.15em] w-[1.15em] items-center justify-center text-accent-strong;
+    vertical-align: -0.18em;
+  }
+  .content-icon svg {
+    @apply h-full w-full;
+  }
+  .content-icon--custom {
+    @apply inline-block object-contain;
+    vertical-align: -0.18em;
+  }
+  @media (max-width: 720px) {
+    .content-image--left,
+    .content-image--right {
+      @apply float-none mx-auto my-6 w-full max-w-full;
+    }
   }
   /* CONTACT */
   .contact-box {

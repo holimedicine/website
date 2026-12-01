@@ -1,0 +1,51 @@
+---
+import { CONTENT_ICONS, type ContentIconName } from '../utils/content-icons';
+import { withBase } from '../utils/url';
+
+interface Props {
+  /** Key from the built-in icon set, or `none` when a custom file is used. */
+  preset?: string;
+  /** Optional uploaded SVG/PNG that overrides the preset. */
+  src?: string | null;
+  /** Optional accessible description; without it the icon is decorative. */
+  label?: string;
+}
+
+const { preset = 'none', src, label } = Astro.props;
+
+const accessibleLabel = label?.trim() || undefined;
+const icon =
+  preset !== 'none' && preset in CONTENT_ICONS
+    ? CONTENT_ICONS[preset as ContentIconName]
+    : undefined;
+const resolvedSrc = src ? (/^(?:https?:)?\/\//.test(src) ? src : withBase(src)) : undefined;
+---
+
+{
+  resolvedSrc ? (
+    <img
+      class="content-icon content-icon--custom"
+      src={resolvedSrc}
+      alt={accessibleLabel ?? ''}
+      loading="lazy"
+      decoding="async"
+    />
+  ) : icon ? (
+    <span
+      class="content-icon"
+      role={accessibleLabel ? 'img' : undefined}
+      aria-label={accessibleLabel}
+      aria-hidden={accessibleLabel ? undefined : 'true'}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        set:html={icon.markup}
+      />
+    </span>
+  ) : null
+}

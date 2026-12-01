@@ -1,5 +1,11 @@
 import { collection, fields, singleton } from '@keystatic/core';
+import { contentIcon, contentImage, normalizeImageFilename } from './content-components';
 import { authorField, eyebrowField, headingField, orderField, slugTitle } from './fields';
+
+const productImages = {
+  directory: 'public/images/produkty',
+  publicPath: '/images/produkty/',
+};
 
 export const produktyPage = singleton({
   label: 'Strona suplementów',
@@ -76,6 +82,27 @@ export const produkty = collection({
     ),
     content: fields.mdx({
       label: 'Pełny opis',
+      components: {
+        Obraz: contentImage(productImages),
+        Ikona: contentIcon(productImages),
+      },
+      options: {
+        image: {
+          directory: productImages.directory,
+          publicPath: productImages.publicPath,
+          transformFilename: normalizeImageFilename,
+          schema: {
+            alt: fields.text({
+              label: 'Opis zdjęcia (alt)',
+              validation: { isRequired: true },
+            }),
+            title: fields.text({
+              label: 'Podpis pod zdjęciem (opcjonalnie)',
+              description: 'Widoczny pod obrazem. Zostaw puste, aby go nie pokazywać.',
+            }),
+          },
+        },
+      },
     }),
   },
 });

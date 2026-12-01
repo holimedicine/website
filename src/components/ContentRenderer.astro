@@ -1,0 +1,26 @@
+---
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import ContentIcon from './ContentIcon.astro';
+import ContentImage from './ContentImage.astro';
+import ContentImageInline from './ContentImageInline.astro';
+import YouTubeEmbed from './YouTubeEmbed.astro';
+
+/**
+ * Renders an MDX body with the components available in Keystatic. Keeping the
+ * map in one place means article, recipe, and product bodies stay in sync.
+ */
+interface Props {
+  Content: AstroComponentFactory;
+}
+
+const { Content } = Astro.props;
+
+const components = {
+  YouTube: YouTubeEmbed,
+  Obraz: ContentImage,
+  Ikona: ContentIcon,
+  img: ContentImageInline,
+};
+---
+
+<Content components={components} />

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import ContentRenderer from '../components/ContentRenderer.astro';
 import { withBase } from '../utils/url';
 
 const recipes = await getCollection('przepisy');
@@ -152,7 +153,7 @@ const recipeDialogs = await Promise.all(
 
           {hasContent ? (
             <div class="recipe-modal-content rich-text">
-              <Content />
+              <ContentRenderer Content={Content} />
             </div>
           ) : (
             <p class="recipe-modal-empty">Pełny przepis pojawi się wkrótce.</p>

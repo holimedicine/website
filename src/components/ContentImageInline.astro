@@ -1,0 +1,28 @@
+---
+import { withBase } from '../utils/url';
+
+/**
+ * Renders a native MDX image (`![alt](src "title")`). It stays inside a
+ * paragraph, so the wrapper is a `<span>` and not a `<figure>`; the `title`
+ * doubles as a visible caption.
+ */
+interface Props {
+  src?: string | null;
+  alt?: string;
+  title?: string;
+}
+
+const { src, alt, title } = Astro.props;
+
+if (!src) {
+  throw new Error('ContentImageInline: obraz bez adresu źródłowego.');
+}
+
+const resolvedSrc = /^(?:https?:)?\/\//.test(src) ? src : withBase(src);
+const caption = title?.trim();
+---
+
+<span class="content-image-inline">
+  <img src={resolvedSrc} alt={alt ?? ''} loading="lazy" decoding="async" />
+  {caption && <span class="content-image-inline-caption">{caption}</span>}
+</span>

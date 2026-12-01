@@ -1,0 +1,31 @@
+---
+import { withBase } from '../utils/url';
+
+interface Props {
+  /** Local public path or absolute URL of the image. */
+  src?: string | null;
+  /** Alternative text required by the `Obraz` component. */
+  alt?: string;
+  /** Optional visible caption under the image. */
+  caption?: string;
+  /** Optional caption coming from the native MDX image `title`. */
+  title?: string;
+  layout?: 'full' | 'center' | 'left' | 'right';
+}
+
+const { src, alt, caption, title, layout = 'full' } = Astro.props;
+
+if (!src) {
+  throw new Error('ContentImage: brak pliku obrazu. Uzupełnij pole „Plik” w bloku Obraz.');
+}
+
+const layouts = new Set(['full', 'center', 'left', 'right']);
+const layoutClass = layouts.has(layout) ? layout : 'full';
+const resolvedSrc = /^(?:https?:)?\/\//.test(src) ? src : withBase(src);
+const visibleCaption = caption?.trim() || title?.trim();
+---
+
+<figure class:list={['content-image', `content-image--${layoutClass}`]}>
+  <img src={resolvedSrc} alt={alt ?? ''} loading="lazy" decoding="async" />
+  {visibleCaption && <figcaption>{visibleCaption}</figcaption>}
+</figure>
