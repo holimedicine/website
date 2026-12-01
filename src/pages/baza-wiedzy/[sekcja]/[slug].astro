@@ -4,6 +4,7 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ArticleCard from '../../../components/ArticleCard.astro';
+import YouTubeEmbed from '../../../components/YouTubeEmbed.astro';
 import {
   articleHref,
   articlesForTopic,
@@ -171,7 +172,7 @@ const Content = article ? (await render(article)).Content : undefined;
         <p class="kb-article-meta">Autor: {article.data.author}</p>
 
         <div class="rich-text kb-article-content">
-          <Content />
+          <Content components={{ YouTube: YouTubeEmbed }} />
         </div>
 
         <p class="kb-disclaimer">{disclaimer}</p>

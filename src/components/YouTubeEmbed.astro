@@ -1,0 +1,37 @@
+---
+interface Props {
+  /** YouTube video ID from `watch?v=...` or `youtu.be/...`. */
+  id: string;
+  /** Accessible title announced by screen readers. */
+  title: string;
+}
+
+const { id, title } = Astro.props;
+
+if (!/^[A-Za-z0-9_-]{11}$/.test(id)) {
+  throw new Error(
+    `YouTubeEmbed: invalid video ID "${id}". Expected exactly 11 characters from A-Z, a-z, 0-9, _ or -.`
+  );
+}
+
+const embedSrc = `https://www.youtube-nocookie.com/embed/${id}`;
+const watchHref = `https://www.youtube.com/watch?v=${id}`;
+---
+
+<figure class="youtube-embed">
+  <div class="youtube-embed-frame">
+    <iframe
+      src={embedSrc}
+      title={title}
+      loading="lazy"
+      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+  </div>
+  <figcaption class="youtube-embed-caption">
+    <a href={watchHref} target="_blank" rel="noopener noreferrer">
+      Otwórz film na YouTube <span aria-hidden="true">→</span>
+    </a>
+  </figcaption>
+</figure>

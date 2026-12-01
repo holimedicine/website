@@ -56,6 +56,7 @@ Key domain terms and technical concepts for `holimedicine-website`.
 | **Astro** | Static site generator used for the site; pages live in `src/pages/`. |
 | **content collection** | Astro collection defined in `src/content.config.ts` and loaded from `src/content/`. |
 | **rich-text** | Shared typographic styles (`.rich-text` in `src/styles/global.css`) used by article pages and recipe/product modal content. |
+| **YouTube embed** | `YouTube` Keystatic block in an article body (`<YouTube id="..." title="..." />`), rendered by `src/components/YouTubeEmbed.astro` as a lazy `youtube-nocookie.com` iframe with a fallback link. See ADR 0028. |
 | **modal helper** | Shared client-side dialog controller (`src/scripts/modals.ts`) for opening, closing, and hash-linking recipe, product, collaboration, and profile modals. |
 | **search index** | Static JSON index built from published `edukacja` articles, `przepisy`, and card `produkty` by `src/utils/search-index.ts` and served at `/szukaj/index.json`; fetched only on `/szukaj/`. Draft articles are excluded. See ADR 0024. |
 | **search matching** | Pure helpers in `src/utils/search-text.ts` (diacritic normalization, token matching, stemming, ranking, snippets) shared by the build-time index and the browser UI. |

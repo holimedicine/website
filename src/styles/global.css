@@ -896,6 +896,22 @@
   .rich-text th {
     @apply bg-bg-elevated font-semibold text-accent-strong;
   }
+  /* YOUTUBE EMBEDS */
+  .youtube-embed {
+    @apply my-6;
+  }
+  .youtube-embed-frame {
+    @apply relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-line bg-bg-elevated;
+  }
+  .youtube-embed-frame iframe {
+    @apply absolute inset-0 h-full w-full border-0;
+  }
+  .youtube-embed-caption {
+    @apply mt-2 text-[0.8rem];
+  }
+  .youtube-embed-caption a {
+    @apply text-accent-strong underline-offset-2 hover:underline;
+  }
   /* CONTACT */
   .contact-box {
     @apply relative overflow-hidden rounded-[20px] border border-line p-14 text-center;

@@ -1,4 +1,5 @@
 import { collection, fields, singleton } from '@keystatic/core';
+import { block } from '@keystatic/core/content-components';
 import { authorField, eyebrowField, headingField, orderField, slugTitle } from './fields';
 
 export const bazaWiedzyPage = singleton({
@@ -129,6 +130,31 @@ export const edukacja = collection({
     }),
     content: fields.mdx({
       label: 'Treść',
+      components: {
+        YouTube: block({
+          label: 'Film YouTube',
+          description:
+            'Osadzony odtwarzacz YouTube. ID to fragment adresu po „watch?v=” lub „youtu.be/”.',
+          schema: {
+            id: fields.text({
+              label: 'ID filmu',
+              description: '11 znaków z adresu filmu, np. dDRgAW8T5HM.',
+              validation: {
+                isRequired: true,
+                pattern: {
+                  regex: /^[A-Za-z0-9_-]{11}$/,
+                  message: 'ID filmu YouTube ma dokładnie 11 znaków.',
+                },
+              },
+            }),
+            title: fields.text({
+              label: 'Tytuł filmu',
+              description: 'Opis dla czytników ekranu i atrybutu title odtwarzacza.',
+              validation: { isRequired: true },
+            }),
+          },
+        }),
+      },
     }),
   },
 });

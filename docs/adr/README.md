@@ -39,6 +39,7 @@ rather than duplicating the rules.
 | [0025](./0025-seo-metadata-and-crawler-basics.md)        | SEO metadata, canonical URLs and crawler basics        | Accepted | 2026-11-26                                  |
 | [0026](./0026-recipe-authors.md)                         | Recipe author field and author in the recipe modal     | Accepted | 2026-11-26                                  |
 | [0027](./0027-baza-wiedzy-taxonomy-and-article-pages.md) | Baza wiedzy taxonomy, section pages and article pages  | Accepted | 2026-11-27 (amended 2026-11-30)             |
+| [0028](./0028-youtube-embeds.md)                         | YouTube embeds as a Keystatic content component        | Accepted | 2026-12-01                                  |
 
 ## When to add an ADR
 
