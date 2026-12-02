@@ -3,8 +3,8 @@ import { contentIcon, contentImage, normalizeImageFilename } from './content-com
 import { authorField, orderField, slugTitle } from './fields';
 
 const recipeImages = {
-  directory: 'public/images/przepisy',
-  publicPath: '/images/przepisy/',
+  directory: 'src/assets/images/przepisy',
+  publicPath: '/src/assets/images/przepisy/',
 };
 
 export const przepisy = collection({
@@ -28,8 +28,8 @@ export const przepisy = collection({
     }),
     coverImage: fields.image({
       label: 'Zdjęcie',
-      directory: 'public/images/przepisy',
-      publicPath: '/images/przepisy/',
+      directory: 'src/assets/images/przepisy',
+      publicPath: '/src/assets/images/przepisy/',
     }),
     alt: fields.text({
       label: 'Opis zdjęcia (alt)',

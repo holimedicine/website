@@ -2,6 +2,8 @@
 
 - Status: Accepted
 - Date: 2026-11-26
+- Amended: 2026-12-02 — the source photo for the social card moved to
+  `src/assets/images/o-nas/photo.jpg`; the card itself stays in `public/images/`.
 
 ## Context
 

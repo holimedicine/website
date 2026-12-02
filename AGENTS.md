@@ -43,6 +43,12 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - **Base path:** the site is served from the custom domain at `/` (dev and
   production). Keep wrapping root-relative links/assets with `withBase()` from
   `src/utils/url.ts` so a future base change stays a one-line config edit.
+  Astro-generated `_astro/` image URLs already include the base — never wrap them.
+- **Content images:** uploads live in `src/assets/images/<collection>/<entry-slug>/`
+  and are stored as `/src/assets/images/...` strings. Render them through
+  `src/components/ResponsiveImage.astro` (AVIF + WebP, `srcset`, `sizes`); SVG
+  and GIF pass through as-is. Static branding assets, the OG image, and PDFs
+  stay in `public/`. See ADR 0030.
 - **Content fields:** when changing a collection, keep `src/content.config.ts` and
   the matching module under `src/keystatic/` in sync.
 - **Baza wiedzy taxonomy:** top-level sections live in
@@ -53,10 +59,11 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
   as "Wkrótce", have no page, and are excluded from search and the sitemap.
   "Suplementy" (`kind: supplements`) links to the existing `/produkty/` page.
 - **Builds are test-gated:** `npm run build` runs `scripts/check-dist.mjs` and
-  the Playwright E2E suite. Content-only commits (only `src/content/**` or
-  `public/images/**`) run `npm run build:site` and skip E2E; see ADR 0013. The
-  skip relies on `predicate-quantifier: 'some-with-excludes'` in both workflows
-  — the default `some` ignores the `!` exclusions.
+  the Playwright E2E suite. Content-only commits (only `src/content/**`,
+  `src/assets/**`, or `public/images/**`) run `npm run build:site` and skip E2E;
+  see ADR 0013. The skip relies on
+  `predicate-quantifier: 'some-with-excludes'` in both workflows — the default
+  `some` ignores the `!` exclusions.
 - **Content-driven E2E:** tests that assert on editable content must read it
   from `src/content/**` via `tests/e2e/support/content.ts`. Never hardcode CMS
   copy, prices, or category slugs — a Keystatic edit would then fail the next

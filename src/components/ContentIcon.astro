@@ -1,6 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { CONTENT_ICONS, type ContentIconName } from '../utils/content-icons';
-import { withBase } from '../utils/url';
+import { resolveContentImage } from '../utils/content-image';
 
 interface Props {
   /** Key from the built-in icon set, or `none` when a custom file is used. */
@@ -18,18 +19,31 @@ const icon =
   preset !== 'none' && preset in CONTENT_ICONS
     ? CONTENT_ICONS[preset as ContentIconName]
     : undefined;
-const resolvedSrc = src ? (/^(?:https?:)?\/\//.test(src) ? src : withBase(src)) : undefined;
+const resolvedSrc = src ? resolveContentImage(src) : null;
 ---
 
 {
   resolvedSrc ? (
-    <img
-      class="content-icon content-icon--custom"
-      src={resolvedSrc}
-      alt={accessibleLabel ?? ''}
-      loading="lazy"
-      decoding="async"
-    />
+    resolvedSrc.kind === 'raster' ? (
+      <Image
+        class="content-icon content-icon--custom"
+        src={resolvedSrc.image}
+        alt={accessibleLabel ?? ''}
+        widths={[48, 96]}
+        sizes="1.15em"
+        format="webp"
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <img
+        class="content-icon content-icon--custom"
+        src={resolvedSrc.src}
+        alt={accessibleLabel ?? ''}
+        loading="lazy"
+        decoding="async"
+      />
+    )
   ) : icon ? (
     <span
       class="content-icon"

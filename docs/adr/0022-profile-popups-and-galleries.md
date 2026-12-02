@@ -3,6 +3,8 @@
 - Status: Accepted
 - Date: 2026-11-20
 - Amended: 2026-11-21 — added an optional per-profile portrait shown between the name and the bio, separate from the gallery.
+- Amended: 2026-12-02 — portraits and gallery images moved to
+  `src/assets/images/o-nas` and are optimized; see ADR 0030.
 
 ## Context
 

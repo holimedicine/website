@@ -58,7 +58,9 @@ test('opens a profile popup from the card and shows the full bio with its galler
 
   const items = dialog.locator('.profile-gallery-item');
   await expect(items).toHaveCount(profile!.gallery.length);
-  await expect(items.first().locator('img')).toHaveAttribute('src', profile!.gallery[0].image);
+  const galleryImage = items.first().locator('img');
+  await expect(galleryImage).toHaveAttribute('src', /_astro\//);
+  await expect(galleryImage).toHaveAttribute('alt', profile!.gallery[0].alt ?? '');
 
   const documentedIndex = profile!.gallery.findIndex((entry) => entry.document);
   if (documentedIndex >= 0) {
@@ -86,7 +88,7 @@ test('shows the personal portrait between the name and the bio, separate from th
   await expect(dialog).toBeVisible();
 
   const portrait = dialog.locator('.profile-modal-photo img');
-  await expect(portrait).toHaveAttribute('src', profile!.photo!);
+  await expect(portrait).toHaveAttribute('src', /_astro\//);
   await expect(portrait).toHaveAttribute('alt', profile!.photoAlt ?? '');
 
   const headingBox = await dialog.locator('h2').boundingBox();
@@ -98,11 +100,10 @@ test('shows the personal portrait between the name and the bio, separate from th
   expect(portraitBox!.y).toBeGreaterThan(headingBox!.y);
   expect(bioBox!.y).toBeGreaterThan(portraitBox!.y);
 
-  const gallerySources = await dialog
+  const galleryAlts = await dialog
     .locator('.profile-gallery-item img')
-    .evaluateAll((images) => images.map((image) => image.getAttribute('src') ?? ''));
-  expect(gallerySources).toHaveLength(profile!.gallery.length);
-  expect(gallerySources).not.toContain(profile!.photo!);
+    .evaluateAll((images) => images.map((image) => image.getAttribute('alt') ?? ''));
+  expect(galleryAlts).toEqual(profile!.gallery.map((entry) => entry.alt ?? ''));
 });
 
 test('closes a profile popup with Escape', async ({ page }) => {

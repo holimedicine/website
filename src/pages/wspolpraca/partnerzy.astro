@@ -2,7 +2,7 @@
 import { getCollection, getEntry } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import { withBase } from '../../utils/url';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
 
 const entry = await getEntry('wspolpraca', 'index');
 
@@ -68,11 +68,12 @@ const getInitials = (name: string) =>
                   {members.map((member) => (
                     <article class="collaborator-card">
                       {member.photo ? (
-                        <img
+                        <ResponsiveImage
                           class="collaborator-photo"
-                          src={withBase(member.photo)}
+                          src={member.photo}
                           alt={member.photoAlt || member.name}
-                          loading="lazy"
+                          widths={[112, 224]}
+                          sizes="112px"
                         />
                       ) : (
                         <div class="collaborator-photo collaborator-photo-initials" aria-hidden="true">

@@ -3,9 +3,9 @@ import { block, inline } from '@keystatic/core/content-components';
 import { CONTENT_ICON_OPTIONS } from '../utils/content-icons';
 
 type ContentAssets = {
-  /** Folder under `public/` that receives uploads, e.g. `public/images/edukacja`. */
+  /** Folder under `src/assets/images` that receives uploads, e.g. `src/assets/images/edukacja`. */
   directory: string;
-  /** Public URL prefix, e.g. `/images/edukacja/`. */
+  /** Path prefix stored in the entry, e.g. `/src/assets/images/edukacja/`. */
   publicPath: string;
 };
 

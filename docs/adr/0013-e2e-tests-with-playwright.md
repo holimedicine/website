@@ -4,6 +4,7 @@
 - Date: 2026-10-31
 - Amended: 2026-11-19 — the site moved to the `holimedicine.eu` custom domain, so tests run at `http://127.0.0.1:4323/` instead of the `/website/` subpath.
 - Amended: 2026-11-22 — the path filter needs `predicate-quantifier: 'some-with-excludes'`; E2E expectations for CMS content must read `src/content/**`.
+- Amended: 2026-12-02 — `src/assets/**` joined `src/content/**` and `public/images/**` as a content-only path (ADR 0030).
 
 ## Context
 
@@ -28,10 +29,11 @@ test-gated:
 - `npm run build` = `build:site` + the full Playwright suite.
 - `npm run verify` = typecheck + `build`.
 - Husky runs `verify` on pre-commit, unless every staged file is under
-  `src/content/**` or `public/images/**`; in that case it runs `build:site`.
+  `src/content/**`, `src/assets/**`, or `public/images/**`; in that case it runs
+  `build:site`.
 - CI runs on every push and pull request. It always runs `build:site`, and runs
   typecheck + Playwright only when the changed paths include anything outside
-  `src/content/**` and `public/images/**`.
+  `src/content/**`, `src/assets/**`, and `public/images/**`.
 - The GitHub Pages deploy workflow applies the same path filter, so content-only
   pushes still deploy after `build:site` without waiting for E2E.
 - Tests live in `tests/e2e/` and run against `http://127.0.0.1:4323/`
@@ -69,3 +71,11 @@ category:
   category slugs. Hardcode only labels owned by code and markup, never CMS
   fields. Otherwise a valid content edit (for example a new price row or a
   renamed category file) fails the next code-change build.
+
+## Amendment (2026-12-02)
+
+Content images moved from `public/images/**` to `src/assets/**` (ADR 0030), so
+the content-only filter would have treated an image upload as a code change and
+run the browser suite. Both workflows and `.husky/pre-commit` now also exclude
+`src/assets/**`. The build still processes the images in `build:site`, and
+`scripts/check-content-assets.mjs` validates the stored paths before Astro runs.

@@ -3,8 +3,8 @@ import { contentIcon, contentImage, normalizeImageFilename } from './content-com
 import { authorField, eyebrowField, headingField, orderField, slugTitle } from './fields';
 
 const productImages = {
-  directory: 'public/images/produkty',
-  publicPath: '/images/produkty/',
+  directory: 'src/assets/images/produkty',
+  publicPath: '/src/assets/images/produkty/',
 };
 
 export const produktyPage = singleton({
@@ -50,8 +50,8 @@ export const produkty = collection({
     }),
     image: fields.image({
       label: 'Zdjęcie, grafika lub ikona (opcjonalnie)',
-      directory: 'public/images/produkty',
-      publicPath: '/images/produkty/',
+      directory: 'src/assets/images/produkty',
+      publicPath: '/src/assets/images/produkty/',
     }),
     imageAlt: fields.text({
       label: 'Opis zdjęcia (alt)',

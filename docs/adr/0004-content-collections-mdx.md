@@ -6,6 +6,8 @@
   `kategoriePrzepisow` collection; see ADR 0014.
 - Amended: 2026-11-14 — recipes no longer store category/order; category
   entries own ordered recipe lists. See ADR 0014.
+- Amended: 2026-12-02 — recipe cover images moved from `public/images` to
+  `src/assets/images` and are optimized through `astro:assets`; see ADR 0030.
 
 ## Context
 

@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-12-01
+- Amended: 2026-12-02 — uploads moved from `public/images` to `src/assets/images` and are rendered through `astro:assets`; see ADR 0030.
 
 ## Context
 
@@ -60,3 +61,13 @@ current bodies, and cover three collections: `edukacja`, `przepisy`, and
   created `.md` file cannot use `Obraz` or `Ikona`.
 - The mock component preview in `/keystatic/` shows the form, not the rendered
   image; the layout is visible in the dev site or after upload.
+
+## Amendment (2026-12-02)
+
+The `public/` storage decision was reversed one day after this ADR was accepted.
+Uploads now live in `src/assets/images/<collection>/<entry-slug>/`, the stored
+value is `/src/assets/images/...`, and `ContentImage`/`ContentImageInline`/
+`ContentIcon` render through `src/components/ResponsiveImage.astro` and
+`astro:assets`. The components, their schemas, and the `ContentRenderer` map are
+unchanged; only the storage location, the resolver, and the output markup are
+different. See ADR 0030 for the pipeline and its trade-offs.

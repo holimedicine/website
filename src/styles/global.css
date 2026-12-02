@@ -918,6 +918,11 @@
     @apply text-accent-strong underline-offset-2 hover:underline;
   }
   /* CONTENT IMAGES AND ICONS */
+  /* Astro's <Picture> wraps the <img> in an inline <picture>; `contents` keeps
+     the existing img selectors and percentage widths working. */
+  picture {
+    display: contents;
+  }
   .content-image {
     @apply my-6;
   }

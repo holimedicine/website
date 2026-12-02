@@ -29,6 +29,7 @@ jobs:
               - '**'
               - '!src/content/**'
               - '!public/images/**'
+              - '!src/assets/**'
 
       - name: Setup Node
         uses: actions/setup-node@v4

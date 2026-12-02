@@ -3,7 +3,7 @@ if [ -z "$staged" ]; then
   exit 0
 fi
 
-if printf '%s\n' "$staged" | grep -qvE '^(src/content/|public/images/)'; then
+if printf '%s\n' "$staged" | grep -qvE '^(src/content/|src/assets/|public/images/)'; then
   npm run verify
 else
   npm run build:site

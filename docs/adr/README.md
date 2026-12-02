@@ -15,32 +15,33 @@ rather than duplicating the rules.
 | [0001](./0001-migrate-to-astro.md)                       | Migrate the static site to Astro                       | Accepted | 2026-10-01                                  |
 | [0002](./0002-tailwind-v4-via-postcss.md)                | Styling with Tailwind CSS v4 via PostCSS               | Accepted | 2026-10-01 (amended 2026-11-15)             |
 | [0003](./0003-keystatic-cms.md)                          | Use Keystatic as the CMS with GitHub storage           | Accepted | 2026-10-01 (amended 2026-11-10, 2026-11-14) |
-| [0004](./0004-content-collections-mdx.md)                | Manage edukacja/przepisy as MDX content collections    | Accepted | 2026-10-01 (amended 2026-11-10, 2026-11-14) |
+| [0004](./0004-content-collections-mdx.md)                | Manage edukacja/przepisy as MDX content collections    | Accepted | 2026-10-01 (amended 2026-11-10, 2026-11-14, 2026-12-02) |
 | [0005](./0005-keystatic-dev-only.md)                     | Keystatic runs in dev only; production build is static | Accepted | 2026-10-01                                  |
 | [0006](./0006-github-pages-deploy.md)                    | Deploy to GitHub Pages with GitHub Actions             | Accepted | 2026-10-01                                  |
 | [0007](./0007-base-path-and-withbase.md)                 | Project-page base path and the `withBase()` helper     | Superseded by [0021](./0021-custom-domain-holimedicine-eu.md) | 2026-10-01                |
-| [0008](./0008-homepage-content-in-keystatic.md)          | Manage homepage content as Keystatic singletons        | Accepted | 2026-10-27 (amended 2026-10-30)             |
+| [0008](./0008-homepage-content-in-keystatic.md)          | Manage homepage content as Keystatic singletons        | Accepted | 2026-10-27 (amended 2026-10-30, 2026-12-02) |
 | [0009](./0009-remove-galeria-and-opinie.md)              | Remove the Galeria page and Opinie section             | Accepted | 2026-10-27                                  |
 | [0010](./0010-nav-active-state.md)                       | Nav active state and homepage scroll-spy               | Accepted | 2026-10-27 (amended 2026-11-15, 2026-11-19, 2026-11-24) |
 | [0011](./0011-remove-subpage-back-link.md)               | Remove the subpage "back to homepage" link             | Accepted | 2026-10-29                                  |
 | [0012](./0012-nav-responsive-breakpoint.md)              | Responsive nav breakpoint and mobile CTA               | Accepted | 2026-10-29 (amended 2026-11-15, 2026-11-16, 2026-11-24) |
-| [0013](./0013-e2e-tests-with-playwright.md)              | Playwright E2E tests gated by builds and CI            | Accepted | 2026-10-31 (amended 2026-11-22)             |
+| [0013](./0013-e2e-tests-with-playwright.md)              | Playwright E2E tests gated by builds and CI            | Accepted | 2026-10-31 (amended 2026-11-22, 2026-12-02) |
 | [0014](./0014-configurable-recipe-categories.md)         | Configurable recipe categories                         | Accepted | 2026-11-10 (amended 2026-11-14, 2026-11-22) |
 | [0015](./0015-recipe-details-modal.md)                   | Recipe details modal with hash deep links              | Accepted | 2026-11-14 (amended 2026-11-26)             |
 | [0016](./0016-education-cards-and-modal.md)              | Education cards with details modal                     | Accepted | 2026-11-14 (amended 2026-11-27)             |
 | [0017](./0017-product-recommendations-as-collections.md) | Product recommendations as content collections         | Accepted | 2026-11-14                                  |
 | [0018](./0018-light-theme-and-responsive-hero-banner.md) | Light sage/steel theme and responsive hero banner      | Accepted | 2026-11-15 (amended 2026-11-17, 2026-11-18) |
 | [0019](./0019-collaboration-page-singleton.md)           | Collaboration page backed by a Keystatic singleton     | Accepted | 2026-11-16 (amended 2026-11-16, 2026-11-18) |
-| [0020](./0020-collaborator-directory-page.md)            | Collaborator directory page behind a collaboration CTA | Accepted | 2026-11-18 (amended 2026-11-19, 2026-11-20) |
+| [0020](./0020-collaborator-directory-page.md)            | Collaborator directory page behind a collaboration CTA | Accepted | 2026-11-18 (amended 2026-11-19, 2026-11-20, 2026-12-02) |
 | [0021](./0021-custom-domain-holimedicine-eu.md)          | Custom domain `holimedicine.eu` at the site root        | Accepted | 2026-11-19                                  |
-| [0022](./0022-profile-popups-and-galleries.md)           | Profile cards with popups and per-doctor galleries     | Accepted | 2026-11-20 (amended 2026-11-21)             |
+| [0022](./0022-profile-popups-and-galleries.md)           | Profile cards with popups and per-doctor galleries     | Accepted | 2026-11-20 (amended 2026-11-21, 2026-12-02) |
 | [0023](./0023-baza-wiedzy-hub-with-cta-tiles.md)         | Baza wiedzy hub with two CTA tiles                     | Accepted | 2026-11-21 (amended 2026-11-27)             |
 | [0024](./0024-static-site-search.md)                     | Static site search over recipes and the knowledge base | Accepted | 2026-11-23 (amended 2026-11-27)             |
-| [0025](./0025-seo-metadata-and-crawler-basics.md)        | SEO metadata, canonical URLs and crawler basics        | Accepted | 2026-11-26                                  |
+| [0025](./0025-seo-metadata-and-crawler-basics.md)        | SEO metadata, canonical URLs and crawler basics        | Accepted | 2026-11-26 (amended 2026-12-02)             |
 | [0026](./0026-recipe-authors.md)                         | Recipe author field and author in the recipe modal     | Accepted | 2026-11-26                                  |
 | [0027](./0027-baza-wiedzy-taxonomy-and-article-pages.md) | Baza wiedzy taxonomy, section pages and article pages  | Accepted | 2026-11-27 (amended 2026-11-30)             |
 | [0028](./0028-youtube-embeds.md)                         | YouTube embeds as a Keystatic content component        | Accepted | 2026-12-01                                  |
-| [0029](./0029-content-images-and-icons.md)               | Content images and icons in MDX bodies                 | Accepted | 2026-12-01                                  |
+| [0029](./0029-content-images-and-icons.md)               | Content images and icons in MDX bodies                 | Accepted | 2026-12-01 (amended 2026-12-02)             |
+| [0030](./0030-responsive-content-images.md)              | Responsive content images through astro:assets         | Accepted | 2026-12-02                                  |
 
 ## When to add an ADR
 

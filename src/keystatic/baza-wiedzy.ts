@@ -4,8 +4,8 @@ import { contentIcon, contentImage, normalizeImageFilename } from './content-com
 import { authorField, eyebrowField, headingField, orderField, slugTitle } from './fields';
 
 const articleImages = {
-  directory: 'public/images/edukacja',
-  publicPath: '/images/edukacja/',
+  directory: 'src/assets/images/edukacja',
+  publicPath: '/src/assets/images/edukacja/',
 };
 
 export const bazaWiedzyPage = singleton({

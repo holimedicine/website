@@ -5,6 +5,8 @@
 - Amended: 2026-10-30 — added the Kontakt section as a fourth singleton.
 - Amended: 2026-11-17 — added the visit FAQ and the editable price list to the
   Kontakt singleton.
+- Amended: 2026-12-02 — the about photo moved from `public/images` to
+  `src/assets/images/o-nas` and is optimized; see ADR 0030.
 
 ## Context
 

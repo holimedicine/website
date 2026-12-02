@@ -164,8 +164,8 @@ export const professions = collection({
         }),
         photo: fields.image({
           label: 'Zdjęcie',
-          directory: 'public/images/collaborators',
-          publicPath: '/images/collaborators/',
+          directory: 'src/assets/images/collaborators',
+          publicPath: '/src/assets/images/collaborators/',
         }),
         photoAlt: fields.text({
           label: 'Opis zdjęcia (alt)',

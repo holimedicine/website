@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import ContentRenderer from '../components/ContentRenderer.astro';
-import { withBase } from '../utils/url';
+import ResponsiveImage from '../components/ResponsiveImage.astro';
 
 const recipes = await getCollection('przepisy');
 const categories = (await getCollection('kategoriePrzepisow')).sort(
@@ -91,11 +91,12 @@ const recipeDialogs = await Promise.all(
             {entries.map((entry) => (
               <article class="recipe-card">
                 {entry.data.coverImage && (
-                  <img
-                    src={withBase(entry.data.coverImage)}
-                    alt={entry.data.alt}
+                  <ResponsiveImage
+                    src={entry.data.coverImage}
+                    alt={entry.data.alt ?? ''}
                     class="recipe-img"
-                    loading="lazy"
+                    widths={[320, 480, 640]}
+                    sizes="(min-width: 1024px) 330px, (min-width: 761px) 30vw, calc(100vw - 48px)"
                   />
                 )}
                 <div class:list={['recipe-tag', { 'with-img': Boolean(entry.data.coverImage) }]}>
@@ -137,11 +138,12 @@ const recipeDialogs = await Promise.all(
 
       <div class="recipe-modal-scroll">
         {entry.data.coverImage && (
-          <img
-            src={withBase(entry.data.coverImage)}
-            alt={entry.data.alt}
+          <ResponsiveImage
+            src={entry.data.coverImage}
+            alt={entry.data.alt ?? ''}
             class="recipe-modal-img"
-            loading="lazy"
+            widths={[640, 960, 1280]}
+            sizes="(min-width: 800px) 760px, calc(100vw - 32px)"
           />
         )}
 

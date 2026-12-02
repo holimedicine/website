@@ -14,8 +14,8 @@ export const about = singleton({
     }),
     photo: fields.image({
       label: 'Zdjęcie pary',
-      directory: 'public/images',
-      publicPath: '/images/',
+      directory: 'src/assets/images/o-nas',
+      publicPath: '/src/assets/images/o-nas/',
     }),
     photoAlt: fields.text({
       label: 'Opis zdjęcia (alt)',
@@ -32,8 +32,8 @@ export const about = singleton({
         photo: fields.image({
           label: 'Zdjęcie profilowe',
           description: 'Portret widoczny w popupie, między nazwiskiem a biogramem.',
-          directory: 'public/images/o-nas',
-          publicPath: '/images/o-nas/',
+          directory: 'src/assets/images/o-nas',
+          publicPath: '/src/assets/images/o-nas/',
         }),
         photoAlt: fields.text({
           label: 'Opis zdjęcia profilowego (alt)',
@@ -47,8 +47,8 @@ export const about = singleton({
             image: fields.image({
               label: 'Grafika',
               description: 'Zdjęcie lub skan dokumentu widoczny w popupie profilu.',
-              directory: 'public/images/o-nas',
-              publicPath: '/images/o-nas/',
+              directory: 'src/assets/images/o-nas',
+              publicPath: '/src/assets/images/o-nas/',
               validation: { isRequired: true },
             }),
             alt: fields.text({

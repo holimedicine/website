@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import { listPublishedArticles, type ContentEntry } from './support/content';
 
 type ImageBlock = {
@@ -41,6 +41,28 @@ const parseMarkdownImages = (body: string): { alt: string; src: string; title?: 
 const articlePath = (article: ContentEntry) =>
   `baza-wiedzy/${article.section}/${article.topic ? `${article.topic}/` : ''}${article.slug}/`;
 
+const isPassthroughImage = (src: string) => /\.(svg|gif)(?:$|[?#])/i.test(src);
+
+/**
+ * Raster images are optimized into `_astro/` with a `srcset`; SVG/GIF pass
+ * through as-is (Astro may inline a small one as a data URI) and external URLs
+ * keep their address.
+ */
+const expectContentImage = async (img: Locator, src: string) => {
+  if (/^https?:/i.test(src)) {
+    await expect(img).toHaveAttribute('src', src);
+    return;
+  }
+
+  if (isPassthroughImage(src)) {
+    await expect(img).toHaveAttribute('src', /^(?:_astro\/|data:image\/)/);
+    return;
+  }
+
+  await expect(img).toHaveAttribute('src', /_astro\//);
+  await expect(img).toHaveAttribute('srcset', /_astro\//);
+};
+
 const articlesWithIcons = listPublishedArticles()
   .map((article) => ({ article, icons: parseIcons(article.body ?? '') }))
   .filter(({ icons }) => icons.length > 0);
@@ -71,6 +93,7 @@ test('renders every Ikona component inline with a preset SVG or an uploaded icon
       if (icon.src) {
         await expect(element).toHaveJSProperty('tagName', 'IMG');
         await expect(element).toHaveAttribute('alt', label ?? '');
+        await expect(element).toHaveAttribute('src', /^(?:_astro\/|data:image\/)/);
       } else {
         await expect(element.locator('svg')).toHaveCount(1);
 
@@ -106,7 +129,7 @@ test('renders every Obraz block as a figure with alt text, caption and layout', 
       await expect(figure).toHaveClass(new RegExp(`content-image--${image.layout}`));
 
       if (image.src) {
-        await expect(img).toHaveAttribute('src', image.src);
+        await expectContentImage(img, image.src);
       }
 
       const caption = image.caption?.trim();
@@ -137,7 +160,7 @@ test('renders native Markdown images with lazy loading and a visible caption', a
       await expect(img).toHaveAttribute('alt', image.alt);
       await expect(img).toHaveAttribute('loading', 'lazy');
       await expect(img).toHaveAttribute('decoding', 'async');
-      await expect(img).toHaveAttribute('src', image.src);
+      await expectContentImage(img, image.src);
 
       const wrapper = page.locator('.content-image-inline').nth(index);
       const title = image.title?.trim();

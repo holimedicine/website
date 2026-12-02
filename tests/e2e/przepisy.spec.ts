@@ -79,9 +79,19 @@ test('loads cover images from the production base path', async ({ page }) => {
     await expect(images).toHaveCount(withImages.length);
 
     const sources = await images.evaluateAll((elements) =>
-      elements.map((element) => element.getAttribute('src'))
+      elements.map((element) => element.getAttribute('src') ?? '')
     );
-    expect(sources).toEqual(withImages.map((entry) => entry.coverImage));
+    expect(sources).toHaveLength(withImages.length);
+    for (const source of sources) {
+      expect(source).toContain('_astro/');
+    }
+
+    const srcsets = await images.evaluateAll((elements) =>
+      elements.map((element) => element.getAttribute('srcset') ?? '')
+    );
+    for (const srcset of srcsets) {
+      expect(srcset).toContain('_astro/');
+    }
 
     await page.locator(`#${category.slug}`).scrollIntoViewIfNeeded();
     await expect

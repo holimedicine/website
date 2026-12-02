@@ -1,8 +1,8 @@
 ---
-import { withBase } from '../utils/url';
+import ResponsiveImage from './ResponsiveImage.astro';
 
 interface Props {
-  /** Local public path or absolute URL of the image. */
+  /** Path stored in Keystatic (`/src/assets/images/...`) or an absolute URL. */
   src?: string | null;
   /** Alternative text required by the `Obraz` component. */
   alt?: string;
@@ -21,11 +21,30 @@ if (!src) {
 
 const layouts = new Set(['full', 'center', 'left', 'right']);
 const layoutClass = layouts.has(layout) ? layout : 'full';
-const resolvedSrc = /^(?:https?:)?\/\//.test(src) ? src : withBase(src);
 const visibleCaption = caption?.trim() || title?.trim();
+
+// The article body is capped at 820px (see `.kb-article-content`), so 772px
+// accounts for the horizontal padding at desktop sizes.
+const widthsByLayout: Record<string, number[]> = {
+  full: [480, 800, 1200, 1600],
+  center: [320, 480, 620],
+  left: [240, 360, 480],
+  right: [240, 360, 480],
+};
+const sizesByLayout: Record<string, string> = {
+  full: '(min-width: 900px) 772px, calc(100vw - 48px)',
+  center: '(min-width: 700px) 620px, calc(100vw - 48px)',
+  left: '(min-width: 900px) 355px, 100vw',
+  right: '(min-width: 900px) 355px, 100vw',
+};
 ---
 
 <figure class:list={['content-image', `content-image--${layoutClass}`]}>
-  <img src={resolvedSrc} alt={alt ?? ''} loading="lazy" decoding="async" />
+  <ResponsiveImage
+    src={src}
+    alt={alt ?? ''}
+    widths={widthsByLayout[layoutClass]}
+    sizes={sizesByLayout[layoutClass]}
+  />
   {visibleCaption && <figcaption>{visibleCaption}</figcaption>}
 </figure>

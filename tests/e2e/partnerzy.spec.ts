@@ -53,10 +53,9 @@ test('expands a profession and shows its collaborators', async ({ page }) => {
     if (member.bio) await expect(card.locator('.collaborator-bio')).toHaveText(member.bio);
 
     if (member.photo) {
-      await expect(card.locator('img.collaborator-photo')).toHaveAttribute(
-        'src',
-        `${member.photo}`
-      );
+      const photo = card.locator('img.collaborator-photo');
+      await expect(photo).toHaveAttribute('src', /_astro\//);
+      await expect(photo).toHaveAttribute('alt', member.photoAlt || member.name);
     } else {
       await expect(card.locator('.collaborator-photo-initials')).toBeVisible();
     }

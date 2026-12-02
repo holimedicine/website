@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import HeroBanner from '../components/HeroBanner.astro';
+import ResponsiveImage from '../components/ResponsiveImage.astro';
 import { withBase } from '../utils/url';
 
 const aboutEntry = await getEntry('about', 'index');
@@ -57,7 +58,12 @@ const profiles = about.profiles.map((profile) => ({
 
     {about.photo && (
       <div class="couple-photo-wrap reveal">
-        <img src={withBase(about.photo)} alt={about.photoAlt ?? ''} loading="lazy" />
+        <ResponsiveImage
+          src={about.photo}
+          alt={about.photoAlt ?? ''}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 900px) 1032px, calc(100vw - 48px)"
+        />
       </div>
     )}
 
@@ -103,10 +109,11 @@ const profiles = about.profiles.map((profile) => ({
 
           {profile.photo && (
             <figure class="profile-modal-photo">
-              <img
-                src={withBase(profile.photo)}
+              <ResponsiveImage
+                src={profile.photo}
                 alt={profile.photoAlt ?? ''}
-                loading="lazy"
+                widths={[320, 480, 640]}
+                sizes="(min-width: 900px) 320px, calc(100vw - 52px)"
               />
             </figure>
           )}
@@ -124,7 +131,12 @@ const profiles = about.profiles.map((profile) => ({
                 {profile.gallery.map((item) => (
                   <li class="profile-gallery-item">
                     <figure>
-                      <img src={withBase(item.image)} alt={item.alt ?? ''} loading="lazy" />
+                      <ResponsiveImage
+                        src={item.image}
+                        alt={item.alt ?? ''}
+                        widths={[300, 450, 600]}
+                        sizes="(min-width: 400px) 300px, 78vw"
+                      />
                       {(item.caption || item.document) && (
                         <figcaption>
                           {item.caption && <span>{item.caption}</span>}

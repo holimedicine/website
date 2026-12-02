@@ -1,0 +1,56 @@
+---
+import { Picture } from 'astro:assets';
+import { resolveContentImage } from '../utils/content-image';
+
+interface Props {
+  /** Path stored in Keystatic, e.g. `/src/assets/images/przepisy/foo/cover.jpg`. */
+  src: string;
+  alt?: string;
+  class?: string;
+  /** Widths generated for the `srcset`; keep them close to the rendered size. */
+  widths: number[];
+  sizes: string;
+  loading?: 'lazy' | 'eager';
+  decoding?: 'async' | 'sync';
+}
+
+const {
+  src,
+  alt = '',
+  class: className,
+  widths,
+  sizes,
+  loading = 'lazy',
+  decoding = 'async',
+} = Astro.props;
+
+const resolved = resolveContentImage(src);
+
+if (!resolved) {
+  throw new Error(`ResponsiveImage: brak pliku obrazu („${src}”).`);
+}
+---
+
+{
+  resolved.kind === 'raster' ? (
+    <Picture
+      src={resolved.image}
+      alt={alt}
+      widths={widths}
+      sizes={sizes}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      class={className}
+      loading={loading}
+      decoding={decoding}
+    />
+  ) : (
+    <img
+      src={resolved.src}
+      alt={alt}
+      class={className}
+      loading={loading}
+      decoding={decoding}
+    />
+  )
+}

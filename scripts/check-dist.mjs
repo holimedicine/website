@@ -30,6 +30,13 @@ function extractRefs(html) {
   for (const match of html.matchAll(attrPattern)) {
     refs.push(match[1]);
   }
+  const srcsetPattern = /\bsrcset="([^"]*)"/gi;
+  for (const match of html.matchAll(srcsetPattern)) {
+    for (const candidate of match[1].split(',')) {
+      const url = candidate.trim().split(/\s+/, 1)[0];
+      if (url) refs.push(url);
+    }
+  }
   return refs;
 }
 

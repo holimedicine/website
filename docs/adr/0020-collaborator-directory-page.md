@@ -10,6 +10,8 @@
   an image field inside a collection entry as
   `<directory>/<entry-slug>/<filename>`. Flat files broke saving from the admin
   with a GitHub GraphQL deletion error.
+- Amended: 2026-12-02 — collaborator photos moved from `public/images/collaborators`
+  to `src/assets/images/collaborators` and are optimized; see ADR 0030.
 
 ## Context
 
