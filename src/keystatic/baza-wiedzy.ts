@@ -134,6 +134,17 @@ export const edukacja = collection({
       description: 'Krótki opis widoczny na karcie artykułu i pod tytułem.',
       multiline: true,
     }),
+    coverImage: fields.image({
+      label: 'Okładka / zdjęcie karty (opcjonalnie)',
+      description:
+        'Zdjęcie widoczne na karcie artykułu i na stronie artykułu. Przydatne zwłaszcza w Kąciku czytelniczym.',
+      directory: articleImages.directory,
+      publicPath: articleImages.publicPath,
+    }),
+    coverAlt: fields.text({
+      label: 'Opis okładki (alt)',
+      description: 'Krótki opis obrazu dla czytników ekranu.',
+    }),
     content: fields.mdx({
       label: 'Treść',
       components: {

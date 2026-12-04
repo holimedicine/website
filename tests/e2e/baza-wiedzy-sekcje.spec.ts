@@ -135,7 +135,9 @@ test('a topic page lists its articles', async ({ page }) => {
 });
 
 test('an empty topic shows the preparation message', async ({ page }) => {
-  const topic = topics.find((candidate) => candidate.slug === 'dziecko');
+  const topic = topics.find(
+    (candidate) => !articles.some((article) => article.topic === candidate.slug)
+  );
   expect(topic).toBeTruthy();
   if (!topic) return;
 

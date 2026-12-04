@@ -1,4 +1,6 @@
 ---
+import ResponsiveImage from './ResponsiveImage.astro';
+
 interface Props {
   title: string;
   teaser?: string;
@@ -7,28 +9,62 @@ interface Props {
   eyebrow?: string;
   /** Slugified legacy ID, used by the /edukacja/ hash redirect. */
   slug?: string;
+  /** Optional cover stored under `src/assets/images/...`. */
+  coverImage?: string;
+  coverAlt?: string;
 }
 
-const { title, teaser, href, status = 'published', eyebrow, slug } = Astro.props;
+const {
+  title,
+  teaser,
+  href,
+  status = 'published',
+  eyebrow,
+  slug,
+  coverImage,
+  coverAlt,
+} = Astro.props;
 const isDraft = status === 'draft';
 ---
 
 {
   isDraft ? (
     <article class="kb-card kb-card-draft" data-article-slug={slug}>
-      {eyebrow && <span class="kb-card-eyebrow">{eyebrow}</span>}
-      <h3>{title}</h3>
-      {teaser && <p>{teaser}</p>}
-      <span class="kb-card-soon">Wkrótce</span>
+      {coverImage && (
+        <ResponsiveImage
+          src={coverImage}
+          alt={coverAlt ?? ''}
+          class="kb-card-img"
+          widths={[240, 328, 480]}
+          sizes="(min-width: 1024px) 328px, (min-width: 761px) 30vw, calc(100vw - 48px)"
+        />
+      )}
+      <div class="kb-card-body">
+        {eyebrow && <span class="kb-card-eyebrow">{eyebrow}</span>}
+        <h3>{title}</h3>
+        {teaser && <p>{teaser}</p>}
+        <span class="kb-card-soon">Wkrótce</span>
+      </div>
     </article>
   ) : (
     <a class="kb-card" href={href} data-article-slug={slug}>
-      {eyebrow && <span class="kb-card-eyebrow">{eyebrow}</span>}
-      <h3>{title}</h3>
-      {teaser && <p>{teaser}</p>}
-      <span class="kb-card-action" aria-hidden="true">
-        Czytaj więcej →
-      </span>
+      {coverImage && (
+        <ResponsiveImage
+          src={coverImage}
+          alt={coverAlt ?? ''}
+          class="kb-card-img"
+          widths={[240, 328, 480]}
+          sizes="(min-width: 1024px) 328px, (min-width: 761px) 30vw, calc(100vw - 48px)"
+        />
+      )}
+      <div class="kb-card-body">
+        {eyebrow && <span class="kb-card-eyebrow">{eyebrow}</span>}
+        <h3>{title}</h3>
+        {teaser && <p>{teaser}</p>}
+        <span class="kb-card-action" aria-hidden="true">
+          Czytaj więcej →
+        </span>
+      </div>
     </a>
   )
 }

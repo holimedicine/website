@@ -38,10 +38,10 @@ rather than duplicating the rules.
 | [0024](./0024-static-site-search.md)                     | Static site search over recipes and the knowledge base | Accepted | 2026-11-23 (amended 2026-11-27)             |
 | [0025](./0025-seo-metadata-and-crawler-basics.md)        | SEO metadata, canonical URLs and crawler basics        | Accepted | 2026-11-26 (amended 2026-12-02)             |
 | [0026](./0026-recipe-authors.md)                         | Recipe author field and author in the recipe modal     | Accepted | 2026-11-26                                  |
-| [0027](./0027-baza-wiedzy-taxonomy-and-article-pages.md) | Baza wiedzy taxonomy, section pages and article pages  | Accepted | 2026-11-27 (amended 2026-11-30)             |
+| [0027](./0027-baza-wiedzy-taxonomy-and-article-pages.md) | Baza wiedzy taxonomy, section pages and article pages  | Accepted | 2026-11-27 (amended 2026-11-30, 2026-12-04) |
 | [0028](./0028-youtube-embeds.md)                         | YouTube embeds as a Keystatic content component        | Accepted | 2026-12-01                                  |
 | [0029](./0029-content-images-and-icons.md)               | Content images and icons in MDX bodies                 | Accepted | 2026-12-01 (amended 2026-12-02)             |
-| [0030](./0030-responsive-content-images.md)              | Responsive content images through astro:assets         | Accepted | 2026-12-02                                  |
+| [0030](./0030-responsive-content-images.md)              | Responsive content images through astro:assets         | Accepted | 2026-12-02 (amended 2026-12-04)              |
 
 ## When to add an ADR
 

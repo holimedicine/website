@@ -3,6 +3,7 @@
 - Status: Accepted
 - Date: 2026-11-27
 - Amended: 2026-11-30 — topic sections group article cards under topic headings and flow them in a responsive three/two/one-column grid
+- Amended: 2026-12-04 — articles gained optional `coverImage`/`coverAlt` fields rendered on cards and article pages
 
 ## Context
 
@@ -90,3 +91,16 @@ Topic pages at `/baza-wiedzy/<sekcja>/<temat>/` still exist and are reachable
 from article breadcrumbs, but the section page no longer links to them. The
 topic card component and its styles were removed. Draft articles remain
 non-clickable "Wkrótce" cards inside their topic block.
+
+## Amendment (2026-12-04)
+
+Articles can now carry an optional `coverImage`/`coverAlt` pair. The fields are
+defined in `src/content.config.ts` and the Keystatic `edukacja` collection, and
+files live in `src/assets/images/edukacja/<slug>/` like every other content
+image. `ArticleCard` renders the cover above the card body; the article page
+shows it above the body in a 280px column. Entries without a cover keep the
+previous card and page layout.
+
+The first users are the seven book recommendations in the "Kącik czytelniczy"
+section. They are flat articles (no topic) with `status: published`, an `order`
+from 1 to 7, the book author in `author`, and a two-sentence `teaser`.

@@ -64,6 +64,8 @@ const groups = sections
                   title={article.data.title}
                   teaser={article.data.teaser}
                   eyebrow={topic?.data.title}
+                  coverImage={article.data.coverImage}
+                  coverAlt={article.data.coverAlt}
                   href={articleHref(section.id, article.data.topic, article.id)}
                   slug={slugify(article.id)}
                 />

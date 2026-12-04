@@ -53,8 +53,11 @@ test('lists every published article grouped by section', async ({ page }) => {
 
 test('does not list draft articles', async ({ page }) => {
   await page.goto('edukacja/');
+  const headings = (await page.locator('.kb-card h3').allTextContents()).map((title) =>
+    title.trim()
+  );
   for (const draft of drafts) {
-    await expect(page.locator('.kb-card', { hasText: draft.title })).toHaveCount(0);
+    expect(headings).not.toContain(draft.title.trim());
   }
 });
 

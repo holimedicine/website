@@ -5,6 +5,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ArticleCard from '../../../components/ArticleCard.astro';
 import ContentRenderer from '../../../components/ContentRenderer.astro';
+import ResponsiveImage from '../../../components/ResponsiveImage.astro';
 import {
   articleHref,
   articlesForTopic,
@@ -119,6 +120,8 @@ const Content = article ? (await render(article)).Content : undefined;
                   title={entry.data.title}
                   teaser={entry.data.teaser}
                   status={entry.data.status}
+                  coverImage={entry.data.coverImage}
+                  coverAlt={entry.data.coverAlt}
                   href={
                     published
                       ? articleHref(section.id, topic.id, entry.id)
@@ -170,6 +173,17 @@ const Content = article ? (await render(article)).Content : undefined;
         />
 
         <p class="kb-article-meta">Autor: {article.data.author}</p>
+
+        {article.data.coverImage && (
+          <figure class="kb-article-cover">
+            <ResponsiveImage
+              src={article.data.coverImage}
+              alt={article.data.coverAlt ?? ''}
+              widths={[280, 420, 560]}
+              sizes="280px"
+            />
+          </figure>
+        )}
 
         <div class="rich-text kb-article-content">
           <ContentRenderer Content={Content} />

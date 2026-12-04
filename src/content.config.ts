@@ -43,6 +43,8 @@ const edukacja = defineCollection({
     title: z.string(),
     author: z.string().default('Donat Cupiał'),
     teaser: z.string().optional(),
+    coverImage: z.string().optional(),
+    coverAlt: z.string().optional(),
     section: z.string(),
     topic: z.string().optional(),
     order: z.number().default(0),

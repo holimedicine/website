@@ -1244,7 +1244,7 @@
     @apply grid grid-cols-3 gap-6;
   }
   .kb-card {
-    @apply relative flex flex-col overflow-hidden rounded-2xl border border-line bg-bg-card px-[22px] py-6 text-text-primary no-underline transition duration-300;
+    @apply relative flex flex-col overflow-hidden rounded-2xl border border-line bg-bg-card text-text-primary no-underline transition duration-300;
     box-shadow: 0 12px 30px rgba(27, 58, 75, 0.05);
   }
   .kb-card:hover,
@@ -1254,6 +1254,13 @@
   }
   .kb-card:focus-visible {
     outline-offset: -3px;
+  }
+  .kb-card-body {
+    @apply flex flex-1 flex-col px-[22px] py-6;
+  }
+  .kb-card-img {
+    @apply block w-full border-b border-line bg-bg-soft object-contain;
+    aspect-ratio: 2 / 3;
   }
   .kb-card h3 {
     @apply m-0 pr-2 text-[1.05rem];
@@ -1340,6 +1347,16 @@
     max-width: 820px;
     margin-left: auto;
     margin-right: auto;
+  }
+  .kb-article > .kb-article-cover {
+    max-width: 280px;
+    margin: 0 auto 2rem;
+  }
+  .kb-article-cover {
+    @apply overflow-hidden rounded-xl border border-line bg-bg-soft;
+  }
+  .kb-article-cover img {
+    @apply block h-auto w-full object-contain;
   }
   .kb-article-meta {
     @apply mb-6 text-[0.82rem] font-medium text-text-muted;

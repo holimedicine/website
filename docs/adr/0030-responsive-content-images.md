@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-12-02
+- Amended: 2026-12-04 — article cards and article pages render optional `edukacja` covers through the same resolver
 
 ## Context
 
@@ -61,3 +62,11 @@ being publicly served.
   render there.
 - `scripts/check-dist.mjs` validates `srcset` candidates in addition to
   `src`/`href`, so a typo in an image variant fails the build.
+
+## Amendment (2026-12-04)
+
+`edukacja` articles gained an optional `coverImage`/`coverAlt` pair. It uses the
+same storage and resolver as every other content image; `ArticleCard` requests
+widths `240/328/480` in a 2:3 `object-contain` frame, and the article page
+requests `280/420/560` in a 280px column. A missing file still fails the build
+or render instead of producing an empty image.

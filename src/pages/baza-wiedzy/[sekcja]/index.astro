@@ -95,6 +95,8 @@ const breadcrumbs = [
                         title={article.data.title}
                         teaser={article.data.teaser}
                         status={article.data.status}
+                        coverImage={article.data.coverImage}
+                        coverAlt={article.data.coverAlt}
                         href={
                           published
                             ? articleHref(section.id, topic.id, article.id)
@@ -129,6 +131,8 @@ const breadcrumbs = [
                   title={article.data.title}
                   teaser={article.data.teaser}
                   status={article.data.status}
+                  coverImage={article.data.coverImage}
+                  coverAlt={article.data.coverAlt}
                   href={
                     published
                       ? articleHref(section.id, article.data.topic, article.id)
