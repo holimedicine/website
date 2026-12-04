@@ -101,6 +101,6 @@ image. `ArticleCard` renders the cover above the card body; the article page
 shows it above the body in a 280px column. Entries without a cover keep the
 previous card and page layout.
 
-The first users are the seven book recommendations in the "Kącik czytelniczy"
+The first users are the eight book recommendations in the "Kącik czytelniczy"
 section. They are flat articles (no topic) with `status: published`, an `order`
-from 1 to 7, the book author in `author`, and a two-sentence `teaser`.
+from 1 to 8, the book author in `author`, and a two-sentence `teaser`.
