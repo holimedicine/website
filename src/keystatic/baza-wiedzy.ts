@@ -52,10 +52,11 @@ export const sekcjeBazyWiedzy = collection({
     kind: fields.select({
       label: 'Typ sekcji',
       description:
-        '„Artykuły” to zwykła sekcja z artykułami. „Suplementy” prowadzi do istniejącej strony suplementów.',
+        '„Artykuły” to zwykła sekcja z artykułami. „Suplementy” prowadzi do istniejącej strony suplementów. „Kąciki” to sekcje tematyczne, np. Kącik czytelniczy lub Kącik filmowy.',
       options: [
         { label: 'Artykuły', value: 'articles' },
         { label: 'Suplementy', value: 'supplements' },
+        { label: 'Kąciki', value: 'kaciki' },
       ],
       defaultValue: 'articles',
     }),

@@ -2,7 +2,7 @@ export type KnowledgeSection = {
   id: string;
   title: string;
   order: number;
-  kind: 'articles' | 'supplements';
+  kind: 'articles' | 'supplements' | 'kaciki';
   href?: string;
 };
 

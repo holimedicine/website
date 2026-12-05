@@ -4,6 +4,7 @@
 - Date: 2026-11-27
 - Amended: 2026-11-30 — topic sections group article cards under topic headings and flow them in a responsive three/two/one-column grid
 - Amended: 2026-12-04 — articles gained optional `coverImage`/`coverAlt` fields rendered on cards and article pages
+- Amended: 2026-12-05 — added the `kaciki` section type and the "Kącik filmowy" section
 
 ## Context
 
@@ -104,3 +105,18 @@ previous card and page layout.
 The first users are the thirteen book recommendations in the "Kącik czytelniczy"
 section. They are flat articles (no topic) with `status: published`, an `order`
 from 1 to 13, the book author in `author`, and a two-sentence `teaser`.
+
+## Amendment (2026-12-05)
+
+The section `kind` enum gained a third value, `kaciki` ("Kąciki"). A `kaciki`
+section behaves like a normal article section — it gets its own page at
+`/baza-wiedzy/<sekcja>/`, appears as a hub tile and in the nav dropdown — but is
+labelled separately in Keystatic so editors can tell the thematic corners apart
+from the main article sections.
+
+"Kącik czytelniczy" stays a top-level section and now uses `kind: kaciki`; its
+thirteen book recommendations remain flat articles. A new "Kącik filmowy"
+section (`sekcje-bazy-wiedzy/kacik-filmowy.json`, `kind: kaciki`) was added after
+it. The hub and the nav therefore list: Zacznij tutaj, Styl życia, Żywienie,
+Suplementy, Ruch, Zdrowie według układów, Co mówi nauka?, Kącik czytelniczy,
+Kącik filmowy.

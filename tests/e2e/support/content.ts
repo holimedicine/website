@@ -23,7 +23,7 @@ export type KnowledgeSection = {
   slug: string;
   title: string;
   order: number;
-  kind: 'articles' | 'supplements';
+  kind: 'articles' | 'supplements' | 'kaciki';
   href?: string;
 };
 
@@ -130,7 +130,12 @@ export function listKnowledgeSections(): KnowledgeSection[] {
         slug: file.slice(0, -'.json'.length),
         title: String(data.title ?? ''),
         order: Number(data.order ?? 0),
-        kind: data.kind === 'supplements' ? ('supplements' as const) : ('articles' as const),
+        kind:
+          data.kind === 'supplements'
+            ? ('supplements' as const)
+            : data.kind === 'kaciki'
+              ? ('kaciki' as const)
+              : ('articles' as const),
         href: data.href ? String(data.href) : undefined,
       };
     })

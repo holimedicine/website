@@ -7,7 +7,7 @@ const sekcjeBazyWiedzy = defineCollection({
     title: z.string(),
     order: z.number().default(0),
     summary: z.string().default(''),
-    kind: z.enum(['articles', 'supplements']).default('articles'),
+    kind: z.enum(['articles', 'supplements', 'kaciki']).default('articles'),
     href: z.string().optional(),
   }),
 });
