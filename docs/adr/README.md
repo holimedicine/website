@@ -42,6 +42,7 @@ rather than duplicating the rules.
 | [0028](./0028-youtube-embeds.md)                         | YouTube embeds as a Keystatic content component        | Accepted | 2026-12-01                                  |
 | [0029](./0029-content-images-and-icons.md)               | Content images and icons in MDX bodies                 | Accepted | 2026-12-01 (amended 2026-12-02)             |
 | [0030](./0030-responsive-content-images.md)              | Responsive content images through astro:assets         | Accepted | 2026-12-02 (amended 2026-12-04)              |
+| [0031](./0031-print-stylesheet-and-printable-modals.md)  | Print stylesheet and printable recipe/product modals   | Accepted | 2026-12-05                                  |
 
 ## When to add an ADR
 

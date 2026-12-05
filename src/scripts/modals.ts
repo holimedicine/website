@@ -23,8 +23,20 @@ export function initModalGroup({
 }: ModalGroupOptions): void {
   const dialogs = Array.from(document.querySelectorAll<HTMLDialogElement>(dialogSelector));
 
+  // Mirrors the open state on <body> so the print stylesheet can hide the page
+  // around an open dialog without relying solely on :has().
+  const syncBodyState = () => {
+    document.body.classList.toggle(
+      'has-open-dialog',
+      dialogs.some((dialog) => dialog.open)
+    );
+  };
+
   const closeDialog = (dialog: HTMLDialogElement) => {
-    if (dialog.open) dialog.close();
+    if (dialog.open) {
+      dialog.close();
+      syncBodyState();
+    }
   };
 
   const openDialog = (dialog: HTMLDialogElement) => {
@@ -34,7 +46,10 @@ export function initModalGroup({
 
     onOpen?.(dialog);
 
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      dialog.showModal();
+      syncBodyState();
+    }
   };
 
   const dialogFromHash = () => {
@@ -80,6 +95,12 @@ export function initModalGroup({
     });
 
     dialog.addEventListener('close', () => {
+      // The print helper closes and immediately re-shows the dialog as a
+      // non-modal element so it can paginate. Ignore that transient close.
+      if (dialog.open) return;
+
+      syncBodyState();
+
       if (window.location.hash === `#${dialog.id}`) {
         window.history.replaceState(
           null,
@@ -92,4 +113,5 @@ export function initModalGroup({
 
   window.addEventListener('hashchange', syncWithHash);
   syncWithHash();
+  syncBodyState();
 }

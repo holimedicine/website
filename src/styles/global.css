@@ -415,6 +415,34 @@
   .btn-secondary:hover {
     background: rgba(43, 88, 118, 0.08);
   }
+  .print-button {
+    @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-line bg-transparent px-3.5 py-2 text-[0.78rem] font-semibold text-text-muted transition-colors;
+  }
+  .print-button:hover,
+  .print-button:focus-visible {
+    @apply border-accent-soft text-text-primary;
+  }
+  .print-button svg {
+    @apply h-3.5 w-3.5;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .print-button {
+      @apply transition-none;
+    }
+  }
+  .article-toolbar {
+    @apply mb-6 flex flex-wrap items-center justify-between gap-3;
+  }
+  .article-toolbar .kb-article-meta {
+    @apply m-0;
+  }
+  .modal-meta-row {
+    @apply mb-2 flex flex-wrap items-center justify-between gap-3;
+  }
+  .modal-meta-row .recipe-modal-author,
+  .modal-meta-row .prod-modal-author {
+    @apply m-0 pr-0;
+  }
 
   /* PAGE HEADER (subpages) */
   .page-header {
@@ -1340,6 +1368,7 @@
   .kb-article {
     @apply pt-8;
   }
+  .kb-article > .article-toolbar,
   .kb-article > .kb-breadcrumbs,
   .kb-article > .kb-article-meta,
   .kb-article > .kb-article-content,

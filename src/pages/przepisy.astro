@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import ContentRenderer from '../components/ContentRenderer.astro';
+import PrintButton from '../components/PrintButton.astro';
 import ResponsiveImage from '../components/ResponsiveImage.astro';
 
 const recipes = await getCollection('przepisy');
@@ -84,6 +85,7 @@ const recipeDialogs = await Promise.all(
 
     {groups.map(({ category, entries }, index) => (
       <div class:list={['subcat-panel', { active: index === 0 }]} id={category.id}>
+        <h2 class="sub-title print-only">{category.data.title}</h2>
         {entries.length === 0 ? (
           <p class="recipe-empty">Brak przepisów w tej kategorii.</p>
         ) : (
@@ -150,7 +152,10 @@ const recipeDialogs = await Promise.all(
         <div class="recipe-modal-body">
           {entry.data.tag && <p class="recipe-modal-tag">{entry.data.tag}</p>}
           <h2 id={`przepis-${entry.id}-title`}>{entry.data.title}</h2>
-          <p class="recipe-modal-author">Autor: {entry.data.author}</p>
+          <div class="modal-meta-row">
+            <p class="recipe-modal-author">Autor: {entry.data.author}</p>
+            <PrintButton label="Drukuj przepis" />
+          </div>
           {entry.data.summary && <p class="recipe-modal-summary">{entry.data.summary}</p>}
 
           {hasContent ? (

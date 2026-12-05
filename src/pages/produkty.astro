@@ -3,6 +3,7 @@ import { getCollection, getEntry, render } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import ContentRenderer from '../components/ContentRenderer.astro';
+import PrintButton from '../components/PrintButton.astro';
 import ResponsiveImage from '../components/ResponsiveImage.astro';
 import { withBase } from '../utils/url';
 import { slugify } from '../utils/slug';
@@ -200,7 +201,10 @@ const productDialogs = await Promise.all(
 
         <div class="prod-modal-body">
           <h2 id={`${dialogId}-title`}>{entry.data.title}</h2>
-          <p class="prod-modal-author">Autor: {entry.data.author}</p>
+          <div class="modal-meta-row">
+            <p class="prod-modal-author">Autor: {entry.data.author}</p>
+            <PrintButton label="Drukuj produkt" />
+          </div>
           {entry.data.examples && <p class="prod-modal-eg">{entry.data.examples}</p>}
           {entry.data.summary && <p class="prod-modal-summary">{entry.data.summary}</p>}
 

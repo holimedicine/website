@@ -1,0 +1,188 @@
+import { expect, test } from '@playwright/test';
+import {
+  listCategories,
+  listEntries,
+  listProductSections,
+  listProducts,
+  listPublishedArticles,
+} from './support/content';
+import { slugify } from '../../src/utils/slug';
+
+const article = listPublishedArticles().find((entry) => entry.hasContent);
+
+const articlePath = (entry: NonNullable<typeof article>) =>
+  entry.topic
+    ? `baza-wiedzy/${entry.section}/${entry.topic}/${entry.slug}/`
+    : `baza-wiedzy/${entry.section}/${entry.slug}/`;
+
+test.describe('print styles', () => {
+  test('prints an article without site chrome and with a source URL', async ({ page }) => {
+    if (!article) throw new Error('No published article with content found');
+
+    await page.goto(articlePath(article));
+    await page.emulateMedia({ media: 'print' });
+
+    await expect(page.locator('.nav')).toBeHidden();
+    await expect(page.locator('.site-footer')).toBeHidden();
+    await expect(page.locator('.kb-breadcrumbs')).toBeHidden();
+    await expect(page.locator('.print-button')).toBeHidden();
+    await expect(page.locator('.kb-article-content')).toBeVisible();
+    await expect(page.locator('.print-footer')).toBeVisible();
+    await expect(page.locator('[data-print-url]')).toHaveText(page.url());
+  });
+
+  test('the print button calls window.print', async ({ page }) => {
+    if (!article) throw new Error('No published article with content found');
+
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'print', {
+        configurable: true,
+        value: () => {
+          (window as unknown as { __printCalled?: boolean }).__printCalled = true;
+        },
+      });
+    });
+
+    await page.goto(articlePath(article));
+    await page.locator('.print-button').click();
+
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { __printCalled?: boolean }).__printCalled
+      )
+    ).toBe(true);
+  });
+
+  test('reveals the active recipe category and hides card images on paper', async ({ page }) => {
+    test.skip(listCategories().length === 0, 'No recipe categories configured');
+
+    await page.goto('przepisy/');
+    await page.emulateMedia({ media: 'print' });
+
+    // Tabs disappear; the active tab title becomes the printed category heading.
+    await expect(page.locator('.subcat-tabs')).toBeHidden();
+    const activePanel = page.locator('.subcat-panel.active');
+    await expect(activePanel.locator('.print-only.sub-title')).toBeVisible();
+
+    const grid = activePanel.locator('.recipes-grid');
+    if ((await grid.count()) > 0) {
+      await expect
+        .poll(() => grid.evaluate((element) => getComputedStyle(element).opacity))
+        .toBe('1');
+    }
+
+    const images = activePanel.locator('.recipe-img');
+    if ((await images.count()) > 0) {
+      await expect(images.first()).toBeHidden();
+    }
+  });
+
+  test('makes scroll-reveal sections below the fold visible on paper', async ({ page }) => {
+    await page.goto('produkty/');
+
+    // The last product grid sits far below the viewport, so its IntersectionObserver
+    // has not revealed it yet on screen.
+    const lastGrid = page.locator('.prod-grid').last();
+    await expect
+      .poll(() => lastGrid.evaluate((element) => getComputedStyle(element).opacity))
+      .toBe('0');
+
+    await page.emulateMedia({ media: 'print' });
+
+    await expect
+      .poll(() => lastGrid.evaluate((element) => getComputedStyle(element).opacity))
+      .toBe('1');
+  });
+
+  test('prints only the open recipe modal', async ({ page }) => {
+    const recipe = listEntries('przepisy').find((entry) => entry.hasContent);
+    if (!recipe) throw new Error('No recipe with content found');
+
+    await page.goto(`przepisy/#przepis-${recipe.slug}`);
+    const dialog = page.locator(`#przepis-${recipe.slug}`);
+    await expect(dialog).toBeVisible();
+
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    await page.emulateMedia({ media: 'print' });
+
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('.page-header')).toBeHidden();
+    await expect(page.locator('.nav')).toBeHidden();
+    await expect(dialog.locator('.recipe-modal-content')).toBeVisible();
+    await expect(dialog.locator('.recipe-modal-close')).toBeHidden();
+    await expect(dialog.locator('.print-button')).toBeHidden();
+    await expect(page.locator('.print-footer')).toBeVisible();
+
+    await expect
+      .poll(() => dialog.evaluate((element) => getComputedStyle(element).position))
+      .toBe('static');
+    await expect
+      .poll(() =>
+        dialog
+          .locator('.recipe-modal-scroll')
+          .evaluate((element) => getComputedStyle(element).overflowY)
+      )
+      .toBe('visible');
+
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  });
+
+  test('prints only the open product modal', async ({ page }) => {
+    const products = listProducts();
+    const cardSection = listProductSections().find(
+      (section) => section.display === 'cards' && section.items.length > 0
+    );
+    const productSlug = cardSection?.items.find((slug) =>
+      products.some((product) => product.slug === slug && product.hasContent)
+    );
+
+    test.skip(!productSlug, 'No product with content in a card section found');
+    if (!productSlug) return;
+
+    const dialogId = `produkt-${slugify(productSlug)}`;
+    await page.goto(`produkty/#${dialogId}`);
+    const dialog = page.locator(`#${dialogId}`);
+    await expect(dialog).toBeVisible();
+
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    await page.emulateMedia({ media: 'print' });
+
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('.page-header')).toBeHidden();
+    await expect(dialog.locator('.prod-modal-content')).toBeVisible();
+    await expect(dialog.locator('.prod-modal-close')).toBeHidden();
+    await expect(dialog.locator('.print-button')).toBeHidden();
+
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  });
+
+  test('lets supplement tables use the full print width', async ({ page }) => {
+    await page.goto('produkty/');
+
+    // The current CMS content has no table section, so inject the same markup
+    // the page would render. This keeps the test focused on the print CSS.
+    await page.evaluate(() => {
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      wrap.innerHTML =
+        '<table class="prod-table"><thead><tr><th>Substancja</th><th>Preparat</th></tr></thead><tbody><tr><td>Przykład</td><td>Przykład</td></tr></tbody></table>';
+      document.querySelector('.section')?.append(wrap);
+    });
+
+    await page.emulateMedia({ media: 'print' });
+
+    const tableWrap = page.locator('.table-wrap');
+    const table = tableWrap.locator('table.prod-table');
+
+    await expect(tableWrap).toBeVisible();
+    await expect
+      .poll(() => tableWrap.evaluate((element) => getComputedStyle(element).overflowX))
+      .toBe('visible');
+    await expect
+      .poll(() => table.evaluate((element) => getComputedStyle(element).minWidth))
+      .toBe('0px');
+    await expect
+      .poll(() => table.locator('thead').evaluate((element) => getComputedStyle(element).display))
+      .toBe('table-header-group');
+  });
+});

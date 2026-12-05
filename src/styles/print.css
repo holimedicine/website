@@ -1,0 +1,601 @@
+/*
+ * Print styles for article pages, the supplements page, and recipe/product
+ * modals. Imported after `global.css` in `Layout.astro`. The rules here are
+ * unlayered, so they outrank Tailwind's `base`/`components`/`utilities` layers
+ * without needing `!important` for most overrides.
+ */
+
+@page {
+  size: A4;
+  margin: 16mm 15mm 18mm;
+}
+
+/* Visible only on paper. */
+.print-only,
+.print-footer {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #111;
+  }
+
+  body {
+    overflow: visible !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  /* Scroll-reveal sections below the fold never ran their observer. */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Site chrome and interactive-only affordances. */
+  .nav,
+  .site-footer,
+  .kb-breadcrumbs,
+  .subcat-tabs,
+  .print-button,
+  .recipe-card-open,
+  .prod-card-open,
+  .collab-card-open,
+  .profile-card-open,
+  .recipe-modal-close,
+  .prod-modal-close,
+  .collab-modal-close,
+  .profile-modal-close,
+  .prod-card-more,
+  .kb-card-action {
+    display: none !important;
+  }
+
+  a {
+    color: #111;
+    text-decoration: underline;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid-page;
+    color: #111;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Layout resets: @page provides the margins. */
+  .site-container,
+  .nav-inner {
+    max-width: none;
+    padding: 0;
+  }
+
+  .section,
+  .kb-page,
+  .kb-article,
+  .search-section,
+  .page-body-tight {
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .page-header {
+    background: none !important;
+    border: 0 !important;
+    padding: 0 0 10pt !important;
+    overflow: visible !important;
+  }
+
+  .page-header .eyebrow {
+    color: #444;
+    font-size: 8pt;
+    letter-spacing: 0.12em;
+  }
+
+  .page-header h1 {
+    margin: 4pt 0 0;
+    font-size: 20pt;
+    line-height: 1.2;
+  }
+
+  .page-header .lead {
+    margin: 6pt 0 0;
+    color: #333;
+    font-size: 10.5pt;
+  }
+
+  /* Articles */
+  .kb-article > .article-toolbar,
+  .kb-article > .kb-breadcrumbs,
+  .kb-article > .kb-article-meta,
+  .kb-article > .kb-article-content,
+  .kb-article > .kb-disclaimer {
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .article-toolbar {
+    display: block;
+    margin: 0 0 8pt;
+  }
+
+  .kb-article-meta {
+    margin: 0;
+    color: #333;
+    font-size: 9pt;
+  }
+
+  .kb-article-cover {
+    max-width: 45mm;
+    margin: 0 auto 8pt;
+    border: 0;
+    background: none;
+  }
+
+  .kb-article-cover img {
+    border: 0;
+  }
+
+  .kb-disclaimer {
+    margin-top: 12pt;
+    border: 1px solid #bbb;
+    border-radius: 0;
+    background: none;
+    padding: 6pt 8pt;
+    color: #333;
+    font-size: 8.5pt;
+  }
+
+  /* Long-form copy reads better in a print serif. */
+  .rich-text,
+  .recipe-modal-content,
+  .prod-modal-content {
+    color: #111;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 10.8pt;
+    line-height: 1.5;
+  }
+
+  .rich-text h2,
+  .rich-text h3,
+  .rich-text h4 {
+    color: #111;
+    font-family: var(--font-display);
+    break-after: avoid-page;
+  }
+
+  .rich-text h2 {
+    margin: 14pt 0 5pt;
+    font-size: 15pt;
+  }
+
+  .rich-text h3 {
+    margin: 12pt 0 4pt;
+    font-size: 12.5pt;
+  }
+
+  .rich-text h4 {
+    margin: 10pt 0 3pt;
+    font-size: 11pt;
+  }
+
+  .rich-text p {
+    margin: 0 0 6pt;
+    line-height: 1.5;
+  }
+
+  .rich-text ul,
+  .rich-text ol {
+    margin: 0 0 6pt;
+    padding-left: 1.2em;
+  }
+
+  .rich-text li {
+    margin-bottom: 2pt;
+  }
+
+  .rich-text strong,
+  .rich-text em {
+    color: #000;
+  }
+
+  .rich-text table,
+  .prod-table {
+    width: 100%;
+    min-width: 0;
+    border-collapse: collapse;
+    font-size: 9pt;
+  }
+
+  .rich-text th,
+  .rich-text td,
+  .prod-table th,
+  .prod-table td {
+    border: 1px solid #bbb;
+    background: none !important;
+    padding: 3pt 5pt;
+    color: #111;
+  }
+
+  .prod-table thead {
+    display: table-header-group;
+  }
+
+  .prod-table tr,
+  .rich-text tr {
+    break-inside: avoid;
+  }
+
+  .table-wrap {
+    overflow: visible !important;
+    border: 1px solid #bbb;
+    border-radius: 0;
+    background: none;
+  }
+
+  /* Card grids become compact lists; images are only printed in the item view. */
+  .recipes-grid,
+  .prod-grid,
+  .kb-grid,
+  .collab-grid,
+  .profiles-grid,
+  .phil-grid,
+  .services-grid {
+    display: block;
+  }
+
+  .recipe-card,
+  .prod-card,
+  .kb-card,
+  .collab-card,
+  .profile-card,
+  .service-item,
+  .phil-card {
+    break-inside: avoid;
+    border: 0;
+    border-bottom: 1px solid #ccc;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    padding: 6pt 0;
+  }
+
+  .recipe-card h3,
+  .prod-card h3,
+  .kb-card h3,
+  .collab-card h3,
+  .profile-card h3,
+  .service-item h3,
+  .phil-card h3 {
+    margin: 0;
+    padding: 0;
+    font-size: 11pt;
+  }
+
+  .recipe-card p,
+  .prod-card p,
+  .kb-card p,
+  .collab-card p,
+  .profile-card p,
+  .service-item p,
+  .phil-card p {
+    margin: 2pt 0 0;
+    padding: 0;
+    color: #333;
+    font-size: 9.5pt;
+  }
+
+  .recipe-img,
+  .prod-card-img,
+  .kb-card-img,
+  .collab-card img {
+    display: none;
+  }
+
+  .recipe-tag,
+  .kb-card-eyebrow,
+  .prod-eg {
+    margin: 0 0 2pt;
+    padding: 0;
+    color: #444;
+    font-size: 8pt;
+  }
+
+  .kb-card-body,
+  .prod-card-body,
+  .collab-card-body {
+    padding: 0;
+  }
+
+  .profile-card-bio {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+  }
+
+  /* Recipes: only the active category prints; its tab title becomes a heading. */
+  .subcat-panel {
+    display: none !important;
+  }
+
+  .subcat-panel.active {
+    display: block !important;
+  }
+
+  .subcat-panel .print-only.sub-title {
+    display: block;
+    margin: 0 0 8pt;
+    font-size: 15pt;
+  }
+
+  /* Supplements */
+  .prod-intro {
+    margin: 0 0 10pt;
+    border: 1px solid #bbb;
+    border-radius: 0;
+    background: none;
+    padding: 6pt 8pt;
+    color: #333;
+    font-size: 9.5pt;
+  }
+
+  .prod-section {
+    margin-bottom: 12pt;
+  }
+
+  .prod-section h2 {
+    break-after: avoid-page;
+  }
+
+  .prod-lead {
+    margin: 0 0 6pt;
+    color: #333;
+    font-size: 9.5pt;
+  }
+
+  /* Images and embeds */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  figure,
+  .content-image,
+  .content-image-inline,
+  .kb-article-cover,
+  .youtube-embed {
+    break-inside: avoid;
+  }
+
+  .content-image {
+    margin: 8pt 0;
+  }
+
+  .content-image--left,
+  .content-image--right {
+    max-width: 42%;
+  }
+
+  .content-image img,
+  .content-image-inline img,
+  .kb-article-cover img {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .content-image figcaption,
+  .content-image-inline-caption,
+  .youtube-embed-caption {
+    color: #444;
+    font-size: 8.5pt;
+  }
+
+  .content-image figcaption,
+  .content-image-inline-caption {
+    text-align: left;
+  }
+
+  .youtube-embed-frame {
+    display: none !important;
+  }
+
+  .youtube-embed-caption {
+    margin: 0;
+  }
+
+  .youtube-embed-caption span {
+    display: none;
+  }
+
+  /* Modals print only the open item. The body class is set by modals.ts;
+     :has() covers pages where the class is not available. */
+  body.has-open-dialog > :not(dialog[open]):not(.print-footer),
+  body:has(dialog[open]) > :not(dialog[open]):not(.print-footer) {
+    display: none !important;
+  }
+
+  dialog[open] {
+    position: static !important;
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  dialog[open]::backdrop {
+    display: none !important;
+  }
+
+  dialog[open] .recipe-modal-scroll,
+  dialog[open] .prod-modal-scroll,
+  dialog[open] .collab-modal-scroll,
+  dialog[open] .profile-modal-scroll {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .recipe-modal-body,
+  .prod-modal-body,
+  .collab-modal-body,
+  .profile-modal-body {
+    padding: 0 !important;
+  }
+
+  .recipe-modal-img,
+  .prod-modal-img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 60mm;
+    margin: 0 auto 8pt;
+    border: 0;
+    border-radius: 0;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  .recipe-modal-tag {
+    margin: 0 0 2pt;
+    padding: 0;
+    color: #444;
+    font-size: 8.5pt;
+  }
+
+  .recipe-modal-body h2,
+  .prod-modal-body h2,
+  .collab-modal-body h2,
+  .profile-modal-body h2 {
+    margin: 0 0 6pt;
+    padding: 0;
+    font-size: 18pt;
+    line-height: 1.2;
+  }
+
+  .modal-meta-row {
+    display: block;
+    margin: 0 0 4pt;
+  }
+
+  .recipe-modal-author,
+  .prod-modal-author {
+    margin: 0;
+    padding: 0;
+    color: #333;
+    font-size: 9pt;
+  }
+
+  .recipe-modal-summary,
+  .prod-modal-summary,
+  .collab-modal-summary {
+    margin: 6pt 0 8pt;
+    color: #222;
+    font-size: 10.5pt;
+  }
+
+  .prod-modal-eg {
+    margin: 2pt 0 0;
+    padding: 0;
+    color: #444;
+    font-size: 9pt;
+  }
+
+  .prod-modal-details {
+    display: block;
+    margin: 8pt 0;
+    border: 1px solid #bbb;
+    border-radius: 0;
+    padding: 6pt 8pt;
+  }
+
+  .prod-modal-details div {
+    display: block;
+    margin: 0 0 4pt;
+  }
+
+  .prod-modal-details dt {
+    color: #444;
+    font-size: 8pt;
+  }
+
+  .prod-modal-details dd {
+    margin: 0;
+    color: #111;
+  }
+
+  .recipe-modal-empty {
+    border: 1px solid #bbb;
+    border-radius: 0;
+    padding: 6pt 8pt;
+    color: #333;
+    font-size: 9.5pt;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .prod-modal-link {
+    display: inline !important;
+    border: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+    color: #111 !important;
+    text-decoration: underline;
+  }
+
+  .prod-modal-link::after,
+  .rich-text a[href^='http']::after,
+  .kb-disclaimer a[href^='http']::after,
+  .youtube-embed-caption a::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  /* Source URL at the end of every printed page/fragment. */
+  .print-footer {
+    display: block !important;
+    margin-top: 14pt;
+    border-top: 1px solid #bbb;
+    padding-top: 5pt;
+    color: #555;
+    font-size: 8.5pt;
+    text-align: left;
+  }
+
+  .print-footer a {
+    color: #555;
+  }
+
+  /* Avoid ink-heavy gradients on pages outside the three main content types. */
+  .knowledge-tile,
+  .partners-cta,
+  .contact-box {
+    border: 1px solid #bbb !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: #111 !important;
+  }
+}
