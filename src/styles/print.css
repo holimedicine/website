@@ -7,12 +7,28 @@
 
 @page {
   size: A4;
-  margin: 16mm 15mm 18mm;
+  /* Firefox/Safari reserve the page margins here; Chromium overrides this
+     below and reproduces the same margins as body padding instead. */
+  margin: 18mm 15mm 30mm;
+}
+
+/*
+ * Chromium moves the fixed print header/footer relative to the content box, so
+ * @page margins alone cannot keep them out of the text. Zero the page margins
+ * and use body padding with `box-decoration-break: clone` instead; Chromium
+ * repeats that padding on every page. Firefox does not clone body padding and
+ * WebKit has a fixed-position pagination bug, so both keep the @page margins
+ * and use negative band offsets instead.
+ */
+@supports (box-decoration-break: clone) and (not (-moz-appearance: none)) and (not (-webkit-touch-callout: none)) {
+  @page {
+    margin: 0;
+  }
 }
 
 /* Visible only on paper. */
 .print-only,
-.print-footer {
+.print-chrome {
   display: none;
 }
 
@@ -421,8 +437,8 @@
 
   /* Modals print only the open item. The body class is set by modals.ts;
      :has() covers pages where the class is not available. */
-  body.has-open-dialog > :not(dialog[open]):not(.print-footer),
-  body:has(dialog[open]) > :not(dialog[open]):not(.print-footer) {
+  body.has-open-dialog > :not(dialog[open]):not(.print-chrome),
+  body:has(dialog[open]) > :not(dialog[open]):not(.print-chrome) {
     display: none !important;
   }
 
@@ -574,19 +590,120 @@
     display: block;
   }
 
-  /* Source URL at the end of every printed page/fragment. */
-  .print-footer {
-    display: block !important;
-    margin-top: 14pt;
-    border-top: 1px solid #bbb;
-    padding-top: 5pt;
-    color: #555;
-    font-size: 8.5pt;
-    text-align: left;
+  /* Running header/footer. Fixed boxes repeat on every printed page in
+     Chromium and Firefox; WebKit has a known fixed-position pagination bug.
+     See ADR 0032 for the browser-specific margin strategy below. */
+  .print-chrome {
+    display: block;
   }
 
-  .print-footer a {
+  .print-band {
+    position: fixed;
+    left: 15mm;
+    right: 15mm;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8mm;
     color: #555;
+    font-family: var(--font-display);
+    font-size: 8pt;
+    line-height: 1.35;
+  }
+
+  .print-band-header {
+    /* Negative offset keeps the band inside the @page margin (Firefox/Safari). */
+    top: -11mm;
+    border-bottom: 0.5pt solid #d0d0d0;
+    padding-bottom: 2mm;
+  }
+
+  .print-band-footer {
+    bottom: -25mm;
+    align-items: flex-end;
+    border-top: 0.5pt solid #d0d0d0;
+    padding-top: 2.5mm;
+  }
+
+  /* Chromium adds the same margins as repeated body padding so the bands can
+     sit in the blank margin area (top 7mm / bottom 5mm from the page edge).
+     Keep this after the base band offsets so it wins on source order. */
+  @supports (box-decoration-break: clone) and (not (-moz-appearance: none)) and (not (-webkit-touch-callout: none)) {
+    body {
+      padding: 18mm 15mm 30mm;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .print-band-header {
+      top: 7mm;
+    }
+
+    .print-band-footer {
+      bottom: 5mm;
+    }
+  }
+
+  .print-wordmark {
+    color: #9a9a9a;
+    font-size: 7.5pt;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .print-path,
+  .print-url {
+    color: #555;
+    font-size: 7.5pt;
+    overflow-wrap: anywhere;
+  }
+
+  .print-path {
+    text-align: right;
+  }
+
+  .print-band-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1mm;
+    min-width: 0;
+  }
+
+  .print-qr {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    flex-shrink: 0;
+  }
+
+  /* White padding is the QR quiet zone (≈4.5 modules) — keep it unbroken. */
+  .print-qr-code {
+    background: #fff;
+    padding: 2.5mm;
+    line-height: 0;
+  }
+
+  .print-qr-code svg {
+    display: block;
+    width: 16mm;
+    height: 16mm;
+  }
+
+  .print-qr-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5mm;
+    margin: 0;
+    color: #555;
+    font-size: 7pt;
+    line-height: 1.3;
+  }
+
+  .print-qr-label span:first-child {
+    color: #111;
+    font-weight: 600;
   }
 
   /* Avoid ink-heavy gradients on pages outside the three main content types. */

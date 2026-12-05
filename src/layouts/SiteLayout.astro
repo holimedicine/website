@@ -2,7 +2,8 @@
 import Layout from './Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { absoluteUrl, normalizePath, SITE_NAME } from '../utils/seo';
+import PrintChrome from '../components/PrintChrome.astro';
+import { absoluteUrl, normalizePath } from '../utils/seo';
 
 interface Props {
   title?: string;
@@ -20,6 +21,7 @@ const { title, description, navOverlay = false, canonicalPath, image, type, noin
   Astro.props;
 
 const canonical = absoluteUrl(canonicalPath ?? normalizePath(Astro.url.pathname));
+const printPath = normalizePath(canonicalPath ?? Astro.url.pathname);
 ---
 
 <Layout
@@ -33,9 +35,7 @@ const canonical = absoluteUrl(canonicalPath ?? normalizePath(Astro.url.pathname)
   <slot name="head" slot="head" />
   <Nav overlay={navOverlay} />
   <slot />
-  <div class="print-footer" aria-hidden="true">
-    {SITE_NAME} · <span data-print-url>{canonical}</span>
-  </div>
+  <PrintChrome path={printPath} url={canonical} />
   <Footer />
 
   <script>

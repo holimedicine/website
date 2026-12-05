@@ -1,0 +1,34 @@
+---
+import { bookingQrSvg, PRINT_BOOKING_URL } from '../utils/print-qr';
+
+interface Props {
+  /** Page path shown in the running header (build-time value; refreshed before printing). */
+  path: string;
+  /** Absolute canonical URL shown in the running footer. */
+  url: string;
+}
+
+const { path, url } = Astro.props;
+const qrSvg = bookingQrSvg();
+const bookingLabel = PRINT_BOOKING_URL.replace(/^https?:\/\//, '');
+---
+
+<div class="print-chrome" aria-hidden="true">
+  <div class="print-band print-band-header">
+    <span class="print-wordmark">holimedicine.eu</span>
+    <span class="print-path" data-print-path>{path}</span>
+  </div>
+  <div class="print-band print-band-footer">
+    <div class="print-band-text">
+      <span class="print-wordmark">holimedicine.eu</span>
+      <span class="print-url" data-print-url>{url}</span>
+    </div>
+    <div class="print-qr">
+      <div class="print-qr-code" data-print-qr set:html={qrSvg} />
+      <p class="print-qr-label">
+        <span>Umów wizytę</span>
+        <span>{bookingLabel}</span>
+      </p>
+    </div>
+  </div>
+</div>

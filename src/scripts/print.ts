@@ -19,6 +19,13 @@ type DialogPrintState = {
 
 let dialogPrintState: DialogPrintState | null = null;
 
+/**
+ * Window scroll position before printing. Chromium positions `position: fixed`
+ * footers relative to the scrolled viewport when paginating, which can push
+ * the print footer off the paper; printing from the top avoids it.
+ */
+let printScroll: { x: number; y: number } | null = null;
+
 const scrollContainerFor = (dialog: HTMLDialogElement) =>
   dialog.querySelector<HTMLElement>(
     '.recipe-modal-scroll, .prod-modal-scroll, .collab-modal-scroll, .profile-modal-scroll'
@@ -27,6 +34,11 @@ const scrollContainerFor = (dialog: HTMLDialogElement) =>
 const updatePrintMeta = () => {
   const urlElement = document.querySelector<HTMLElement>('[data-print-url]');
   if (urlElement) urlElement.textContent = window.location.href;
+
+  const pathElement = document.querySelector<HTMLElement>('[data-print-path]');
+  if (pathElement) {
+    pathElement.textContent = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  }
 };
 
 const restoreHash = (hash: string) => {
@@ -87,10 +99,20 @@ export function initPrint(): void {
   });
 
   window.addEventListener('beforeprint', () => {
+    if (!printScroll) printScroll = { x: window.scrollX, y: window.scrollY };
     prepareDialogForPrint();
     updatePrintMeta();
+    window.scrollTo(0, 0);
   });
-  window.addEventListener('afterprint', restoreDialogAfterPrint);
+
+  window.addEventListener('afterprint', () => {
+    restoreDialogAfterPrint();
+    if (printScroll) {
+      const { x, y } = printScroll;
+      printScroll = null;
+      window.scrollTo(x, y);
+    }
+  });
 
   updatePrintMeta();
 }

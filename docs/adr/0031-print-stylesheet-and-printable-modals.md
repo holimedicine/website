@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-12-05
+- Amended: 2026-12-05 — the single `.print-footer` was replaced by running print chrome with a booking QR, and printing now resets the window scroll position (ADR 0032).
 
 ## Context
 

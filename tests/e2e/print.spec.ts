@@ -16,10 +16,14 @@ const articlePath = (entry: NonNullable<typeof article>) =>
     : `baza-wiedzy/${entry.section}/${entry.slug}/`;
 
 test.describe('print styles', () => {
-  test('prints an article without site chrome and with a source URL', async ({ page }) => {
+  test('prints an article without site chrome and with a source URL and QR', async ({ page }) => {
     if (!article) throw new Error('No published article with content found');
 
     await page.goto(articlePath(article));
+
+    // The running header/footer must never show on screen.
+    await expect(page.locator('.print-chrome')).toBeHidden();
+
     await page.emulateMedia({ media: 'print' });
 
     await expect(page.locator('.nav')).toBeHidden();
@@ -27,8 +31,13 @@ test.describe('print styles', () => {
     await expect(page.locator('.kb-breadcrumbs')).toBeHidden();
     await expect(page.locator('.print-button')).toBeHidden();
     await expect(page.locator('.kb-article-content')).toBeVisible();
-    await expect(page.locator('.print-footer')).toBeVisible();
+    await expect(page.locator('.print-band-header')).toBeVisible();
+    await expect(page.locator('.print-band-footer')).toBeVisible();
+    await expect(page.locator('.print-band-header .print-wordmark')).toHaveText('holimedicine.eu');
     await expect(page.locator('[data-print-url]')).toHaveText(page.url());
+    await expect(page.locator('[data-print-path]')).toHaveText(new URL(page.url()).pathname);
+    await expect(page.locator('.print-qr-code svg')).toBeVisible();
+    await expect(page.locator('.print-qr-label')).toContainText('Umów wizytę');
   });
 
   test('the print button calls window.print', async ({ page }) => {
@@ -51,6 +60,19 @@ test.describe('print styles', () => {
         () => (window as unknown as { __printCalled?: boolean }).__printCalled
       )
     ).toBe(true);
+  });
+
+  test('prints from the top of the page so the fixed footer is not clipped', async ({ page }) => {
+    await page.goto('produkty/');
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+    // Chromium anchors fixed footers to the scrolled viewport when paginating.
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   });
 
   test('reveals the active recipe category and hides card images on paper', async ({ page }) => {
@@ -111,7 +133,13 @@ test.describe('print styles', () => {
     await expect(dialog.locator('.recipe-modal-content')).toBeVisible();
     await expect(dialog.locator('.recipe-modal-close')).toBeHidden();
     await expect(dialog.locator('.print-button')).toBeHidden();
-    await expect(page.locator('.print-footer')).toBeVisible();
+    await expect(page.locator('.print-band-header')).toBeVisible();
+    await expect(page.locator('.print-band-footer')).toBeVisible();
+    await expect(page.locator('[data-print-url]')).toHaveText(page.url());
+    await expect(page.locator('[data-print-path]')).toHaveText(
+      `${new URL(page.url()).pathname}${new URL(page.url()).hash}`
+    );
+    await expect(page.locator('.print-qr-code svg')).toBeVisible();
 
     await expect
       .poll(() => dialog.evaluate((element) => getComputedStyle(element).position))
