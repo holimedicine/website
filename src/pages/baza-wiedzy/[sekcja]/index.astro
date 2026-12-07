@@ -37,6 +37,17 @@ const sectionIndex = sections.findIndex((candidate) => candidate.id === section.
 const sectionTopics = topicsForSection(topics, section.id);
 const isTopicSection = sectionTopics.length > 0;
 const flatArticles = flatArticlesForSection(articles, section.id);
+const bookTags =
+  section.data.kind === 'kaciki'
+    ? [
+        ...new Set(
+          flatArticles
+            .map((article) => article.data.tag)
+            .filter((tag): tag is string => Boolean(tag))
+        ),
+      ]
+    : [];
+const showTagFilter = bookTags.length > 1;
 const topicGroups = sectionTopics.map((topic) => ({
   topic,
   articles: articlesForTopic(articles, topic.id),
@@ -95,6 +106,7 @@ const breadcrumbs = [
                         title={article.data.title}
                         teaser={article.data.teaser}
                         status={article.data.status}
+                        tag={article.data.tag}
                         coverImage={article.data.coverImage}
                         coverAlt={article.data.coverAlt}
                         href={
@@ -123,7 +135,32 @@ const breadcrumbs = [
       flatArticles.length > 0 && (
         <div class:list={[{ 'kb-article-group': isTopicSection }]}>
           {isTopicSection && <h2 class="sub-title">Pozostałe materiały</h2>}
-          <div class="kb-grid reveal">
+          {showTagFilter && (
+            <div class="kb-tag-filter reveal" role="group" aria-label="Filtruj książki po tagu">
+              <button
+                type="button"
+                class="kb-tag-chip is-active"
+                data-tag-filter="all"
+                aria-pressed="true"
+              >
+                Wszystkie
+              </button>
+              {bookTags.map((tag) => (
+                <button
+                  type="button"
+                  class="kb-tag-chip"
+                  data-tag-filter={tag}
+                  aria-pressed="false"
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+          )}
+          {showTagFilter && (
+            <p class="kb-tag-status" data-tag-status aria-live="polite" />
+          )}
+          <div class="kb-grid reveal" data-tag-grid>
             {flatArticles.map((article) => {
               const published = isPublished(article);
               return (
@@ -131,6 +168,7 @@ const breadcrumbs = [
                   title={article.data.title}
                   teaser={article.data.teaser}
                   status={article.data.status}
+                  tag={article.data.tag}
                   coverImage={article.data.coverImage}
                   coverAlt={article.data.coverAlt}
                   href={
@@ -151,3 +189,9 @@ const breadcrumbs = [
     )}
   </section>
 </SiteLayout>
+
+<script>
+  import { initKacikFilter } from '../../../scripts/kacik-filter';
+
+  initKacikFilter();
+</script>

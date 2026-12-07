@@ -47,6 +47,7 @@ const edukacja = defineCollection({
     coverAlt: z.string().optional(),
     section: z.string(),
     topic: z.string().optional(),
+    tag: z.string().optional(),
     order: z.number().default(0),
     status: z.enum(['published', 'draft']).default('published'),
   }),

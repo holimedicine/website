@@ -6,12 +6,13 @@ Key domain terms and technical concepts for `holimedicine-website`.
 
 | Term | Definition |
 | :--- | :--- |
-| **edukacja** | Collection of knowledge-base articles (`src/content/edukacja/*.mdx`). Each article has `title`, `author`, `teaser`, optional `coverImage`/`coverAlt`, `section`, optional `topic`, `order`, and `status` (`published` or `draft`). Published articles get dedicated pages under `/baza-wiedzy/`; `/edukacja/` is the "Wszystkie artykuły" index. |
+| **edukacja** | Collection of knowledge-base articles (`src/content/edukacja/*.mdx`). Each article has `title`, `author`, `teaser`, optional `coverImage`/`coverAlt`, `section`, optional `topic`, optional `tag`, `order`, and `status` (`published` or `draft`). Published articles get dedicated pages under `/baza-wiedzy/`; `/edukacja/` is the "Wszystkie artykuły" index. |
 | **article page** | Dedicated page for a published knowledge article at `/baza-wiedzy/<sekcja>/<slug>/` (flat sections) or `/baza-wiedzy/<sekcja>/<temat>/<slug>/` (topic sections). Shows breadcrumbs, title, author, teaser, optional **article cover**, full MDX body, and the educational disclaimer. See `src/pages/baza-wiedzy/[sekcja]/[slug].astro` and `[temat]/[artykul].astro`. |
 | **legacy education deep link** | Old hash URL `#edukacja-<slug>`. The `/edukacja/` index has a small script that redirects it to the matching **article page**. |
 | **draft article** | An article with `status: draft`. It appears on its section/topic page as a non-clickable "Wkrótce" card, has no public page, and is excluded from search and the sitemap. |
 | **article cover** | Optional `coverImage`/`coverAlt` pair on an `edukacja` article. `ArticleCard` renders it above the card body and the **article page** shows it above the body. Files live in `src/assets/images/edukacja/<slug>/`; see ADR 0027 and ADR 0030. |
-| **Kącik czytelniczy** | Baza wiedzy section (`src/content/sekcje-bazy-wiedzy/kacik-czytelniczy.json`, `kind: kaciki`) listing book recommendations as flat articles with an **article cover**, the book author in `author`, and a two-sentence `teaser`. |
+| **Kącik czytelniczy** | Baza wiedzy section (`src/content/sekcje-bazy-wiedzy/kacik-czytelniczy.json`, `kind: kaciki`) listing book recommendations as flat articles with an **article cover**, the book author in `author`, a **book tag**, and a two-sentence `teaser`. Books are ordered thematically; the section page shows tag filter chips. |
+| **book tag** | Optional `tag` on an `edukacja` article (free text, e.g. "Ruch", "Zdrowie", "Rodzicielstwo"), rendered as a card badge and used by the **Kącik czytelniczy** filter chips. See ADR 0027. |
 | **Kącik filmowy** | Baza wiedzy section (`src/content/sekcje-bazy-wiedzy/kacik-filmowy.json`, `kind: kaciki`) for film and documentary recommendations. |
 | **sekcjeBazyWiedzy** | Keystatic/JSON collection (`src/content/sekcje-bazy-wiedzy/*.json`) defining the top-level **Baza wiedzy** sections: title, order, summary, `kind` (`articles`, `supplements` or `kaciki`), and optional `href`. Drives the hub tiles and the nav dropdown. See ADR 0027. |
 | **tematyBazyWiedzy** | Keystatic/JSON collection (`src/content/tematy-bazy-wiedzy/*.json`) defining topics inside a section (currently the nine "Zdrowie według układów" topics): title, order, section, summary. See ADR 0027. |
@@ -82,6 +83,8 @@ Key domain terms and technical concepts for `holimedicine-website`.
 | **light theme** | The sage/steel colour system defined by the `@theme` tokens in `src/styles/global.css` (Montserrat headings, Public Sans body). See ADR 0018. |
 | **hero banner** | Homepage banner component (`src/components/HeroBanner.astro`) with HTML copy, `public/images/hero-backdrop.svg` as a decorative background, and the logo mark as a separate image so it can reflow below the copy on mobile. |
 | **logo mark** | `public/images/logo-mark.svg` — the heart/spine/ECG brand mark used in the hero and as the basis for `public/favicon.svg` and `favicon.ico`. |
+| **home-screen icon** | PNG badge icon generated from `public/images/app-icon.jpg`: `public/apple-touch-icon.png` (180×180) and `public/icons/icon-{192,512}.png` plus a maskable 512 variant. Linked from `Layout.astro` and the **web app manifest**; the small tab favicon stays a simplified mark. See ADR 0033. |
+| **web app manifest** | `public/site.webmanifest` describing the site name, standalone display, theme colour and **home-screen icon**s. Icon paths and `start_url`/`scope` are relative so a future base-path change keeps working. See ADR 0033. |
 | **PostCSS** | CSS pipeline that runs the `@tailwindcss/postcss` plugin (`postcss.config.mjs`). |
 | **base path** | URL prefix the site is served from; currently `/` (custom domain `holimedicine.eu`). See ADR 0021. |
 | **withBase()** | Utility (`src/utils/url.ts`) that prepends the base path to root-relative URLs. MUST be used for all links/assets. |

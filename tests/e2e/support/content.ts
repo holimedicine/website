@@ -11,6 +11,7 @@ export type ContentEntry = {
   author?: string;
   order: number;
   coverImage?: string;
+  tag?: string;
   section: string;
   topic?: string;
   status: 'published' | 'draft';
@@ -99,6 +100,7 @@ export function listEntries(collection: 'edukacja' | 'przepisy'): ContentEntry[]
             : 'Donat Cupiał',
         order: Number(data.order ?? 0),
         coverImage: data.coverImage ? String(data.coverImage) : undefined,
+        tag: data.tag ? String(data.tag) : undefined,
         section: String(data.section ?? ''),
         topic: data.topic ? String(data.topic) : undefined,
         status: data.status === 'draft' ? ('draft' as const) : ('published' as const),

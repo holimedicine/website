@@ -12,6 +12,8 @@ interface Props {
   /** Optional cover stored under `src/assets/images/...`. */
   coverImage?: string;
   coverAlt?: string;
+  /** Optional category label, e.g. a book tag in Kącik czytelniczy. */
+  tag?: string;
 }
 
 const {
@@ -23,13 +25,14 @@ const {
   slug,
   coverImage,
   coverAlt,
+  tag,
 } = Astro.props;
 const isDraft = status === 'draft';
 ---
 
 {
   isDraft ? (
-    <article class="kb-card kb-card-draft" data-article-slug={slug}>
+    <article class="kb-card kb-card-draft" data-article-slug={slug} data-tag={tag}>
       {coverImage && (
         <ResponsiveImage
           src={coverImage}
@@ -41,13 +44,14 @@ const isDraft = status === 'draft';
       )}
       <div class="kb-card-body">
         {eyebrow && <span class="kb-card-eyebrow">{eyebrow}</span>}
+        {tag && <span class="kb-card-tag">{tag}</span>}
         <h3>{title}</h3>
         {teaser && <p>{teaser}</p>}
         <span class="kb-card-soon">Wkrótce</span>
       </div>
     </article>
   ) : (
-    <a class="kb-card" href={href} data-article-slug={slug}>
+    <a class="kb-card" href={href} data-article-slug={slug} data-tag={tag}>
       {coverImage && (
         <ResponsiveImage
           src={coverImage}
@@ -59,6 +63,7 @@ const isDraft = status === 'draft';
       )}
       <div class="kb-card-body">
         {eyebrow && <span class="kb-card-eyebrow">{eyebrow}</span>}
+        {tag && <span class="kb-card-tag">{tag}</span>}
         <h3>{title}</h3>
         {teaser && <p>{teaser}</p>}
         <span class="kb-card-action" aria-hidden="true">

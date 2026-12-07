@@ -120,3 +120,19 @@ section (`sekcje-bazy-wiedzy/kacik-filmowy.json`, `kind: kaciki`) was added afte
 it. The hub and the nav therefore list: Zacznij tutaj, Styl życia, Żywienie,
 Suplementy, Ruch, Zdrowie według układów, Co mówi nauka?, Kącik czytelniczy,
 Kącik filmowy.
+
+## Amendment (2026-12-07)
+
+Book recommendations can carry an optional `tag` (free text) defined in
+`src/content.config.ts` and the Keystatic `edukacja` collection. The tag is a
+thematic category such as "Ruch", "Zdrowie" or "Rodzicielstwo"; ordinary
+articles leave it empty. `ArticleCard` renders it as a badge and exposes it as
+`data-tag`, and the article page shows it next to the author.
+
+"Kącik czytelniczy" now groups its eighteen books by tag through the `order`
+field. On any `kaciki` section page with more than one tag, the section page
+renders filter chips ("Wszystkie" plus one chip per tag, in order of first
+appearance). `src/scripts/kacik-filter.ts` filters the cards client-side and
+updates an `aria-live` counter; without JavaScript every card stays visible.
+Tags are derived from the content, so adding a book with a new tag needs no code
+change.

@@ -44,6 +44,48 @@ test('a flat section lists its articles in order and marks drafts', async ({ pag
   }
 });
 
+test('the reading corner filters books by tag', async ({ page }) => {
+  const section = sections.find((candidate) => candidate.slug === 'kacik-czytelniczy');
+  expect(section).toBeTruthy();
+  if (!section) return;
+
+  const entries = articles
+    .filter((article) => article.section === section.slug)
+    .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'pl'));
+  const tags = [
+    ...new Set(
+      entries.map((entry) => entry.tag).filter((tag): tag is string => Boolean(tag))
+    ),
+  ];
+  expect(tags.length).toBeGreaterThan(1);
+
+  await page.goto(`baza-wiedzy/${section.slug}/`);
+
+  const chips = page.locator('.kb-tag-chip');
+  await expect(chips).toHaveCount(tags.length + 1);
+  await expect(chips).toHaveText(['Wszystkie', ...tags]);
+
+  const allCards = page.locator('.kb-card');
+  await expect(allCards).toHaveCount(entries.length);
+
+  for (const tag of tags) {
+    await chips.filter({ hasText: tag }).click();
+
+    const tagged = entries.filter((entry) => entry.tag === tag);
+    const visibleCards = page.locator('.kb-card:visible');
+    await expect(visibleCards).toHaveCount(tagged.length);
+    await expect(visibleCards.locator('h3')).toHaveText(
+      tagged.map((entry) => entry.title)
+    );
+    await expect(page.locator('.kb-tag-status')).toHaveText(
+      `Pokazano ${tagged.length} z ${entries.length}`
+    );
+  }
+
+  await chips.filter({ hasText: 'Wszystkie' }).click();
+  await expect(page.locator('.kb-card:visible')).toHaveCount(entries.length);
+});
+
 test('the health-by-systems section groups articles under topic headings', async ({ page }) => {
   const section = sections.find((candidate) => candidate.slug === 'uklady');
   expect(section).toBeTruthy();

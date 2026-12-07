@@ -121,6 +121,7 @@ const Content = article ? (await render(article)).Content : undefined;
                   title={entry.data.title}
                   teaser={entry.data.teaser}
                   status={entry.data.status}
+                  tag={entry.data.tag}
                   coverImage={entry.data.coverImage}
                   coverAlt={entry.data.coverAlt}
                   href={
@@ -174,7 +175,12 @@ const Content = article ? (await render(article)).Content : undefined;
         />
 
         <div class="article-toolbar">
-          <p class="kb-article-meta">Autor: {article.data.author}</p>
+          <p class="kb-article-meta">
+            Autor: {article.data.author}
+            {article.data.tag && (
+              <span class="kb-article-tag">{article.data.tag}</span>
+            )}
+          </p>
           <PrintButton label="Drukuj artykuł" />
         </div>
 

@@ -66,7 +66,9 @@
   .collab-modal-close,
   .profile-modal-close,
   .prod-card-more,
-  .kb-card-action {
+  .kb-card-action,
+  .kb-tag-filter,
+  .kb-tag-status {
     display: none !important;
   }
 
@@ -321,11 +323,19 @@
 
   .recipe-tag,
   .kb-card-eyebrow,
+  .kb-card-tag,
+  .kb-article-tag,
   .prod-eg {
     margin: 0 0 2pt;
     padding: 0;
     color: #444;
     font-size: 8pt;
+  }
+
+  .kb-card-tag,
+  .kb-article-tag {
+    border: 0;
+    background: none;
   }
 
   .kb-card-body,

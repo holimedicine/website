@@ -100,7 +100,7 @@ export const edukacja = collection({
   path: 'src/content/edukacja/*',
   format: { contentField: 'content' },
   entryLayout: 'content',
-  columns: ['title', 'section', 'topic', 'status', 'order'],
+  columns: ['title', 'section', 'topic', 'tag', 'status', 'order'],
   schema: {
     title: slugTitle(
       'Tytuł',
@@ -145,6 +145,11 @@ export const edukacja = collection({
     coverAlt: fields.text({
       label: 'Opis okładki (alt)',
       description: 'Krótki opis obrazu dla czytników ekranu.',
+    }),
+    tag: fields.text({
+      label: 'Tag (opcjonalnie)',
+      description:
+        'Kategoria książki w Kąciku czytelniczym, np. „Ruch”, „Zdrowie”, „Rodzicielstwo”. Wpisz jedną z istniejących wartości — po tagach filtrują się karty w kąciku. Dla zwykłych artykułów pozostaw puste.',
     }),
     content: fields.mdx({
       label: 'Treść',

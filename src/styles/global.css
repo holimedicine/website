@@ -1299,6 +1299,34 @@
   .kb-card-eyebrow {
     @apply mb-2 text-[0.7rem] uppercase tracking-[0.08em] text-accent;
   }
+  .kb-card-tag {
+    @apply mb-2 inline-flex self-start rounded-full border border-line bg-bg-soft px-2.5 py-0.5 text-[0.65rem] uppercase tracking-[0.08em] text-text-muted;
+  }
+  .kb-card[hidden] {
+    display: none;
+  }
+  .kb-tag-filter {
+    @apply mb-5 flex flex-wrap gap-2;
+  }
+  .kb-tag-chip {
+    @apply cursor-pointer rounded-full border border-line bg-bg-card px-3.5 py-1.5 text-[0.72rem] uppercase tracking-[0.06em] text-text-muted transition duration-150;
+  }
+  .kb-tag-chip:hover,
+  .kb-tag-chip:focus-visible {
+    @apply border-accent-soft text-text-primary;
+  }
+  .kb-tag-chip:focus-visible {
+    outline-offset: 2px;
+  }
+  .kb-tag-chip.is-active {
+    @apply border-accent bg-accent text-white;
+  }
+  .kb-tag-status {
+    @apply mb-4 text-[0.78rem] text-text-muted;
+  }
+  .kb-article-tag {
+    @apply ml-3 inline-flex rounded-full border border-line bg-bg-soft px-2.5 py-0.5 text-[0.65rem] uppercase tracking-[0.08em] text-text-muted;
+  }
   .kb-card-action {
     @apply mt-auto text-[0.75rem] uppercase tracking-[0.08em] text-accent-strong;
   }
