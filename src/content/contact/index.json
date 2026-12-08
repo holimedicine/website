@@ -26,11 +26,11 @@
       "price": "400 zł + koszty dojazdu zgodne z cennikiem taryfy taxi"
     }
   ],
-  "phone": "+48 000 000 000",
+  "phone": "+48 532 252 806",
   "email": "gabinet.holimedicine@gmail.com",
   "address": "ul. Paderewskiego 25, 42-400 Zawiercie (obecnie)      \nul. Widok 3, 42-400 Zawiercie (wkrótce)",
   "primaryCtaLabel": "Napisz e-mail",
   "primaryCtaHref": "mailto:gabinet.holimedicine@gmail.com",
   "secondaryCtaLabel": "Zadzwoń",
-  "secondaryCtaHref": "tel:+48000000000"
+  "secondaryCtaHref": "tel:+48532252806"
 }
