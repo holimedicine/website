@@ -5,6 +5,7 @@ import PageHeader from '../../../../components/PageHeader.astro';
 import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
 import ContentRenderer from '../../../../components/ContentRenderer.astro';
 import PrintButton from '../../../../components/PrintButton.astro';
+import TableOfContents from '../../../../components/TableOfContents.astro';
 import {
   articlesForTopic,
   findSection,
@@ -106,6 +107,7 @@ const { Content } = await render(article);
       <PrintButton label="Drukuj artykuł" />
     </div>
 
+    <TableOfContents />
     <div class="rich-text kb-article-content">
       <ContentRenderer Content={Content} />
     </div>

@@ -115,6 +115,46 @@ export function listPublishedArticles(): ContentEntry[] {
   return listEntries('edukacja').filter((entry) => entry.status === 'published');
 }
 
+export type ArticleHeading = {
+  level: 2 | 3;
+  text: string;
+};
+
+const stripInlineMarkdown = (value: string): string =>
+  value
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[`*_~]/g, '')
+    .trim();
+
+/**
+ * Extracts the H2/H3 headings from an article body without parsing MDX. Fenced
+ * code blocks are skipped so shell examples are not mistaken for headings.
+ * Inline markdown is stripped to match the text Astro renders.
+ */
+export function extractArticleHeadings(body: string): ArticleHeading[] {
+  const headings: ArticleHeading[] = [];
+  let inFence = false;
+
+  for (const line of body.split(/\r?\n/)) {
+    if (/^\s*(```|~~~)/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+
+    const match = line.match(/^(#{2,3})\s+(.+?)\s*#*\s*$/);
+    if (!match) continue;
+
+    const text = stripInlineMarkdown(match[2]);
+    if (!text) continue;
+
+    headings.push({ level: match[1].length as 2 | 3, text });
+  }
+
+  return headings;
+}
+
 export function listKnowledgeSections(): KnowledgeSection[] {
   const directory = path.join(CONTENT_ROOT, 'sekcje-bazy-wiedzy');
   return fs

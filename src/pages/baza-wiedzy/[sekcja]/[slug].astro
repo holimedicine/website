@@ -6,6 +6,7 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ArticleCard from '../../../components/ArticleCard.astro';
 import ContentRenderer from '../../../components/ContentRenderer.astro';
 import PrintButton from '../../../components/PrintButton.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
 import ResponsiveImage from '../../../components/ResponsiveImage.astro';
 import {
   articleHref,
@@ -195,6 +196,7 @@ const Content = article ? (await render(article)).Content : undefined;
           </figure>
         )}
 
+        <TableOfContents />
         <div class="rich-text kb-article-content">
           <ContentRenderer Content={Content} />
         </div>

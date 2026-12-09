@@ -1,0 +1,49 @@
+---
+/**
+ * Floating table of contents for long article pages.
+ *
+ * The markup ships hidden and `src/scripts/toc.ts` fills the list from the
+ * headings of the rendered article body. That keeps it in sync with the MDX
+ * content and with Astro's generated heading IDs, without a CMS field.
+ */
+---
+
+<div class="article-toc" data-toc hidden>
+  <button
+    type="button"
+    class="article-toc-toggle"
+    data-toc-toggle
+    aria-expanded="false"
+    aria-controls="article-toc-panel"
+    aria-label="Spis treści"
+    title="Spis treści"
+  >
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M7.5 5h9M7.5 10h9M7.5 15h9"></path>
+      <circle cx="4" cy="5" r="1" fill="currentColor" stroke="none"></circle>
+      <circle cx="4" cy="10" r="1" fill="currentColor" stroke="none"></circle>
+      <circle cx="4" cy="15" r="1" fill="currentColor" stroke="none"></circle>
+    </svg>
+  </button>
+
+  <div class="article-toc-panel" id="article-toc-panel" data-toc-panel hidden>
+    <p class="article-toc-title" id="article-toc-title">Spis treści</p>
+    <nav class="article-toc-nav" aria-labelledby="article-toc-title">
+      <ol class="article-toc-list" data-toc-list></ol>
+    </nav>
+  </div>
+</div>
+
+<script>
+  import { initTableOfContents } from '../scripts/toc';
+
+  initTableOfContents();
+</script>
