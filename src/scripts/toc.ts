@@ -12,6 +12,7 @@ const HEADING_SELECTOR = 'h2, h3';
 const MIN_HEADINGS = 3;
 const MIN_HEIGHT_RATIO = 1;
 const ACTIVE_OFFSET = 24;
+const DESKTOP_QUERY = '(min-width: 1280px)';
 
 type ArticleHeading = {
   id: string;
@@ -41,8 +42,12 @@ export function initTableOfContents(): void {
   const content = document.querySelector<HTMLElement>(CONTENT_SELECTOR);
   const button = root.querySelector<HTMLButtonElement>('[data-toc-toggle]');
   const panel = root.querySelector<HTMLElement>('[data-toc-panel]');
+  const nav = root.querySelector<HTMLElement>('.article-toc-nav');
   const list = root.querySelector<HTMLOListElement>('[data-toc-list]');
-  if (!content || !button || !panel || !list) return;
+  if (!content || !button || !panel || !nav || !list) return;
+
+  const desktopQuery = window.matchMedia(DESKTOP_QUERY);
+  const isDesktop = () => desktopQuery.matches;
 
   const headings = collectHeadings(content);
   if (headings.length < MIN_HEADINGS) return;
@@ -60,18 +65,18 @@ export function initTableOfContents(): void {
 
     const top = link.offsetTop;
     const bottom = top + link.offsetHeight;
-    if (top < panel.scrollTop) {
-      panel.scrollTo({ top: Math.max(0, top - 8), behavior: 'auto' });
-    } else if (bottom > panel.scrollTop + panel.clientHeight) {
-      panel.scrollTo({ top: bottom - panel.clientHeight + 8, behavior: 'auto' });
+    if (top < nav.scrollTop) {
+      nav.scrollTo({ top: Math.max(0, top - 8), behavior: 'auto' });
+    } else if (bottom > nav.scrollTop + nav.clientHeight) {
+      nav.scrollTo({ top: bottom - nav.clientHeight + 8, behavior: 'auto' });
     }
   };
 
   const updateActiveHeading = () => {
     frame = 0;
 
-    const nav = document.querySelector<HTMLElement>('.nav');
-    const offset = (nav?.getBoundingClientRect().height ?? 0) + ACTIVE_OFFSET;
+    const siteNav = document.querySelector<HTMLElement>('.nav');
+    const offset = (siteNav?.getBoundingClientRect().height ?? 0) + ACTIVE_OFFSET;
     let current = activeByDefault;
 
     for (const heading of headings) {
@@ -96,7 +101,10 @@ export function initTableOfContents(): void {
   };
 
   const setOpen = (open: boolean) => {
+    const label = open ? 'Zwiń spis treści' : 'Spis treści';
     button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', label);
+    button.title = label;
     panel.hidden = !open;
 
     if (open) {
@@ -133,7 +141,7 @@ export function initTableOfContents(): void {
     link.addEventListener('click', (event) => {
       event.preventDefault();
       jumpTo(heading);
-      setOpen(false);
+      if (!isDesktop()) setOpen(false);
     });
 
     item.append(link);
@@ -141,15 +149,30 @@ export function initTableOfContents(): void {
     links.set(heading.id, link);
   }
 
+  let lastEligible = false;
+  let lastDesktop = false;
+
   const syncVisibility = () => {
     const tallEnough =
       content.getBoundingClientRect().height >=
       window.innerHeight * MIN_HEIGHT_RATIO;
     const eligible = headings.length >= MIN_HEADINGS && tallEnough;
+    const desktop = isDesktop();
 
     root.hidden = !eligible;
-    if (!eligible) setOpen(false);
-    else scheduleActiveUpdate();
+
+    if (!eligible) {
+      setOpen(false);
+    } else if (!lastEligible || lastDesktop !== desktop) {
+      // Default state follows the layout, not a stored preference: the sidebar
+      // is open on wide screens whereas the overlay starts collapsed.
+      setOpen(desktop);
+    }
+
+    lastEligible = eligible;
+    lastDesktop = desktop;
+
+    if (eligible) scheduleActiveUpdate();
   };
 
   button.addEventListener('click', () => {
@@ -157,7 +180,7 @@ export function initTableOfContents(): void {
   });
 
   document.addEventListener('click', (event) => {
-    if (panel.hidden) return;
+    if (panel.hidden || isDesktop()) return;
 
     const target = event.target;
     if (target instanceof Node && root.contains(target)) return;
@@ -165,7 +188,7 @@ export function initTableOfContents(): void {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || panel.hidden) return;
+    if (event.key !== 'Escape' || panel.hidden || isDesktop()) return;
 
     setOpen(false);
     button.focus({ preventScroll: true });
@@ -185,6 +208,10 @@ export function initTableOfContents(): void {
     scheduleActiveUpdate();
   });
   window.addEventListener('popstate', scheduleActiveUpdate);
+  desktopQuery.addEventListener('change', () => {
+    syncVisibility();
+    scheduleActiveUpdate();
+  });
 
   if ('ResizeObserver' in window) {
     new ResizeObserver(syncVisibility).observe(content);

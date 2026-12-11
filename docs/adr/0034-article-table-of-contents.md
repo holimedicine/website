@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-12-09
+- Amended: 2026-12-11 — wide-screen sticky sidebar, collapsed overlay on narrow screens
 
 ## Context
 
@@ -47,3 +48,24 @@ the two drift apart.
   are unchanged.
 - Headings are focusable after a jump (`tabindex="-1"`) so keyboard and screen
   reader users land on the target section.
+
+## Amendment — 2026-12-11
+
+The outline is no longer always a floating overlay. Its layout now depends on
+the viewport:
+
+- At `min-width: 1280px` the widget is an always-present **sticky sidebar** in
+  the right gutter. The reading column stays centred at `--measure-reading`, so
+  article headers keep lining up with the body. The sidebar lists the headings
+  in its own scroll area and opens by default on load.
+- Below 1280px the previous floating toggle and overlay panel remain, collapsed
+  by default (full-width bottom sheet below 520px).
+- The same floating round toggle is visible in both modes and toggles the
+  outline: on wide screens it collapses/expands the sidebar, on narrow screens
+  it opens/closes the overlay.
+- Default state is derived from the media query on every eligibility change; no
+  preference is stored. Escape, outside clicks, and link clicks only close the
+  panel in overlay mode, while the desktop sidebar stays open.
+- The layout markup lives in `.kb-article-layout` / `.kb-article-column` on both
+  article routes; the script scrolls `.article-toc-nav` rather than the panel so
+  the „Spis treści” heading stays put.

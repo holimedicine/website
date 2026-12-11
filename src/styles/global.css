@@ -1414,12 +1414,17 @@
   }
   .kb-article > .article-toolbar,
   .kb-article > .kb-breadcrumbs,
-  .kb-article > .kb-article-meta,
-  .kb-article > .kb-article-content,
-  .kb-article > .kb-disclaimer {
+  .kb-article > .kb-article-meta {
     max-width: var(--measure-reading);
     margin-left: auto;
     margin-right: auto;
+  }
+  .kb-article-layout {
+    max-width: var(--measure-reading);
+    margin-inline: auto;
+  }
+  .kb-article-column {
+    min-width: 0;
   }
   .kb-article > .kb-article-cover {
     max-width: 280px;
@@ -1468,17 +1473,31 @@
     @apply h-5 w-5;
   }
   .article-toc-panel {
-    @apply fixed z-40 overflow-y-auto rounded-2xl border border-line bg-bg-card p-4;
+    @apply fixed z-40 flex flex-col overflow-hidden rounded-2xl border border-line bg-bg-card p-4;
     right: calc(1.25rem + env(safe-area-inset-right, 0px));
     bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
     width: min(18rem, calc(100vw - 2.5rem));
     max-height: min(60vh, 24rem);
     box-shadow: 0 18px 44px rgba(27, 58, 75, 0.18);
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
   }
   .article-toc-title {
-    @apply m-0 mb-2 font-display text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-accent-strong;
+    @apply m-0 mb-2 font-display text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-text-muted;
+  }
+  .article-toc-nav {
+    position: relative;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(27, 58, 75, 0.28) transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+  .article-toc-nav::-webkit-scrollbar {
+    width: 6px;
+  }
+  .article-toc-nav::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(27, 58, 75, 0.24);
   }
   .article-toc-list {
     @apply m-0 list-none p-0;
@@ -1515,6 +1534,55 @@
     .article-toc-toggle {
       right: 1rem;
       bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
+  /* Wide screens: the outline becomes a sticky sidebar in the right gutter,
+     while the reading column stays centred over the header. */
+  @media (min-width: 1280px) {
+    .kb-article {
+      max-width: none;
+    }
+    .kb-article-layout {
+      @apply grid;
+      grid-template-columns: minmax(0, 1fr) var(--measure-reading) minmax(0, 1fr);
+      align-items: start;
+      max-width: none;
+    }
+    .kb-article-column {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .article-toc {
+      grid-column: 3;
+      grid-row: 1;
+      justify-self: end;
+      width: min(17rem, calc(100% - 1.5rem));
+      position: sticky;
+      top: calc(var(--nav-height, 4rem) + 1.75rem);
+      max-height: calc(100dvh - var(--nav-height, 4rem) - 6rem);
+    }
+    .article-toc-panel {
+      position: static;
+      width: 100%;
+      max-height: inherit;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .article-toc-title {
+      @apply mb-3;
+    }
+    .article-toc-nav {
+      max-height: calc(100dvh - var(--nav-height, 4rem) - 8rem);
+      padding-right: 0.5rem;
+    }
+    .article-toc-item--h3 {
+      padding-left: 0.75rem;
+    }
+    .article-toc-link {
+      @apply px-2.5 py-[0.4rem] text-[0.82rem];
     }
   }
 

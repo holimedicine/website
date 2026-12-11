@@ -108,11 +108,15 @@ const { Content } = await render(article);
       <PrintButton label="Drukuj artykuł" />
     </div>
 
-    <TableOfContents />
-    <div class="rich-text kb-article-content">
-      <ContentRenderer Content={Content} />
-    </div>
+    <div class="kb-article-layout">
+      <TableOfContents />
+      <div class="kb-article-column">
+        <div class="rich-text kb-article-content">
+          <ContentRenderer Content={Content} />
+        </div>
 
-    <p class="kb-disclaimer">{disclaimer}</p>
+        <p class="kb-disclaimer">{disclaimer}</p>
+      </div>
+    </div>
   </article>
 </SiteLayout>

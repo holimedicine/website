@@ -1,7 +1,9 @@
 ---
 /**
- * Floating table of contents for long article pages.
+ * Table of contents for long article pages.
  *
+ * On wide screens this renders as a sticky sidebar in the right gutter, open by
+ * default; below 1280px the same markup becomes a floating disclosure panel.
  * The markup ships hidden and `src/scripts/toc.ts` fills the list from the
  * headings of the rendered article body. That keeps it in sync with the MDX
  * content and with Astro's generated heading IDs, without a CMS field.

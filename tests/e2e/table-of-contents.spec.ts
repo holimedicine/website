@@ -34,15 +34,19 @@ const mixedArticle = articles
   )
   .sort((a, b) => b.headings.length - a.headings.length)[0]?.entry;
 
-const openPanel = async (page: Page) => {
-  const button = page.locator('[data-toc-toggle]');
-  await button.click();
-  await expect(page.locator('[data-toc-panel]')).toBeVisible();
-  return button;
+/** Opens the panel only when the current layout starts it collapsed. */
+const ensurePanelOpen = async (page: Page) => {
+  const panel = page.locator('[data-toc-panel]');
+  if (!(await panel.isVisible())) {
+    await page.locator('[data-toc-toggle]').click();
+  }
+  await expect(panel).toBeVisible();
 };
 
-test.describe('article table of contents', () => {
-  test('shows a floating collapsed toggle on a long article', async ({ page }) => {
+test.describe('article table of contents on a wide screen', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test('shows the outline as an open sidebar on a long article', async ({ page }) => {
     expect(longArticle, 'No published article with content found').toBeTruthy();
     if (!longArticle || longArticle.headings.length < 3) {
       test.skip(true, 'No long enough published article found');
@@ -53,10 +57,46 @@ test.describe('article table of contents', () => {
 
     const button = page.locator('[data-toc-toggle]');
     await expect(button).toBeVisible();
-    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
     await expect(button).toHaveAttribute('aria-controls', 'article-toc-panel');
+    await expect(button).toHaveAccessibleName('Zwiń spis treści');
+    await expect(page.locator('[data-toc-panel]')).toBeVisible();
+
+    // The sidebar sits in the right gutter, outside the reading column and
+    // aligned with the top of the article body.
+    const body = await page.locator('.kb-article-content').boundingBox();
+    const toc = await page.locator('[data-toc]').boundingBox();
+    expect(body).not.toBeNull();
+    expect(toc).not.toBeNull();
+    expect(toc!.x).toBeGreaterThan(body!.x + body!.width);
+    expect(Math.abs(toc!.y - body!.y)).toBeLessThan(2);
+
+    const position = await page
+      .locator('[data-toc]')
+      .evaluate((element) => getComputedStyle(element).position);
+    expect(position).toBe('sticky');
+  });
+
+  test('the floating toggle collapses and reopens the sidebar', async ({ page }) => {
+    if (!longArticle || longArticle.headings.length < 3) {
+      test.skip(true, 'No long enough published article found');
+      return;
+    }
+
+    await page.goto(articlePath(longArticle.entry));
+
+    const button = page.locator('[data-toc-toggle]');
+    const panel = page.locator('[data-toc-panel]');
+
+    await expect(panel).toBeVisible();
+    await button.click();
+    await expect(panel).toBeHidden();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
     await expect(button).toHaveAccessibleName('Spis treści');
-    await expect(page.locator('[data-toc-panel]')).toBeHidden();
+
+    await button.click();
+    await expect(panel).toBeVisible();
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
   });
 
   test('lists the rendered headings in order and nests H3 entries', async ({ page }) => {
@@ -67,7 +107,7 @@ test.describe('article table of contents', () => {
     }
 
     await page.goto(articlePath(target));
-    await openPanel(page);
+    await ensurePanelOpen(page);
 
     const rendered = await page
       .locator('.kb-article-content h2, .kb-article-content h3')
@@ -96,14 +136,16 @@ test.describe('article table of contents', () => {
     );
   });
 
-  test('jumps to a heading, updates the hash and marks it current', async ({ page }) => {
+  test('jumps to a heading, updates the hash and keeps the sidebar open', async ({
+    page,
+  }) => {
     if (!longArticle || longArticle.headings.length < 3) {
       test.skip(true, 'No long enough published article found');
       return;
     }
 
     await page.goto(articlePath(longArticle.entry));
-    await openPanel(page);
+    await ensurePanelOpen(page);
 
     const target = page.locator('.article-toc-item').nth(1).locator('a');
     const href = await target.getAttribute('href');
@@ -112,7 +154,6 @@ test.describe('article table of contents', () => {
 
     await target.click();
 
-    await expect(page.locator('[data-toc-panel]')).toBeHidden();
     await expect
       .poll(() => page.evaluate(() => decodeURIComponent(window.location.hash)))
       .toBe(href);
@@ -138,40 +179,8 @@ test.describe('article table of contents', () => {
         )
       )
       .toBe(href);
-  });
 
-  test('closes with Escape and returns focus to the toggle', async ({ page }) => {
-    if (!longArticle || longArticle.headings.length < 3) {
-      test.skip(true, 'No long enough published article found');
-      return;
-    }
-
-    await page.goto(articlePath(longArticle.entry));
-    const button = await openPanel(page);
-
-    await page.keyboard.press('Escape');
-
-    await expect(page.locator('[data-toc-panel]')).toBeHidden();
-    await expect(button).toHaveAttribute('aria-expanded', 'false');
-    await expect(button).toBeFocused();
-  });
-
-  test('closes when clicking outside the widget', async ({ page }) => {
-    if (!longArticle || longArticle.headings.length < 3) {
-      test.skip(true, 'No long enough published article found');
-      return;
-    }
-
-    await page.goto(articlePath(longArticle.entry));
-    await openPanel(page);
-
-    await page.locator('.kb-article-content').click({ position: { x: 20, y: 20 } });
-
-    await expect(page.locator('[data-toc-panel]')).toBeHidden();
-    await expect(page.locator('[data-toc-toggle]')).toHaveAttribute(
-      'aria-expanded',
-      'false'
-    );
+    await expect(page.locator('[data-toc-panel]')).toBeVisible();
   });
 
   test('stays hidden on a short article', async ({ page }) => {
@@ -191,11 +200,83 @@ test.describe('article table of contents', () => {
     }
 
     await page.goto(articlePath(longArticle.entry));
-    await openPanel(page);
+    await ensurePanelOpen(page);
 
     await page.emulateMedia({ media: 'print' });
 
     await expect(page.locator('[data-toc]')).toBeHidden();
+  });
+});
+
+test.describe('article table of contents on a narrow screen', () => {
+  test.use({ viewport: { width: 900, height: 900 } });
+
+  test('starts collapsed with a floating toggle', async ({ page }) => {
+    if (!longArticle || longArticle.headings.length < 3) {
+      test.skip(true, 'No long enough published article found');
+      return;
+    }
+
+    await page.goto(articlePath(longArticle.entry));
+
+    const button = page.locator('[data-toc-toggle]');
+    await expect(button).toBeVisible();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(button).toHaveAccessibleName('Spis treści');
+    await expect(page.locator('[data-toc-panel]')).toBeHidden();
+  });
+
+  test('opens the overlay, closes with Escape and returns focus', async ({ page }) => {
+    if (!longArticle || longArticle.headings.length < 3) {
+      test.skip(true, 'No long enough published article found');
+      return;
+    }
+
+    await page.goto(articlePath(longArticle.entry));
+    await ensurePanelOpen(page);
+    const button = page.locator('[data-toc-toggle]');
+
+    await page.keyboard.press('Escape');
+
+    await expect(page.locator('[data-toc-panel]')).toBeHidden();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(button).toBeFocused();
+  });
+
+  test('closes when clicking outside the widget', async ({ page }) => {
+    if (!longArticle || longArticle.headings.length < 3) {
+      test.skip(true, 'No long enough published article found');
+      return;
+    }
+
+    await page.goto(articlePath(longArticle.entry));
+    await ensurePanelOpen(page);
+
+    await page.locator('.kb-article-content').click({ position: { x: 20, y: 20 } });
+
+    await expect(page.locator('[data-toc-panel]')).toBeHidden();
+    await expect(page.locator('[data-toc-toggle]')).toHaveAttribute(
+      'aria-expanded',
+      'false'
+    );
+  });
+
+  test('closes after clicking a link', async ({ page }) => {
+    if (!longArticle || longArticle.headings.length < 3) {
+      test.skip(true, 'No long enough published article found');
+      return;
+    }
+
+    await page.goto(articlePath(longArticle.entry));
+    await ensurePanelOpen(page);
+
+    await page.locator('.article-toc-item').nth(1).locator('a').click();
+
+    await expect(page.locator('[data-toc-panel]')).toBeHidden();
+    await expect(page.locator('[data-toc-toggle]')).toHaveAttribute(
+      'aria-expanded',
+      'false'
+    );
   });
 });
 
@@ -209,7 +290,7 @@ test.describe('article table of contents on a phone', () => {
     }
 
     await page.goto(articlePath(longArticle.entry));
-    await openPanel(page);
+    await ensurePanelOpen(page);
 
     const box = await page.locator('[data-toc-panel]').boundingBox();
     expect(box).toBeTruthy();
