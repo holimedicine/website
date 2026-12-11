@@ -61,6 +61,7 @@ Key domain terms and technical concepts for `holimedicine-website`.
 | **Astro** | Static site generator used for the site; pages live in `src/pages/`. |
 | **content collection** | Astro collection defined in `src/content.config.ts` and loaded from `src/content/`. |
 | **rich-text** | Shared typographic styles (`.rich-text` in `src/styles/global.css`) used by article pages and recipe/product modal content. |
+| **page header** | Full-bleed header band on subpages rendered by `src/components/PageHeader.astro`. Its `measure` prop (`reading` = 820px, `directory` = 900px) centres the copy on the same column as the content below, instead of the wider 1080px container edge. See `--measure-reading` / `--measure-directory` in `src/styles/global.css`. |
 | **print stylesheet** | `src/styles/print.css`, imported after `global.css` in `Layout.astro`. Resets site chrome, typography, tables, images, links, and dialogs for A4 printing, and positions the fixed print chrome bands. See ADR 0031 and ADR 0032. |
 | **print button** | `PrintButton.astro` with a `data-print` attribute; the shared `src/scripts/print.ts` handler calls `window.print()`, refreshes the print chrome, and prints from the top of the page. |
 | **print chrome** | Hidden-on-screen `.print-chrome` rendered by `PrintChrome.astro` in `SiteLayout.astro`: a fixed running header (wordmark + path) and footer (wordmark, full source URL including modal deep links, and the booking QR) repeated on printed pages. See ADR 0031 and ADR 0032. |

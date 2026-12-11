@@ -207,6 +207,24 @@ test('an article page shows the title, author, content and breadcrumbs', async (
   );
 });
 
+test('the article header lines up with the reading column on wide screens', async ({
+  page,
+}) => {
+  const article = published.find((entry) => entry.hasContent);
+  expect(article).toBeTruthy();
+  if (!article) return;
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(articleHref(article));
+
+  const header = await page.locator('.page-header h1').boundingBox();
+  const body = await page.locator('.kb-article-content').boundingBox();
+
+  expect(header).not.toBeNull();
+  expect(body).not.toBeNull();
+  expect(header!.x).toBeCloseTo(body!.x, 0);
+});
+
 test('a draft article has no public page', async ({ page }) => {
   const draft = articles.find((entry) => entry.status === 'draft');
   expect(draft).toBeTruthy();

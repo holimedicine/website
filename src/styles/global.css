@@ -15,6 +15,10 @@
 
   --font-sans: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+
+  /* Content measures shared by a page's header and its body column. */
+  --measure-reading: 820px;
+  --measure-directory: 900px;
 }
 
 @layer base {
@@ -463,6 +467,18 @@
   }
   .page-header-inner {
     @apply grid;
+  }
+  /* Align the header copy with a narrower content column below it, so on wide
+     screens the title does not sit further left than the article/directory. */
+  .page-header-measure-reading:not(.page-header-with-aside) .page-header-body {
+    width: 100%;
+    max-width: var(--measure-reading);
+    margin-inline: auto;
+  }
+  .page-header-measure-directory:not(.page-header-with-aside) .page-header-body {
+    width: 100%;
+    max-width: var(--measure-directory);
+    margin-inline: auto;
   }
   .page-header-with-aside .page-header-inner {
     @apply items-center gap-10;
@@ -1401,7 +1417,7 @@
   .kb-article > .kb-article-meta,
   .kb-article > .kb-article-content,
   .kb-article > .kb-disclaimer {
-    max-width: 820px;
+    max-width: var(--measure-reading);
     margin-left: auto;
     margin-right: auto;
   }
@@ -1535,7 +1551,8 @@
 
   /* COLLABORATOR DIRECTORY */
   .profession-list {
-    @apply mx-auto max-w-[900px];
+    @apply mx-auto;
+    max-width: var(--measure-directory);
   }
   .profession {
     @apply border-b border-line;

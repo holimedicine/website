@@ -153,6 +153,7 @@ const Content = article ? (await render(article)).Content : undefined;
         eyebrow={section.data.title}
         title={article.data.title}
         lead={article.data.teaser || undefined}
+        measure="reading"
       />
 
       <article class="section site-container kb-article">

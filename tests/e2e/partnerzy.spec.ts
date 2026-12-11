@@ -26,6 +26,20 @@ test('renders the collaborator directory from CMS content', async ({ page }) => 
   }
 });
 
+test('the page header lines up with the collaborator list on wide screens', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('wspolpraca/partnerzy/');
+
+  const header = await page.locator('.page-header h1').boundingBox();
+  const list = await page.locator('.profession-list').boundingBox();
+
+  expect(header).not.toBeNull();
+  expect(list).not.toBeNull();
+  expect(header!.x).toBeCloseTo(list!.x, 0);
+});
+
 test('expands a profession and shows its collaborators', async ({ page }) => {
   const profession = professions[0];
   expect(profession).toBeTruthy();

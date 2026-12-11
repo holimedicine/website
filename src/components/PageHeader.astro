@@ -5,16 +5,27 @@ interface Props {
   lead?: string;
   /** Pull the first content block closer to the header (e.g. a lead-in card). */
   compact?: boolean;
+  /**
+   * Centre the header copy on the same content column as the page body below:
+   * `reading` matches the 820px article column, `directory` the 900px
+   * collaborator list.
+   */
+  measure?: 'reading' | 'directory';
 }
 
-const { eyebrow, title, lead, compact = false } = Astro.props;
+const { eyebrow, title, lead, compact = false, measure } = Astro.props;
 const hasAside = Astro.slots.has('aside');
 ---
 
 <header
   class:list={[
     'page-header',
-    { 'page-header-with-aside': hasAside, 'page-header-compact': compact },
+    {
+      'page-header-with-aside': hasAside,
+      'page-header-compact': compact,
+      'page-header-measure-reading': measure === 'reading',
+      'page-header-measure-directory': measure === 'directory',
+    },
   ]}
 >
   <div class="site-container page-header-inner">
