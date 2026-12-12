@@ -46,8 +46,10 @@ const page = pageEntry.data;
               href={sectionHref(section)}
               data-section={section.id}
             >
-              <span class="knowledge-tile-number">{sectionNumber(index)}</span>
-              <span class="knowledge-tile-title">{section.data.title}</span>
+              <span class="knowledge-tile-head">
+                <span class="knowledge-tile-number">{sectionNumber(index)}</span>
+                <span class="knowledge-tile-title">{section.data.title}</span>
+              </span>
               <span class="knowledge-tile-description">{section.data.summary}</span>
               <span class="knowledge-tile-action">
                 {isSupplements ? 'Zobacz suplementy' : 'Przejdź do sekcji'}

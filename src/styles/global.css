@@ -1212,29 +1212,36 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .knowledge-tile {
-    min-height: clamp(220px, 21vw, 290px);
-    padding: clamp(22px, 2.6vw, 34px);
+    justify-content: flex-start;
+    gap: 0.8rem;
+    min-height: 0;
+    padding: clamp(18px, 1.9vw, 24px);
   }
   .knowledge-tile::before {
-    top: -90px;
-    right: -90px;
-    width: 240px;
-    height: 240px;
+    top: -70px;
+    right: -70px;
+    width: 200px;
+    height: 200px;
   }
   .knowledge-tile-products {
     background: linear-gradient(145deg, #2b5876 0%, #31667a 55%, #3a7d71 130%);
   }
+  .knowledge-tile-head {
+    @apply flex items-center gap-3;
+  }
   .knowledge-tile-number {
-    @apply mb-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-[0.75rem] font-semibold tracking-[0.08em] text-white/90;
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 text-[0.95rem] font-semibold tracking-[0.06em] text-white/90;
   }
   .knowledge-tile-title {
-    max-width: 22ch;
-    min-height: 2.3em;
-    font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+    min-width: 0;
+    font-size: clamp(1.3rem, 2vw, 1.65rem);
     text-wrap: balance;
   }
   .knowledge-tile-description {
-    @apply my-4 max-w-[46ch] text-[0.92rem] leading-[1.6] text-white/85;
+    @apply max-w-[46ch] text-[0.88rem] leading-[1.55] text-white/85;
+  }
+  .knowledge-tile-action {
+    @apply mt-auto px-3.5 py-1.5 text-[0.72rem];
   }
   @media (max-width: 1100px) {
     .knowledge-grid {
