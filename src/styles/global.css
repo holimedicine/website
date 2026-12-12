@@ -1223,9 +1223,6 @@
     width: 200px;
     height: 200px;
   }
-  .knowledge-tile-products {
-    background: linear-gradient(145deg, #2b5876 0%, #31667a 55%, #3a7d71 130%);
-  }
   .knowledge-tile-head {
     @apply flex items-center gap-3;
   }

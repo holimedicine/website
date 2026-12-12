@@ -39,10 +39,7 @@ const page = pageEntry.data;
           const isSupplements = section.data.kind === 'supplements';
           return (
             <a
-              class:list={[
-                'knowledge-tile',
-                { 'knowledge-tile-products': isSupplements },
-              ]}
+              class="knowledge-tile"
               href={sectionHref(section)}
               data-section={section.id}
             >
