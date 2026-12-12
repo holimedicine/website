@@ -44,6 +44,7 @@ rather than duplicating the rules.
 | [0030](./0030-responsive-content-images.md)              | Responsive content images through astro:assets         | Accepted | 2026-12-02 (amended 2026-12-04)              |
 | [0031](./0031-print-stylesheet-and-printable-modals.md)  | Print stylesheet and printable recipe/product modals   | Accepted | 2026-12-05 (amended 2026-12-05)             |
 | [0032](./0032-running-print-chrome-and-booking-qr.md)    | Running print chrome with a booking QR code            | Accepted | 2026-12-05                                  |
+| [0033](./0033-home-screen-icons-and-web-app-manifest.md) | Home-screen icons and a web app manifest               | Accepted | 2026-12-07                                  |
 | [0034](./0034-article-table-of-contents.md)              | Article table of contents                              | Accepted | 2026-12-09 (amended 2026-12-11)             |
 
 ## When to add an ADR
