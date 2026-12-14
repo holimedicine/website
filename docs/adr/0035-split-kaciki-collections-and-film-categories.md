@@ -94,14 +94,3 @@ The MDX body wrapper on film category pages carries `kb-film-grid`: a
 two-column grid on wide screens (single column at 760px and below). `YouTube`
 blocks occupy one column, while paragraphs and other blocks span the full
 width. Print styles fall back to a single stacked column.
-
-## Amendment (2026-12-14) — tags and tag filters for film categories
-
-`kacikFilmowy` entries gained an optional `tag` field (free text, e.g. "Ruch",
-"Zdrowie", "Rodzicielstwo"), defined in both `src/content.config.ts` and the
-Keystatic collection. `VideoCategoryTile` renders it as a badge and exposes it
-as `data-tag` on the category item. On the Kącik filmowy section page, more than
-one tag renders the same filter chips and `aria-live` counter as Kącik
-czytelniczy; `src/scripts/kacik-filter.ts` now filters both article cards and
-video category items. Tags are derived from content, so adding a category with a
-new tag needs no code change.

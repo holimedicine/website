@@ -222,7 +222,6 @@ export type FilmCategoryEntry = {
   order: number;
   summary?: string;
   tileNote?: string;
-  tag?: string;
   coverImage?: string;
   coverAlt?: string;
   hasContent: boolean;
@@ -244,7 +243,6 @@ export function listFilmCategories(): FilmCategoryEntry[] {
         order: Number(data.order ?? 0),
         summary: data.summary ? String(data.summary) : undefined,
         tileNote: data.tileNote ? String(data.tileNote) : undefined,
-        tag: data.tag ? String(data.tag) : undefined,
         coverImage: data.coverImage ? String(data.coverImage) : undefined,
         coverAlt: data.coverAlt ? String(data.coverAlt) : undefined,
         hasContent: hasBody(source),

@@ -119,53 +119,7 @@ test('the film corner lists its categories as image tiles', async ({ page }) => 
       'src',
       /_astro\//
     );
-    if (category.tag) {
-      await expect(tile.locator('.kb-video-category-tag')).toHaveText(category.tag);
-    }
   }
-});
-
-test('the film corner filters categories by tag', async ({ page }) => {
-  const section = sections.find((candidate) => candidate.slug === 'kacik-filmowy');
-  expect(section).toBeTruthy();
-  if (!section) return;
-
-  const tags = [
-    ...new Set(
-      filmCategories
-        .map((category) => category.tag)
-        .filter((tag): tag is string => Boolean(tag))
-    ),
-  ];
-  expect(tags.length).toBeGreaterThan(1);
-
-  await page.goto(`baza-wiedzy/${section.slug}/`);
-
-  const chips = page.locator('.kb-tag-chip');
-  await expect(chips).toHaveCount(tags.length + 1);
-  await expect(chips).toHaveText(['Wszystkie', ...tags]);
-
-  const allItems = page.locator('.kb-video-category-item');
-  await expect(allItems).toHaveCount(filmCategories.length);
-
-  for (const tag of tags) {
-    await chips.filter({ hasText: tag }).click();
-
-    const tagged = filmCategories.filter((category) => category.tag === tag);
-    const visibleItems = page.locator('.kb-video-category-item:visible');
-    await expect(visibleItems).toHaveCount(tagged.length);
-    await expect(visibleItems.locator('.kb-video-category-title')).toHaveText(
-      tagged.map((category) => category.title)
-    );
-    await expect(page.locator('.kb-tag-status')).toHaveText(
-      `Pokazano ${tagged.length} z ${filmCategories.length}`
-    );
-  }
-
-  await chips.filter({ hasText: 'Wszystkie' }).click();
-  await expect(page.locator('.kb-video-category-item:visible')).toHaveCount(
-    filmCategories.length
-  );
 });
 
 test('a film category page opens with its title and preparation state', async ({

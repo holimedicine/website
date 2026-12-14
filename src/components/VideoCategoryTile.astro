@@ -7,13 +7,12 @@ interface Props {
   image: string;
   alt?: string;
   note?: string;
-  tag?: string;
 }
 
-const { title, href, image, alt = '', note, tag } = Astro.props;
+const { title, href, image, alt = '', note } = Astro.props;
 ---
 
-<div class="kb-video-category-item" data-tag={tag}>
+<div class="kb-video-category-item">
   <a class="kb-video-category-tile" href={href}>
     <ResponsiveImage
       src={image}
@@ -23,10 +22,7 @@ const { title, href, image, alt = '', note, tag } = Astro.props;
       sizes="(min-width: 1001px) 360px, (min-width: 761px) 42vw, calc(100vw - 48px)"
     />
     <span class="kb-video-category-body">
-      <span class="kb-video-category-heading">
-        {tag && <span class="kb-video-category-tag">{tag}</span>}
-        <span class="kb-video-category-title">{title}</span>
-      </span>
+      <span class="kb-video-category-title">{title}</span>
       <span class="kb-video-category-action" aria-hidden="true">
         Otwórz kategorię →
       </span>
