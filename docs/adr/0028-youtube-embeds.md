@@ -47,3 +47,15 @@ about.
   content edits.
 - If a Content Security Policy is introduced later, it must allow
   `https://www.youtube-nocookie.com` in `frame-src`.
+
+## Amendment (2026-12-14) — optional description under the player
+
+The block gained an optional `description` field. When present, the component
+renders it as a one-sentence paragraph inside the `figcaption`, above the
+"Otwórz film na YouTube" link. Editors use it for a quick summary and to credit
+the author or channel; the fallback link to the original video stays visible.
+Print styles keep the description and hide only the arrow glyph.
+
+The Kącik filmowy category pages also render `YouTube` blocks, so the test in
+`tests/e2e/youtube-embed.spec.ts` now checks film categories as well as
+articles and asserts the rendered description.

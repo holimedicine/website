@@ -225,6 +225,8 @@ export type FilmCategoryEntry = {
   coverImage?: string;
   coverAlt?: string;
   hasContent: boolean;
+  /** Raw body without frontmatter, used by content-driven embed tests. */
+  body?: string;
 };
 
 export function listFilmCategories(): FilmCategoryEntry[] {
@@ -244,6 +246,7 @@ export function listFilmCategories(): FilmCategoryEntry[] {
         coverImage: data.coverImage ? String(data.coverImage) : undefined,
         coverAlt: data.coverAlt ? String(data.coverAlt) : undefined,
         hasContent: hasBody(source),
+        body: bodyOf(source),
       };
     })
     .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'pl'));

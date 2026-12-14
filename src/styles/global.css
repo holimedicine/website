@@ -958,6 +958,9 @@
   .youtube-embed-caption {
     @apply mt-2 text-[0.8rem];
   }
+  .youtube-embed-description {
+    @apply mb-1 text-text-muted;
+  }
   .youtube-embed-caption a {
     @apply text-accent-strong underline-offset-2 hover:underline;
   }

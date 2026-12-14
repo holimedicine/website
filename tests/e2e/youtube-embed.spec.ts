@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { listPublishedArticles } from './support/content';
+import { listFilmCategories, listPublishedArticles } from './support/content';
 
 type VideoEmbed = {
   id: string;
   title: string;
+  description: string | undefined;
 };
 
 const parseVideoEmbeds = (body: string): VideoEmbed[] =>
@@ -11,24 +12,39 @@ const parseVideoEmbeds = (body: string): VideoEmbed[] =>
     .map(([, attributes]) => {
       const id = attributes.match(/\bid="([^"]*)"/)?.[1];
       const title = attributes.match(/\btitle="([^"]*)"/)?.[1];
-      return id && title ? { id, title } : null;
+      const description = attributes.match(/\bdescription="([^"]*)"/)?.[1];
+      return id && title ? { id, title, description } : null;
     })
     .filter((video): video is VideoEmbed => video !== null);
 
-const articlesWithVideos = listPublishedArticles()
-  .map((article) => ({ article, videos: parseVideoEmbeds(article.body ?? '') }))
+type PageWithVideos = {
+  path: string;
+  videos: VideoEmbed[];
+};
+
+const articlesWithVideos: PageWithVideos[] = listPublishedArticles()
+  .map((article) => ({
+    path: `baza-wiedzy/${article.section}/${article.topic ? `${article.topic}/` : ''}${article.slug}/`,
+    videos: parseVideoEmbeds(article.body ?? ''),
+  }))
   .filter(({ videos }) => videos.length > 0);
 
-const articlePath = (article: (typeof articlesWithVideos)[number]['article']) =>
-  `baza-wiedzy/${article.section}/${article.topic ? `${article.topic}/` : ''}${article.slug}/`;
+const filmCategoriesWithVideos: PageWithVideos[] = listFilmCategories()
+  .map((category) => ({
+    path: `baza-wiedzy/kacik-filmowy/${category.slug}/`,
+    videos: parseVideoEmbeds(category.body ?? ''),
+  }))
+  .filter(({ videos }) => videos.length > 0);
+
+const pagesWithVideos = [...articlesWithVideos, ...filmCategoriesWithVideos];
 
 test('renders every YouTube component as a lazy nocookie player with a fallback link', async ({
   page,
 }) => {
-  test.skip(articlesWithVideos.length === 0, 'No published articles contain YouTube embeds.');
+  test.skip(pagesWithVideos.length === 0, 'No pages contain YouTube embeds.');
 
-  for (const { article, videos } of articlesWithVideos) {
-    await page.goto(articlePath(article));
+  for (const { path, videos } of pagesWithVideos) {
+    await page.goto(path);
 
     const players = page.locator('.youtube-embed');
     await expect(players).toHaveCount(videos.length);
@@ -48,6 +64,12 @@ test('renders every YouTube component as a lazy nocookie player with a fallback 
         'href',
         `https://www.youtube.com/watch?v=${video.id}`
       );
+
+      if (video.description) {
+        await expect(player.locator('.youtube-embed-description')).toHaveText(video.description);
+      } else {
+        await expect(player.locator('.youtube-embed-description')).toHaveCount(0);
+      }
 
       const ratio = await player.locator('.youtube-embed-frame').evaluate((element) => {
         const { width, height } = element.getBoundingClientRect();

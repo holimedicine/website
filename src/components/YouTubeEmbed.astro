@@ -4,9 +4,11 @@ interface Props {
   id: string;
   /** Accessible title announced by screen readers. */
   title: string;
+  /** Optional one-sentence description shown under the player. */
+  description?: string;
 }
 
-const { id, title } = Astro.props;
+const { id, title, description } = Astro.props;
 
 if (!/^[A-Za-z0-9_-]{11}$/.test(id)) {
   throw new Error(
@@ -30,6 +32,7 @@ const watchHref = `https://www.youtube.com/watch?v=${id}`;
     ></iframe>
   </div>
   <figcaption class="youtube-embed-caption">
+    {description && <p class="youtube-embed-description">{description}</p>}
     <a href={watchHref} target="_blank" rel="noopener noreferrer">
       Otwórz film na YouTube <span aria-hidden="true">→</span>
     </a>

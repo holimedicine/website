@@ -50,6 +50,11 @@ const createContentField = (images: ImageConfig) =>
             description: 'Opis dla czytników ekranu i atrybutu title odtwarzacza.',
             validation: { isRequired: true },
           }),
+          description: fields.text({
+            label: 'Krótki opis (opcjonalnie)',
+            description:
+              'Jedno zdanie widoczne pod filmem, nad linkiem do YouTube. Podaj autora lub nazwę kanału, np. „Położna Maria Lepucka pokazuje…”.',
+          }),
         },
       }),
     },
