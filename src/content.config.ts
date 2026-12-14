@@ -37,19 +37,38 @@ const bazaWiedzyPage = defineCollection({
   }),
 });
 
+const articleSchema = z.object({
+  title: z.string(),
+  author: z.string().default('Donat Cupiał'),
+  teaser: z.string().optional(),
+  coverImage: z.string().optional(),
+  coverAlt: z.string().optional(),
+  section: z.string(),
+  topic: z.string().optional(),
+  tag: z.string().optional(),
+  order: z.number().default(0),
+  status: z.enum(['published', 'draft']).default('published'),
+});
+
 const edukacja = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/edukacja' }),
+  schema: articleSchema,
+});
+
+const kacikCzytelniczy = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/kacik-czytelniczy' }),
+  schema: articleSchema,
+});
+
+const kacikFilmowy = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/kacik-filmowy' }),
   schema: z.object({
     title: z.string(),
-    author: z.string().default('Donat Cupiał'),
-    teaser: z.string().optional(),
-    coverImage: z.string().optional(),
-    coverAlt: z.string().optional(),
-    section: z.string(),
-    topic: z.string().optional(),
-    tag: z.string().optional(),
     order: z.number().default(0),
-    status: z.enum(['published', 'draft']).default('published'),
+    summary: z.string().default(''),
+    tileNote: z.string().default(''),
+    coverImage: z.string(),
+    coverAlt: z.string().default(''),
   }),
 });
 
@@ -301,6 +320,8 @@ export const collections = {
   tematyBazyWiedzy,
   bazaWiedzyPage,
   edukacja,
+  kacikCzytelniczy,
+  kacikFilmowy,
   kategoriePrzepisow,
   przepisy,
   produkty,

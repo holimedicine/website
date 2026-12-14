@@ -22,10 +22,17 @@ export type KnowledgeArticle = {
   status: 'published' | 'draft';
 };
 
+export type KnowledgeFilmCategory = {
+  id: string;
+  title: string;
+  order: number;
+};
+
 export type KnowledgeTaxonomy = {
   sections: KnowledgeSection[];
   topics: KnowledgeTopic[];
   articles: KnowledgeArticle[];
+  filmCategories?: KnowledgeFilmCategory[];
 };
 
 /**
@@ -36,6 +43,7 @@ export function validateKnowledgeTaxonomy({
   sections,
   topics,
   articles,
+  filmCategories = [],
 }: KnowledgeTaxonomy): string[] {
   const problems: string[] = [];
   const sectionIds = new Set(sections.map((section) => section.id));
@@ -121,6 +129,40 @@ export function validateKnowledgeTaxonomy({
         `Temat "${topic.id}" koliduje ze slugiem artykułu w sekcji "${topic.section}".`
       );
     }
+  }
+
+  const filmCategoryIds = new Set<string>();
+  const filmTopicIds = new Set(
+    topics
+      .filter((topic) => topic.section === 'kacik-filmowy')
+      .map((topic) => topic.id)
+  );
+
+  for (const category of filmCategories) {
+    if (filmCategoryIds.has(category.id)) {
+      problems.push(
+        `Kategoria filmowa "${category.id}" występuje więcej niż raz.`
+      );
+    }
+    filmCategoryIds.add(category.id);
+
+    if (
+      flatArticleIdsBySection.get('kacik-filmowy')?.has(category.id) ||
+      filmTopicIds.has(category.id)
+    ) {
+      problems.push(
+        `Kategoria filmowa "${category.id}" koliduje z adresem artykułu lub tematu w sekcji "kacik-filmowy".`
+      );
+    }
+  }
+
+  if (
+    filmCategories.length > 0 &&
+    !sections.some((section) => section.id === 'kacik-filmowy')
+  ) {
+    problems.push(
+      'Kategorie filmowe istnieją, ale brak sekcji "kacik-filmowy".'
+    );
   }
 
   return problems;

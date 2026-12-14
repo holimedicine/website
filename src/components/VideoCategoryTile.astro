@@ -1,0 +1,36 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+
+interface Props {
+  title: string;
+  href: string;
+  image: string;
+  alt?: string;
+  note?: string;
+}
+
+const { title, href, image, alt = '', note } = Astro.props;
+---
+
+<div class="kb-video-category-item">
+  <a class="kb-video-category-tile" href={href}>
+    <ResponsiveImage
+      src={image}
+      alt={alt}
+      class="kb-video-category-image"
+      widths={[320, 480, 640, 960]}
+      sizes="(min-width: 1001px) 360px, (min-width: 761px) 42vw, calc(100vw - 48px)"
+    />
+    <span class="kb-video-category-body">
+      <span class="kb-video-category-title">{title}</span>
+      <span class="kb-video-category-action" aria-hidden="true">
+        Otwórz kategorię →
+      </span>
+    </span>
+  </a>
+  {
+    note && (
+      <p class="kb-video-category-note">{note}</p>
+    )
+  }
+</div>

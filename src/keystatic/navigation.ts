@@ -15,6 +15,7 @@ export const navigation = {
     'produkty',
     'sekcjeProduktow',
   ]),
+  Kąciki: group(['kacikCzytelniczy', 'kacikFilmowy']),
   Przepisy: group(['przepisy', 'kategoriePrzepisow']),
   Współpraca: group(['wspolpraca', 'professions']),
 };

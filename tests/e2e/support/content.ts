@@ -81,7 +81,9 @@ function parseFrontmatter(source: string): Frontmatter {
   return (loadYaml(match[1]) ?? {}) as Frontmatter;
 }
 
-export function listEntries(collection: 'edukacja' | 'przepisy'): ContentEntry[] {
+type ArticleCollection = 'edukacja' | 'kacik-czytelniczy' | 'przepisy';
+
+function readEntries(collection: ArticleCollection): ContentEntry[] {
   const directory = path.join(CONTENT_ROOT, collection);
   return fs
     .readdirSync(directory)
@@ -107,8 +109,16 @@ export function listEntries(collection: 'edukacja' | 'przepisy'): ContentEntry[]
         hasContent: hasBody(source),
         body: bodyOf(source),
       };
-    })
-    .sort((a, b) => a.order - b.order);
+    });
+}
+
+export function listEntries(collection: 'edukacja' | 'przepisy'): ContentEntry[] {
+  const entries =
+    collection === 'edukacja'
+      ? [...readEntries('edukacja'), ...readEntries('kacik-czytelniczy')]
+      : readEntries(collection);
+
+  return entries.sort((a, b) => a.order - b.order);
 }
 
 export function listPublishedArticles(): ContentEntry[] {
@@ -201,6 +211,39 @@ export function listKnowledgeTopics(): KnowledgeTopic[] {
         title: String(data.title ?? ''),
         order: Number(data.order ?? 0),
         section: String(data.section ?? ''),
+      };
+    })
+    .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'pl'));
+}
+
+export type FilmCategoryEntry = {
+  slug: string;
+  title: string;
+  order: number;
+  summary?: string;
+  tileNote?: string;
+  coverImage?: string;
+  coverAlt?: string;
+  hasContent: boolean;
+};
+
+export function listFilmCategories(): FilmCategoryEntry[] {
+  const directory = path.join(CONTENT_ROOT, 'kacik-filmowy');
+  return fs
+    .readdirSync(directory)
+    .filter((file) => file.endsWith('.md') || file.endsWith('.mdx'))
+    .map((file) => {
+      const source = fs.readFileSync(path.join(directory, file), 'utf8');
+      const data = parseFrontmatter(source);
+      return {
+        slug: file.replace(/\.(md|mdx)$/, ''),
+        title: String(data.title ?? ''),
+        order: Number(data.order ?? 0),
+        summary: data.summary ? String(data.summary) : undefined,
+        tileNote: data.tileNote ? String(data.tileNote) : undefined,
+        coverImage: data.coverImage ? String(data.coverImage) : undefined,
+        coverAlt: data.coverAlt ? String(data.coverAlt) : undefined,
+        hasContent: hasBody(source),
       };
     })
     .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'pl'));

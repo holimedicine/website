@@ -5,6 +5,7 @@
 - Amended: 2026-11-30 — topic sections group article cards under topic headings and flow them in a responsive three/two/one-column grid
 - Amended: 2026-12-04 — articles gained optional `coverImage`/`coverAlt` fields rendered on cards and article pages
 - Amended: 2026-12-05 — added the `kaciki` section type and the "Kącik filmowy" section
+- Amended: 2026-12-14 — split book articles and film categories into dedicated Keystatic collections (ADR 0035)
 
 ## Context
 
@@ -136,3 +137,12 @@ appearance). `src/scripts/kacik-filter.ts` filters the cards client-side and
 updates an `aria-live` counter; without JavaScript every card stays visible.
 Tags are derived from the content, so adding a book with a new tag needs no code
 change.
+
+## Amendment (2026-12-14)
+
+Book recommendations moved out of the `edukacja` collection into
+`kacikCzytelniczy` (`src/content/kacik-czytelniczy/*.mdx`), and "Kącik filmowy"
+became the `kacikFilmowy` collection whose entries are categories rather than
+articles. Both live in a new top-level "Kąciki" group in Keystatic. Book URLs and
+section URLs are unchanged; `loadKnowledgeBase()` and the search index merge the
+two article collections. See ADR 0035.

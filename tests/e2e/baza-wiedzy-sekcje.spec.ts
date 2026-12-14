@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import {
   listEntries,
+  listFilmCategories,
   listKnowledgeSections,
   listKnowledgeTopics,
   listPublishedArticles,
@@ -12,6 +13,7 @@ const topics = listKnowledgeTopics();
 const articles = listEntries('edukacja');
 const published = listPublishedArticles();
 const knowledgePage = readKnowledgePage();
+const filmCategories = listFilmCategories();
 
 const articleHref = (article: (typeof articles)[number]) =>
   article.topic
@@ -84,6 +86,57 @@ test('the reading corner filters books by tag', async ({ page }) => {
 
   await chips.filter({ hasText: 'Wszystkie' }).click();
   await expect(page.locator('.kb-card:visible')).toHaveCount(entries.length);
+});
+
+test('the film corner lists its categories as image tiles', async ({ page }) => {
+  const section = sections.find((candidate) => candidate.slug === 'kacik-filmowy');
+  expect(section).toBeTruthy();
+  if (!section) return;
+
+  expect(filmCategories.length).toBeGreaterThan(0);
+
+  await page.goto(`baza-wiedzy/${section.slug}/`);
+
+  const tiles = page.locator('.kb-video-category-tile');
+  await expect(tiles).toHaveCount(filmCategories.length);
+  await expect(tiles.locator('.kb-video-category-title')).toHaveText(
+    filmCategories.map((category) => category.title)
+  );
+
+  const items = page.locator('.kb-video-category-item');
+  await expect(items).toHaveCount(filmCategories.length);
+  await expect(page.locator('.kb-video-category-note')).toHaveText(
+    filmCategories.map((category) => category.tileNote ?? '')
+  );
+
+  for (const [index, category] of filmCategories.entries()) {
+    const tile = tiles.nth(index);
+    await expect(tile).toHaveAttribute(
+      'href',
+      `/baza-wiedzy/${section.slug}/${category.slug}/`
+    );
+    await expect(tile.locator('.kb-video-category-image')).toHaveAttribute(
+      'src',
+      /_astro\//
+    );
+  }
+});
+
+test('a film category page opens with its title and preparation state', async ({
+  page,
+}) => {
+  const category = filmCategories[0];
+  expect(category).toBeTruthy();
+  if (!category) return;
+
+  await page.goto(`baza-wiedzy/kacik-filmowy/${category.slug}/`);
+
+  await expect(page.locator('.page-header h1')).toHaveText(category.title);
+  await expect(page.locator('.kb-breadcrumbs')).toContainText('Kącik filmowy');
+
+  if (!category.hasContent) {
+    await expect(page.locator('.kb-empty')).toContainText('w przygotowaniu');
+  }
 });
 
 test('the health-by-systems section groups articles under topic headings', async ({ page }) => {

@@ -267,6 +267,7 @@
   .recipes-grid,
   .prod-grid,
   .kb-grid,
+  .kb-video-category-grid,
   .collab-grid,
   .profiles-grid,
   .phil-grid,
@@ -277,6 +278,7 @@
   .recipe-card,
   .prod-card,
   .kb-card,
+  .kb-video-category-tile,
   .collab-card,
   .profile-card,
   .service-item,
@@ -293,6 +295,7 @@
   .recipe-card h3,
   .prod-card h3,
   .kb-card h3,
+  .kb-video-category-tile .kb-video-category-title,
   .collab-card h3,
   .profile-card h3,
   .service-item h3,
@@ -318,6 +321,7 @@
   .recipe-img,
   .prod-card-img,
   .kb-card-img,
+  .kb-video-category-image,
   .collab-card img {
     display: none;
   }
@@ -340,6 +344,7 @@
   }
 
   .kb-card-body,
+  .kb-video-category-body,
   .prod-card-body,
   .collab-card-body {
     padding: 0;

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import {
+  listFilmCategories,
   listKnowledgeSections,
   listKnowledgeTopics,
   listPublishedArticles,
@@ -28,6 +29,9 @@ const pages = [
     .map((section) => `baza-wiedzy/${section.slug}/`),
   ...listKnowledgeTopics().map(
     (topic) => `baza-wiedzy/${topic.section}/${topic.slug}/`
+  ),
+  ...listFilmCategories().map(
+    (category) => `baza-wiedzy/kacik-filmowy/${category.slug}/`
   ),
   ...listPublishedArticles().map(articleHref),
 ];

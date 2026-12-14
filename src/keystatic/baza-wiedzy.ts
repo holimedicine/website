@@ -3,10 +3,121 @@ import { block } from '@keystatic/core/content-components';
 import { contentIcon, contentImage, normalizeImageFilename } from './content-components';
 import { authorField, eyebrowField, headingField, orderField, slugTitle } from './fields';
 
-const articleImages = {
+type ImageConfig = {
+  directory: string;
+  publicPath: string;
+};
+
+const articleImages: ImageConfig = {
   directory: 'src/assets/images/edukacja',
   publicPath: '/src/assets/images/edukacja/',
 };
+
+const readingImages: ImageConfig = {
+  directory: 'src/assets/images/kacik-czytelniczy',
+  publicPath: '/src/assets/images/kacik-czytelniczy/',
+};
+
+const filmImages: ImageConfig = {
+  directory: 'src/assets/images/kacik-filmowy',
+  publicPath: '/src/assets/images/kacik-filmowy/',
+};
+
+const createContentField = (images: ImageConfig) =>
+  fields.mdx({
+    label: 'Treść',
+    components: {
+      Obraz: contentImage(images),
+      Ikona: contentIcon(images),
+      YouTube: block({
+        label: 'Film YouTube',
+        description:
+          'Osadzony odtwarzacz YouTube. ID to fragment adresu po „watch?v=” lub „youtu.be/”.',
+        schema: {
+          id: fields.text({
+            label: 'ID filmu',
+            description: '11 znaków z adresu filmu, np. dDRgAW8T5HM.',
+            validation: {
+              isRequired: true,
+              pattern: {
+                regex: /^[A-Za-z0-9_-]{11}$/,
+                message: 'ID filmu YouTube ma dokładnie 11 znaków.',
+              },
+            },
+          }),
+          title: fields.text({
+            label: 'Tytuł filmu',
+            description: 'Opis dla czytników ekranu i atrybutu title odtwarzacza.',
+            validation: { isRequired: true },
+          }),
+        },
+      }),
+    },
+    options: {
+      image: {
+        directory: images.directory,
+        publicPath: images.publicPath,
+        transformFilename: normalizeImageFilename,
+        schema: {
+          alt: fields.text({
+            label: 'Opis zdjęcia (alt)',
+            validation: { isRequired: true },
+          }),
+          title: fields.text({
+            label: 'Podpis pod zdjęciem (opcjonalnie)',
+            description: 'Widoczny pod obrazem. Zostaw puste, aby go nie pokazywać.',
+          }),
+        },
+      },
+    },
+  });
+
+const createArticleFields = (images: ImageConfig) => ({
+  title: slugTitle(
+    'Tytuł',
+    'Identyfikator jest częścią adresu artykułu. Zmiana zmienia link do artykułu.'
+  ),
+  topic: fields.relationship({
+    label: 'Temat (opcjonalnie)',
+    description:
+      'Tylko dla sekcji z tematami, np. Zdrowie według układów. Dla pozostałych sekcji pozostaw puste.',
+    collection: 'tematyBazyWiedzy',
+  }),
+  order: orderField('Kolejność', 'Im mniejsza liczba, tym wyżej artykuł w sekcji lub temacie.'),
+  status: fields.select({
+    label: 'Status',
+    description:
+      'Szkic jest widoczny w panelu i na liście sekcji jako „Wkrótce”, ale nie ma własnej strony, nie trafia do wyszukiwarki ani sitemapy.',
+    options: [
+      { label: 'Opublikowany', value: 'published' },
+      { label: 'Szkic', value: 'draft' },
+    ],
+    defaultValue: 'published',
+  }),
+  author: authorField('Donat Cupiał', 'Podpis widoczny pod tytułem artykułu.'),
+  teaser: fields.text({
+    label: 'Zajawka',
+    description: 'Krótki opis widoczny na karcie artykułu i pod tytułem.',
+    multiline: true,
+  }),
+  coverImage: fields.image({
+    label: 'Okładka / zdjęcie karty (opcjonalnie)',
+    description:
+      'Zdjęcie widoczne na karcie artykułu i na stronie artykułu. Przydatne zwłaszcza w Kąciku czytelniczym.',
+    directory: images.directory,
+    publicPath: images.publicPath,
+  }),
+  coverAlt: fields.text({
+    label: 'Opis okładki (alt)',
+    description: 'Krótki opis obrazu dla czytników ekranu.',
+  }),
+  tag: fields.text({
+    label: 'Tag (opcjonalnie)',
+    description:
+      'Kategoria książki w Kąciku czytelniczym, np. „Ruch”, „Zdrowie”, „Rodzicielstwo”. Wpisz jedną z istniejących wartości — po tagach filtrują się karty w kąciku. Dla zwykłych artykułów pozostaw puste.',
+  }),
+  content: createContentField(images),
+});
 
 export const bazaWiedzyPage = singleton({
   label: 'Strona Bazy wiedzy',
@@ -102,101 +213,69 @@ export const edukacja = collection({
   entryLayout: 'content',
   columns: ['title', 'section', 'topic', 'tag', 'status', 'order'],
   schema: {
-    title: slugTitle(
-      'Tytuł',
-      'Identyfikator jest częścią adresu artykułu. Zmiana zmienia link do artykułu.'
-    ),
     section: fields.relationship({
       label: 'Sekcja',
       description: 'Sekcja Bazy wiedzy, w której ma się pojawić artykuł.',
       collection: 'sekcjeBazyWiedzy',
       validation: { isRequired: true },
     }),
-    topic: fields.relationship({
-      label: 'Temat (opcjonalnie)',
-      description:
-        'Tylko dla sekcji z tematami, np. Zdrowie według układów. Dla pozostałych sekcji pozostaw puste.',
-      collection: 'tematyBazyWiedzy',
+    ...createArticleFields(articleImages),
+  },
+});
+
+export const kacikCzytelniczy = collection({
+  label: 'Kącik czytelniczy',
+  slugField: 'title',
+  path: 'src/content/kacik-czytelniczy/*',
+  format: { contentField: 'content' },
+  entryLayout: 'content',
+  columns: ['title', 'tag', 'status', 'order'],
+  schema: {
+    section: fields.select({
+      label: 'Sekcja',
+      description: 'Książki w Kąciku czytelniczym zawsze należą do tej sekcji.',
+      options: [{ label: 'Kącik czytelniczy', value: 'kacik-czytelniczy' }],
+      defaultValue: 'kacik-czytelniczy',
     }),
-    order: orderField('Kolejność', 'Im mniejsza liczba, tym wyżej artykuł w sekcji lub temacie.'),
-    status: fields.select({
-      label: 'Status',
-      description:
-        'Szkic jest widoczny w panelu i na liście sekcji jako „Wkrótce”, ale nie ma własnej strony, nie trafia do wyszukiwarki ani sitemapy.',
-      options: [
-        { label: 'Opublikowany', value: 'published' },
-        { label: 'Szkic', value: 'draft' },
-      ],
-      defaultValue: 'published',
+    ...createArticleFields(readingImages),
+  },
+});
+
+export const kacikFilmowy = collection({
+  label: 'Kącik filmowy',
+  slugField: 'title',
+  path: 'src/content/kacik-filmowy/*',
+  format: { contentField: 'content' },
+  entryLayout: 'content',
+  columns: ['title', 'order'],
+  schema: {
+    title: slugTitle(
+      'Nazwa kategorii',
+      'Identyfikator jest częścią adresu kategorii. Zmiana zmienia link do kategorii.'
+    ),
+    order: orderField('Kolejność kategorii', 'Im mniejsza liczba, tym wcześniej kategoria pojawia się na stronie Kącika filmowego.'),
+    summary: fields.text({
+      label: 'Krótki opis',
+      description: 'Widoczny na stronie kategorii pod nagłówkiem.',
+      multiline: true,
     }),
-    author: authorField('Donat Cupiał', 'Podpis widoczny pod tytułem artykułu.'),
-    teaser: fields.text({
-      label: 'Zajawka',
-      description: 'Krótki opis widoczny na karcie artykułu i pod tytułem.',
+    tileNote: fields.text({
+      label: 'Dopisek pod kafelkiem',
+      description: 'Krótki tekst widoczny pod kafelkiem kategorii na stronie Kącika filmowego.',
       multiline: true,
     }),
     coverImage: fields.image({
-      label: 'Okładka / zdjęcie karty (opcjonalnie)',
-      description:
-        'Zdjęcie widoczne na karcie artykułu i na stronie artykułu. Przydatne zwłaszcza w Kąciku czytelniczym.',
-      directory: articleImages.directory,
-      publicPath: articleImages.publicPath,
+      label: 'Grafika kafelka',
+      description: 'Kwadratowa grafika widoczna na kafelku kategorii w Kąciku filmowym.',
+      directory: filmImages.directory,
+      publicPath: filmImages.publicPath,
+      transformFilename: normalizeImageFilename,
+      validation: { isRequired: true },
     }),
     coverAlt: fields.text({
-      label: 'Opis okładki (alt)',
+      label: 'Opis grafiki (alt)',
       description: 'Krótki opis obrazu dla czytników ekranu.',
     }),
-    tag: fields.text({
-      label: 'Tag (opcjonalnie)',
-      description:
-        'Kategoria książki w Kąciku czytelniczym, np. „Ruch”, „Zdrowie”, „Rodzicielstwo”. Wpisz jedną z istniejących wartości — po tagach filtrują się karty w kąciku. Dla zwykłych artykułów pozostaw puste.',
-    }),
-    content: fields.mdx({
-      label: 'Treść',
-      components: {
-        Obraz: contentImage(articleImages),
-        Ikona: contentIcon(articleImages),
-        YouTube: block({
-          label: 'Film YouTube',
-          description:
-            'Osadzony odtwarzacz YouTube. ID to fragment adresu po „watch?v=” lub „youtu.be/”.',
-          schema: {
-            id: fields.text({
-              label: 'ID filmu',
-              description: '11 znaków z adresu filmu, np. dDRgAW8T5HM.',
-              validation: {
-                isRequired: true,
-                pattern: {
-                  regex: /^[A-Za-z0-9_-]{11}$/,
-                  message: 'ID filmu YouTube ma dokładnie 11 znaków.',
-                },
-              },
-            }),
-            title: fields.text({
-              label: 'Tytuł filmu',
-              description: 'Opis dla czytników ekranu i atrybutu title odtwarzacza.',
-              validation: { isRequired: true },
-            }),
-          },
-        }),
-      },
-      options: {
-        image: {
-          directory: articleImages.directory,
-          publicPath: articleImages.publicPath,
-          transformFilename: normalizeImageFilename,
-          schema: {
-            alt: fields.text({
-              label: 'Opis zdjęcia (alt)',
-              validation: { isRequired: true },
-            }),
-            title: fields.text({
-              label: 'Podpis pod zdjęciem (opcjonalnie)',
-              description: 'Widoczny pod obrazem. Zostaw puste, aby go nie pokazywać.',
-            }),
-          },
-        },
-      },
-    }),
+    content: createContentField(filmImages),
   },
 });

@@ -4,12 +4,16 @@ import { withBase } from './url';
 
 export type SectionEntry = CollectionEntry<'sekcjeBazyWiedzy'>;
 export type TopicEntry = CollectionEntry<'tematyBazyWiedzy'>;
-export type ArticleEntry = CollectionEntry<'edukacja'>;
+export type ArticleEntry =
+  | CollectionEntry<'edukacja'>
+  | CollectionEntry<'kacikCzytelniczy'>;
+export type FilmCategoryEntry = CollectionEntry<'kacikFilmowy'>;
 
 export type KnowledgeBase = {
   sections: SectionEntry[];
   topics: TopicEntry[];
   articles: ArticleEntry[];
+  filmCategories: FilmCategoryEntry[];
 };
 
 const byOrderThenTitle = (
@@ -18,11 +22,15 @@ const byOrderThenTitle = (
 ) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title, 'pl');
 
 export async function loadKnowledgeBase(): Promise<KnowledgeBase> {
-  const [sections, topics, articles] = await Promise.all([
-    getCollection('sekcjeBazyWiedzy'),
-    getCollection('tematyBazyWiedzy'),
-    getCollection('edukacja'),
-  ]);
+  const [sections, topics, edukacja, kacikCzytelniczy, filmCategories] =
+    await Promise.all([
+      getCollection('sekcjeBazyWiedzy'),
+      getCollection('tematyBazyWiedzy'),
+      getCollection('edukacja'),
+      getCollection('kacikCzytelniczy'),
+      getCollection('kacikFilmowy'),
+    ]);
+  const articles: ArticleEntry[] = [...edukacja, ...kacikCzytelniczy];
 
   const problems = validateKnowledgeTaxonomy({
     sections: sections.map((section) => ({
@@ -46,6 +54,11 @@ export async function loadKnowledgeBase(): Promise<KnowledgeBase> {
       order: article.data.order,
       status: article.data.status,
     })),
+    filmCategories: filmCategories.map((category) => ({
+      id: category.id,
+      title: category.data.title,
+      order: category.data.order,
+    })),
   });
 
   if (problems.length > 0) {
@@ -56,6 +69,7 @@ export async function loadKnowledgeBase(): Promise<KnowledgeBase> {
     sections: [...sections].sort(byOrderThenTitle),
     topics: [...topics].sort(byOrderThenTitle),
     articles: [...articles].sort(byOrderThenTitle),
+    filmCategories: [...filmCategories].sort(byOrderThenTitle),
   };
 }
 
@@ -91,5 +105,8 @@ export const articleHref = (sectionId: string, topicId: string | undefined, arti
       ? `/baza-wiedzy/${sectionId}/${topicId}/${articleId}/`
       : `/baza-wiedzy/${sectionId}/${articleId}/`
   );
+
+export const filmCategoryHref = (categoryId: string) =>
+  withBase(`/baza-wiedzy/kacik-filmowy/${categoryId}/`);
 
 export const sectionNumber = (index: number) => String(index + 1).padStart(2, '0');

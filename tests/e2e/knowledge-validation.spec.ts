@@ -183,3 +183,31 @@ test('reports a relative section link without a leading slash', () => {
 
   expect(problems.join('\n')).toContain('nie zaczyna się od "/"');
 });
+
+test('reports a film category that collides with an article slug', () => {
+  const problems = validateKnowledgeTaxonomy({
+    sections: [
+      ...sections,
+      {
+        id: 'kacik-filmowy',
+        title: 'Kącik filmowy',
+        order: 4,
+        kind: 'kaciki',
+      },
+    ],
+    topics,
+    articles: [
+      ...articles,
+      {
+        id: 'dziecko',
+        title: 'Dziecko',
+        section: 'kacik-filmowy',
+        order: 1,
+        status: 'published',
+      },
+    ],
+    filmCategories: [{ id: 'dziecko', title: 'Dziecko', order: 1 }],
+  });
+
+  expect(problems.join('\n')).toContain('koliduje z adresem artykułu lub tematu');
+});

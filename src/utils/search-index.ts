@@ -27,15 +27,24 @@ export function toPlainText(markdown: string): string {
  * excluded: they have no public page.
  */
 export async function buildSearchIndex(): Promise<SearchEntry[]> {
-  const [edukacja, przepisy, produkty, sekcjeBazyWiedzy, tematyBazyWiedzy, sekcjeProduktow] =
-    await Promise.all([
-      getCollection('edukacja'),
-      getCollection('przepisy'),
-      getCollection('produkty'),
-      getCollection('sekcjeBazyWiedzy'),
-      getCollection('tematyBazyWiedzy'),
-      getCollection('sekcjeProduktow'),
-    ]);
+  const [
+    edukacja,
+    kacikCzytelniczy,
+    przepisy,
+    produkty,
+    sekcjeBazyWiedzy,
+    tematyBazyWiedzy,
+    sekcjeProduktow,
+  ] = await Promise.all([
+    getCollection('edukacja'),
+    getCollection('kacikCzytelniczy'),
+    getCollection('przepisy'),
+    getCollection('produkty'),
+    getCollection('sekcjeBazyWiedzy'),
+    getCollection('tematyBazyWiedzy'),
+    getCollection('sekcjeProduktow'),
+  ]);
+  const knowledgeArticles = [...edukacja, ...kacikCzytelniczy];
 
   const cardProductIds = new Set<string>();
   for (const section of sekcjeProduktow) {
@@ -62,7 +71,7 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
 
   const entries: SearchEntry[] = [];
 
-  const articles = edukacja
+  const articles = knowledgeArticles
     .filter((entry) => entry.data.status === 'published')
     .sort((a, b) => {
       const sectionDiff =

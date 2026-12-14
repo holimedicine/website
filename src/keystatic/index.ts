@@ -2,6 +2,8 @@ import { about, contact, podejscie, zakres } from './site';
 import {
   bazaWiedzyPage,
   edukacja,
+  kacikCzytelniczy,
+  kacikFilmowy,
   sekcjeBazyWiedzy,
   tematyBazyWiedzy,
 } from './baza-wiedzy';
@@ -21,6 +23,8 @@ export const singletons = {
 
 export const collections = {
   edukacja,
+  kacikCzytelniczy,
+  kacikFilmowy,
   kategoriePrzepisow,
   przepisy,
   produkty,

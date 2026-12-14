@@ -1,0 +1,73 @@
+---
+import { render } from 'astro:content';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import ContentRenderer from '../../../components/ContentRenderer.astro';
+import { findSection, loadKnowledgeBase } from '../../../utils/knowledge';
+import { withBase } from '../../../utils/url';
+
+export async function getStaticPaths() {
+  const { filmCategories } = await loadKnowledgeBase();
+
+  return filmCategories.map((category) => ({
+    params: { category: category.id },
+    props: { categoryId: category.id },
+  }));
+}
+
+interface Props {
+  categoryId: string;
+}
+
+const { category } = Astro.params;
+const { categoryId } = Astro.props as Props;
+const { sections, filmCategories } = await loadKnowledgeBase();
+const section = findSection(sections, 'kacik-filmowy');
+const filmCategory = filmCategories.find((candidate) => candidate.id === categoryId);
+
+if (!section) {
+  throw new Error('Nie znaleziono sekcji Bazy wiedzy: kacik-filmowy');
+}
+
+if (!filmCategory) {
+  throw new Error(`Nie znaleziono kategorii Kącika filmowego: ${category}`);
+}
+
+const { Content } = await render(filmCategory);
+const hasContent = Boolean(filmCategory.body?.trim());
+
+const breadcrumbs = [
+  { label: 'Baza wiedzy', href: withBase('/baza-wiedzy/') },
+  { label: section.data.title, href: withBase('/baza-wiedzy/kacik-filmowy/') },
+  { label: filmCategory.data.title },
+];
+---
+
+<SiteLayout
+  title={`${filmCategory.data.title} — ${section.data.title} | Holimedicine`}
+  description={
+    filmCategory.data.summary ||
+    `Filmy i materiały z kategorii ${filmCategory.data.title}.`
+  }
+>
+  <PageHeader
+    eyebrow={section.data.title}
+    title={filmCategory.data.title}
+    lead={filmCategory.data.summary || undefined}
+  />
+
+  <section class="section site-container kb-page">
+    <Breadcrumbs items={breadcrumbs} />
+
+    {
+      hasContent ? (
+        <div class="rich-text kb-article-content">
+          <ContentRenderer Content={Content} />
+        </div>
+      ) : (
+        <p class="kb-empty">Materiały w tej kategorii są w przygotowaniu.</p>
+      )
+    }
+  </section>
+</SiteLayout>

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import {
   listEntries,
+  listFilmCategories,
   listKnowledgeSections,
   listKnowledgeTopics,
   listPublishedArticles,
@@ -86,6 +87,9 @@ test('sitemap lists indexable pages but not the noindex search page', async ({ r
       .map((section) => `/baza-wiedzy/${section.slug}/`),
     ...knowledgeTopics.map(
       (topic) => `/baza-wiedzy/${topic.section}/${topic.slug}/`
+    ),
+    ...listFilmCategories().map(
+      (category) => `/baza-wiedzy/kacik-filmowy/${category.slug}/`
     ),
     ...publishedArticles.map(articleHref),
   ];
