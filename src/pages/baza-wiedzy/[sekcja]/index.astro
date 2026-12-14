@@ -41,17 +41,21 @@ const isTopicSection = sectionTopics.length > 0;
 const isFilmCorner = section.id === 'kacik-filmowy';
 const sectionFilmCategories = isFilmCorner ? filmCategories : [];
 const flatArticles = flatArticlesForSection(articles, section.id);
-const bookTags =
+const cornerTagSources = isFilmCorner
+  ? sectionFilmCategories.map((category) => category.data.tag)
+  : flatArticles.map((article) => article.data.tag);
+const cornerTags =
   section.data.kind === 'kaciki'
     ? [
         ...new Set(
-          flatArticles
-            .map((article) => article.data.tag)
-            .filter((tag): tag is string => Boolean(tag))
+          cornerTagSources.filter((tag): tag is string => Boolean(tag))
         ),
       ]
     : [];
-const showTagFilter = bookTags.length > 1;
+const showTagFilter = cornerTags.length > 1;
+const tagFilterLabel = isFilmCorner
+  ? 'Filtruj kategorie filmów po tagu'
+  : 'Filtruj książki po tagu';
 const topicGroups = sectionTopics.map((topic) => ({
   topic,
   articles: articlesForTopic(articles, topic.id),
@@ -84,17 +88,45 @@ const breadcrumbs = [
 
     {
       sectionFilmCategories.length > 0 && (
-        <div class="kb-video-category-grid reveal">
-          {sectionFilmCategories.map((category) => (
-            <VideoCategoryTile
-              title={category.data.title}
-              note={category.data.tileNote || undefined}
-              image={category.data.coverImage}
-              alt={category.data.coverAlt || category.data.title}
-              href={filmCategoryHref(category.id)}
-            />
-          ))}
-        </div>
+        <>
+          {showTagFilter && (
+            <div class="kb-tag-filter reveal" role="group" aria-label={tagFilterLabel}>
+              <button
+                type="button"
+                class="kb-tag-chip is-active"
+                data-tag-filter="all"
+                aria-pressed="true"
+              >
+                Wszystkie
+              </button>
+              {cornerTags.map((tag) => (
+                <button
+                  type="button"
+                  class="kb-tag-chip"
+                  data-tag-filter={tag}
+                  aria-pressed="false"
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+          )}
+          {showTagFilter && (
+            <p class="kb-tag-status" data-tag-status aria-live="polite" />
+          )}
+          <div class="kb-video-category-grid reveal" data-tag-grid>
+            {sectionFilmCategories.map((category) => (
+              <VideoCategoryTile
+                title={category.data.title}
+                note={category.data.tileNote || undefined}
+                tag={category.data.tag}
+                image={category.data.coverImage}
+                alt={category.data.coverAlt || category.data.title}
+                href={filmCategoryHref(category.id)}
+              />
+            ))}
+          </div>
+        </>
       )
     }
 
@@ -164,7 +196,7 @@ const breadcrumbs = [
             </h2>
           )}
           {showTagFilter && (
-            <div class="kb-tag-filter reveal" role="group" aria-label="Filtruj książki po tagu">
+            <div class="kb-tag-filter reveal" role="group" aria-label={tagFilterLabel}>
               <button
                 type="button"
                 class="kb-tag-chip is-active"
@@ -173,7 +205,7 @@ const breadcrumbs = [
               >
                 Wszystkie
               </button>
-              {bookTags.map((tag) => (
+              {cornerTags.map((tag) => (
                 <button
                   type="button"
                   class="kb-tag-chip"

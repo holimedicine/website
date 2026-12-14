@@ -253,7 +253,7 @@ export const kacikFilmowy = collection({
   path: 'src/content/kacik-filmowy/*',
   format: { contentField: 'content' },
   entryLayout: 'content',
-  columns: ['title', 'order'],
+  columns: ['title', 'tag', 'order'],
   schema: {
     title: slugTitle(
       'Nazwa kategorii',
@@ -269,6 +269,11 @@ export const kacikFilmowy = collection({
       label: 'Dopisek pod kafelkiem',
       description: 'Krótki tekst widoczny pod kafelkiem kategorii na stronie Kącika filmowego.',
       multiline: true,
+    }),
+    tag: fields.text({
+      label: 'Tag (opcjonalnie)',
+      description:
+        'Kategoria filmów w Kąciku filmowym, np. „Ruch”, „Zdrowie”, „Rodzicielstwo”. Wpisz jedną z istniejących wartości — po tagach filtrują się kafelki kategorii.',
     }),
     coverImage: fields.image({
       label: 'Grafika kafelka',

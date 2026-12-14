@@ -330,6 +330,7 @@
   .kb-card-eyebrow,
   .kb-card-tag,
   .kb-article-tag,
+  .kb-video-category-tag,
   .prod-eg {
     margin: 0 0 2pt;
     padding: 0;
@@ -338,7 +339,8 @@
   }
 
   .kb-card-tag,
-  .kb-article-tag {
+  .kb-article-tag,
+  .kb-video-category-tag {
     border: 0;
     background: none;
   }

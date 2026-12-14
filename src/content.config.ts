@@ -67,6 +67,7 @@ const kacikFilmowy = defineCollection({
     order: z.number().default(0),
     summary: z.string().default(''),
     tileNote: z.string().default(''),
+    tag: z.string().optional(),
     coverImage: z.string(),
     coverAlt: z.string().default(''),
   }),

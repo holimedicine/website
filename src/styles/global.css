@@ -1391,6 +1391,9 @@
   .kb-video-category-item {
     @apply flex min-w-0 flex-col;
   }
+  .kb-video-category-item[hidden] {
+    display: none;
+  }
   .kb-video-category-tile {
     @apply relative flex flex-col overflow-hidden rounded-3xl border border-line bg-bg-card text-text-primary no-underline transition duration-300;
     box-shadow: 0 12px 30px rgba(27, 58, 75, 0.06);
@@ -1409,6 +1412,12 @@
   }
   .kb-video-category-body {
     @apply flex items-center justify-between gap-4 px-[22px] py-5;
+  }
+  .kb-video-category-heading {
+    @apply flex min-w-0 flex-col items-start gap-2;
+  }
+  .kb-video-category-tag {
+    @apply inline-flex self-start rounded-full border border-line bg-bg-soft px-2.5 py-0.5 text-[0.65rem] uppercase tracking-[0.08em] text-text-muted;
   }
   .kb-video-category-title {
     @apply font-display text-[1.25rem] font-semibold leading-tight text-text-primary;

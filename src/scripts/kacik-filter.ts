@@ -12,7 +12,9 @@ export function initKacikFilter() {
   const chips = Array.from(
     filter.querySelectorAll<HTMLButtonElement>('[data-tag-filter]')
   );
-  const cards = Array.from(grid.querySelectorAll<HTMLElement>('.kb-card[data-tag]'));
+  const cards = Array.from(
+    grid.querySelectorAll<HTMLElement>('.kb-card[data-tag], .kb-video-category-item[data-tag]')
+  );
   const status = document.querySelector<HTMLElement>('[data-tag-status]');
   if (chips.length === 0 || cards.length === 0) return;
 
