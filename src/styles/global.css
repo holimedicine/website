@@ -964,6 +964,28 @@
   .youtube-embed-caption a {
     @apply text-accent-strong underline-offset-2 hover:underline;
   }
+  /* Film category pages show two videos per row on wide screens. */
+  .kb-film-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    @apply gap-x-5 gap-y-6;
+  }
+  .kb-film-grid::after {
+    display: none;
+  }
+  .kb-film-grid > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .kb-film-grid > .youtube-embed {
+    grid-column: auto;
+    @apply my-0;
+  }
+  @media (max-width: 760px) {
+    .kb-film-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   /* CONTENT IMAGES AND ICONS */
   /* Astro's <Picture> wraps the <img> in an inline <picture>; `contents` keeps
      the existing img selectors and percentage widths working. */

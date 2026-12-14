@@ -87,3 +87,10 @@ validation (`src/utils/knowledge-validation.ts`) now rejects:
 
 The `edukacja` "Sekcja" field description also points editors to the Kąciki
 collections.
+
+## Amendment (2026-12-14) — two videos per row on film category pages
+
+The MDX body wrapper on film category pages carries `kb-film-grid`: a
+two-column grid on wide screens (single column at 760px and below). `YouTube`
+blocks occupy one column, while paragraphs and other blocks span the full
+width. Print styles fall back to a single stacked column.

@@ -455,6 +455,10 @@
     margin: 0 0 2pt;
   }
 
+  .kb-film-grid {
+    display: block;
+  }
+
   /* Modals print only the open item. The body class is set by modals.ts;
      :has() covers pages where the class is not available. */
   body.has-open-dialog > :not(dialog[open]):not(.print-chrome),

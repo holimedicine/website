@@ -79,3 +79,21 @@ test('renders every YouTube component as a lazy nocookie player with a fallback 
     }
   }
 });
+
+test('film categories lay out two videos per row on wide screens', async ({ page }) => {
+  const category = filmCategoriesWithVideos.find((candidate) => candidate.videos.length >= 2);
+  test.skip(!category, 'No film category has at least two videos.');
+  if (!category) return;
+
+  await page.goto(category.path);
+
+  const frames = page.locator('.kb-film-grid > .youtube-embed .youtube-embed-frame');
+  const first = await frames.nth(0).boundingBox();
+  const second = await frames.nth(1).boundingBox();
+  expect(first).not.toBeNull();
+  expect(second).not.toBeNull();
+  if (!first || !second) return;
+
+  expect(Math.abs(first.y - second.y)).toBeLessThan(2);
+  expect(second.x).toBeGreaterThanOrEqual(first.x + first.width);
+});
