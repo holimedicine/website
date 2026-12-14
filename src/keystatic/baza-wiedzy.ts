@@ -215,7 +215,8 @@ export const edukacja = collection({
   schema: {
     section: fields.relationship({
       label: 'Sekcja',
-      description: 'Sekcja Bazy wiedzy, w której ma się pojawić artykuł.',
+      description:
+        'Sekcja Bazy wiedzy, w której ma się pojawić artykuł. Kąciki (Kącik czytelniczy, Kącik filmowy) mają osobne kolekcje w grupie „Kąciki” — nie wybieraj ich tutaj, bo build odrzuci taki artykuł.',
       collection: 'sekcjeBazyWiedzy',
       validation: { isRequired: true },
     }),

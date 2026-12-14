@@ -36,6 +36,7 @@ const articles: KnowledgeArticle[] = [
   {
     id: 'sen',
     title: 'Sen',
+    collection: 'edukacja',
     section: 'styl-zycia',
     order: 1,
     status: 'published',
@@ -43,6 +44,7 @@ const articles: KnowledgeArticle[] = [
   {
     id: 'bole-glowy',
     title: 'Bóle głowy',
+    collection: 'edukacja',
     section: 'uklady',
     topic: 'nerwowy',
     order: 1,
@@ -65,6 +67,7 @@ test('reports a missing section', () => {
       {
         id: 'brak-sekcji',
         title: 'Brak sekcji',
+        collection: 'edukacja',
         section: 'nieistniejaca',
         order: 1,
         status: 'draft',
@@ -84,6 +87,7 @@ test('reports a missing topic', () => {
       {
         id: 'brak-tematu',
         title: 'Brak tematu',
+        collection: 'edukacja',
         section: 'uklady',
         topic: 'nieistniejacy',
         order: 2,
@@ -104,6 +108,7 @@ test('reports a topic from another section', () => {
       {
         id: 'zly-temat',
         title: 'Zły temat',
+        collection: 'edukacja',
         section: 'styl-zycia',
         topic: 'nerwowy',
         order: 2,
@@ -155,6 +160,7 @@ test('reports articles in a section that links to an existing page', () => {
       {
         id: 'w-suplementach',
         title: 'W suplementach',
+        collection: 'edukacja',
         section: 'suplementy',
         order: 1,
         status: 'draft',
@@ -201,6 +207,7 @@ test('reports a film category that collides with an article slug', () => {
       {
         id: 'dziecko',
         title: 'Dziecko',
+        collection: 'edukacja',
         section: 'kacik-filmowy',
         order: 1,
         status: 'published',
@@ -210,4 +217,99 @@ test('reports a film category that collides with an article slug', () => {
   });
 
   expect(problems.join('\n')).toContain('koliduje z adresem artykułu lub tematu');
+});
+
+test('reports an edukacja article that points at a kącik section', () => {
+  const problems = validateKnowledgeTaxonomy({
+    sections: [
+      ...sections,
+      {
+        id: 'kacik-czytelniczy',
+        title: 'Kącik czytelniczy',
+        order: 4,
+        kind: 'kaciki',
+      },
+    ],
+    topics,
+    articles: [
+      ...articles,
+      {
+        id: 'ksiazka-w-edukacji',
+        title: 'Książka w edukacji',
+        collection: 'edukacja',
+        section: 'kacik-czytelniczy',
+        order: 1,
+        status: 'published',
+      },
+    ],
+  });
+
+  const output = problems.join('\n');
+  expect(output).toContain('kolekcji "edukacja"');
+  expect(output).toContain('sekcję kącika "kacik-czytelniczy"');
+  expect(output).toContain('Kąciki');
+});
+
+test('accepts a kacikCzytelniczy entry in the reading-corner section', () => {
+  const problems = validateKnowledgeTaxonomy({
+    sections: [
+      ...sections,
+      {
+        id: 'kacik-czytelniczy',
+        title: 'Kącik czytelniczy',
+        order: 4,
+        kind: 'kaciki',
+      },
+    ],
+    topics,
+    articles: [
+      ...articles,
+      {
+        id: 'atomowe-nawyki',
+        title: 'Atomowe nawyki',
+        collection: 'kacikCzytelniczy',
+        section: 'kacik-czytelniczy',
+        order: 1,
+        status: 'published',
+      },
+    ],
+  });
+
+  expect(problems).toEqual([]);
+});
+
+test('reports a kacikCzytelniczy entry outside the reading-corner section', () => {
+  const problems = validateKnowledgeTaxonomy({
+    sections: [
+      ...sections,
+      {
+        id: 'kacik-czytelniczy',
+        title: 'Kącik czytelniczy',
+        order: 4,
+        kind: 'kaciki',
+      },
+      {
+        id: 'kacik-filmowy',
+        title: 'Kącik filmowy',
+        order: 5,
+        kind: 'kaciki',
+      },
+    ],
+    topics,
+    articles: [
+      ...articles,
+      {
+        id: 'zla-ksiazka',
+        title: 'Zła książka',
+        collection: 'kacikCzytelniczy',
+        section: 'kacik-filmowy',
+        order: 1,
+        status: 'published',
+      },
+    ],
+  });
+
+  expect(problems.join('\n')).toContain(
+    'kolekcji "kacikCzytelniczy", ale wskazuje sekcję "kacik-filmowy"'
+  );
 });

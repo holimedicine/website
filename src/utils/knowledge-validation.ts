@@ -13,9 +13,12 @@ export type KnowledgeTopic = {
   section: string;
 };
 
+export type KnowledgeArticleCollection = 'edukacja' | 'kacikCzytelniczy';
+
 export type KnowledgeArticle = {
   id: string;
   title: string;
+  collection: KnowledgeArticleCollection;
   section: string;
   topic?: string;
   order: number;
@@ -47,6 +50,7 @@ export function validateKnowledgeTaxonomy({
 }: KnowledgeTaxonomy): string[] {
   const problems: string[] = [];
   const sectionIds = new Set(sections.map((section) => section.id));
+  const sectionById = new Map(sections.map((section) => [section.id, section]));
   const topicById = new Map(topics.map((topic) => [topic.id, topic]));
   const topicIds = new Set<string>();
 
@@ -75,6 +79,19 @@ export function validateKnowledgeTaxonomy({
       problems.push(`Artykuł "${article.id}" występuje więcej niż raz.`);
     }
     articleIds.add(article.id);
+
+    const section = sectionById.get(article.section);
+    if (section?.kind === 'kaciki') {
+      if (article.collection === 'edukacja') {
+        problems.push(
+          `Artykuł "${article.id}" jest w kolekcji "edukacja", ale wskazuje sekcję kącika "${article.section}". Przenieś go do odpowiedniej kolekcji w grupie Kąciki (Kącik czytelniczy lub Kącik filmowy).`
+        );
+      } else if (article.section !== 'kacik-czytelniczy') {
+        problems.push(
+          `Artykuł "${article.id}" jest w kolekcji "kacikCzytelniczy", ale wskazuje sekcję "${article.section}" zamiast "kacik-czytelniczy".`
+        );
+      }
+    }
 
     if (article.topic) {
       const topic = topicById.get(article.topic);

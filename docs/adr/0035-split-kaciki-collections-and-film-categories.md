@@ -73,3 +73,17 @@ Film categories gained an optional `tileNote` field, rendered by
 `VideoCategoryTile` as a short note under the tile on the Kącik filmowy section
 page. The tile grid is three columns on wide screens so all three categories sit
 in one row, two columns on tablets and one column on phones.
+
+## Amendment (2026-12-14) — block corner sections in the edukacja collection
+
+Keystatic cannot filter the `sekcjeBazyWiedzy` relationship in the `edukacja`
+collection, so an editor could still save an article with `section:
+kacik-czytelniczy`. That file would live in `src/content/edukacja/`, so it would
+never appear in the Keystatic "Kącik czytelniczy" collection. Build-time
+validation (`src/utils/knowledge-validation.ts`) now rejects:
+
+- an `edukacja` entry pointing at a section with `kind: kaciki`,
+- a `kacikCzytelniczy` entry whose section is not `kacik-czytelniczy`.
+
+The `edukacja` "Sekcja" field description also points editors to the Kąciki
+collections.
