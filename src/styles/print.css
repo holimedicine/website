@@ -439,7 +439,8 @@
     text-align: left;
   }
 
-  .youtube-embed-frame {
+  .youtube-embed-frame,
+  .schedule-embed {
     display: none !important;
   }
 

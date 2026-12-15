@@ -183,6 +183,27 @@ export const contact = singleton({
         itemLabel: (props) => props.fields.name.value,
       }
     ),
+    scheduleEnabled: fields.checkbox({
+      label: 'Pokaż harmonogram pracy',
+      description:
+        'Odznacz, aby ukryć harmonogram pod cennikiem. Kalendarz jest osadzany z Google i odświeża się przy każdym otwarciu strony.',
+      defaultValue: false,
+    }),
+    scheduleHeading: fields.text({
+      label: 'Nagłówek harmonogramu',
+      defaultValue: 'Harmonogram pracy',
+    }),
+    scheduleEmbedUrl: fields.text({
+      label: 'Adres kalendarza Google',
+      description:
+        'Wklej sam adres src z kodu iframe’a Google Calendar (nie cały kod HTML). Musi zaczynać się od https://calendar.google.com/calendar/embed?...',
+      validation: {
+        pattern: {
+          regex: /^(|https:\/\/calendar\.google\.com\/calendar\/embed\?.*)$/,
+          message: 'Wklej poprawny adres src iframe’a Google Calendar.',
+        },
+      },
+    }),
     phone: fields.text({
       label: 'Telefon',
       defaultValue: '+48 000 000 000',

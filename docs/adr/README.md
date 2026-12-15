@@ -19,7 +19,7 @@ rather than duplicating the rules.
 | [0005](./0005-keystatic-dev-only.md)                     | Keystatic runs in dev only; production build is static | Accepted | 2026-10-01                                  |
 | [0006](./0006-github-pages-deploy.md)                    | Deploy to GitHub Pages with GitHub Actions             | Accepted | 2026-10-01                                  |
 | [0007](./0007-base-path-and-withbase.md)                 | Project-page base path and the `withBase()` helper     | Superseded by [0021](./0021-custom-domain-holimedicine-eu.md) | 2026-10-01                |
-| [0008](./0008-homepage-content-in-keystatic.md)          | Manage homepage content as Keystatic singletons        | Accepted | 2026-10-27 (amended 2026-10-30, 2026-12-02) |
+| [0008](./0008-homepage-content-in-keystatic.md)          | Manage homepage content as Keystatic singletons        | Accepted | 2026-10-27 (amended 2026-10-30, 2026-12-02, 2026-12-15) |
 | [0009](./0009-remove-galeria-and-opinie.md)              | Remove the Galeria page and Opinie section             | Accepted | 2026-10-27                                  |
 | [0010](./0010-nav-active-state.md)                       | Nav active state and homepage scroll-spy               | Accepted | 2026-10-27 (amended 2026-11-15, 2026-11-19, 2026-11-24) |
 | [0011](./0011-remove-subpage-back-link.md)               | Remove the subpage "back to homepage" link             | Accepted | 2026-10-29                                  |
@@ -47,6 +47,7 @@ rather than duplicating the rules.
 | [0033](./0033-home-screen-icons-and-web-app-manifest.md) | Home-screen icons and a web app manifest               | Accepted | 2026-12-07                                  |
 | [0034](./0034-article-table-of-contents.md)              | Article table of contents                              | Accepted | 2026-12-09 (amended 2026-12-11)             |
 | [0035](./0035-split-kaciki-collections-and-film-categories.md) | Split Kąciki into dedicated collections and film categories | Accepted | 2026-12-14                            |
+| [0036](./0036-google-calendar-schedule-embed.md)        | Google Calendar work schedule embed in the Kontakt section | Accepted | 2026-12-15                            |
 
 ## When to add an ADR
 

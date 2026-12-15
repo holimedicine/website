@@ -90,6 +90,36 @@ test('expands the price list in the contact section', async ({ page }) => {
   }
 });
 
+test('shows the Google Calendar schedule when enabled', async ({ page }) => {
+  await page.route('https://calendar.google.com/**', (route) => route.abort());
+  await page.goto('./');
+
+  const schedule = page.locator('#kontakt .schedule');
+
+  if (!contact.scheduleEnabled || !contact.scheduleEmbedUrl) {
+    await expect(schedule).toHaveCount(0);
+    return;
+  }
+
+  await expect(schedule.locator('summary')).toHaveText(contact.scheduleHeading);
+  await expect(schedule.locator('.schedule-embed')).toBeHidden();
+
+  await schedule.locator('summary').click();
+
+  const iframe = schedule.locator('.schedule-embed iframe');
+  await expect(iframe).toBeVisible();
+  await expect(iframe).toHaveAttribute('src', contact.scheduleEmbedUrl);
+  await expect(iframe).toHaveAttribute(
+    'title',
+    `${contact.scheduleHeading} — kalendarz Google`
+  );
+  await expect(iframe).toHaveAttribute('loading', 'lazy');
+  await expect(schedule.locator('.schedule-link a')).toHaveAttribute(
+    'href',
+    contact.scheduleEmbedUrl
+  );
+});
+
 test('scroll-spy marks the current section and clears on contact', async ({ page }) => {
   await page.goto('./');
 

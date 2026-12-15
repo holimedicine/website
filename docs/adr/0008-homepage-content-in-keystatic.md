@@ -7,6 +7,8 @@
   Kontakt singleton.
 - Amended: 2026-12-02 — the about photo moved from `public/images` to
   `src/assets/images/o-nas` and is optimized; see ADR 0030.
+- Amended: 2026-12-15 — added the optional Google Calendar work schedule to the
+  contact singleton; see ADR 0036.
 
 ## Context
 
@@ -33,9 +35,11 @@ content collection.
 - `contact` — `src/content/contact/index.json`, fields `heading`, `lead`,
   `visitQuestion` / `visitAnswer` for the "Jak wygląda wizyta?" accordion,
   `pricingHeading` and `pricingItems` (array of `name` / `price`) for the price
-  list, `phone`, `email`, `address`, and `primaryCtaLabel` / `primaryCtaHref` /
-  `secondaryCtaLabel` / `secondaryCtaHref` for the contact buttons. The
-  Keystatic key is `contact`; the sidebar label is **Kontakt**.
+  list, `scheduleEnabled` / `scheduleHeading` / `scheduleEmbedUrl` for the
+  optional Google Calendar work schedule, `phone`, `email`, `address`, and
+  `primaryCtaLabel` / `primaryCtaHref` / `secondaryCtaLabel` /
+  `secondaryCtaHref` for the contact buttons. The Keystatic key is `contact`;
+  the sidebar label is **Kontakt**.
 
 The section heading and the service list live in the **same** `zakres` singleton.
 Keeping a separate service collection produced two "Zakres opieki" entries in the

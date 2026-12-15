@@ -479,6 +479,9 @@ export type ContactPage = {
   visitAnswer: string;
   pricingHeading: string;
   pricingItems: PricingItem[];
+  scheduleEnabled: boolean;
+  scheduleHeading: string;
+  scheduleEmbedUrl: string;
 };
 
 export function readContactPage(): ContactPage {
@@ -502,6 +505,9 @@ export function readContactPage(): ContactPage {
     visitAnswer: String(data.visitAnswer ?? ''),
     pricingHeading: String(data.pricingHeading ?? ''),
     pricingItems,
+    scheduleEnabled: data.scheduleEnabled === true,
+    scheduleHeading: String(data.scheduleHeading ?? ''),
+    scheduleEmbedUrl: String(data.scheduleEmbedUrl ?? ''),
   };
 }
 

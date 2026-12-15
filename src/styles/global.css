@@ -1105,6 +1105,19 @@
   .pricing li span:last-child {
     @apply shrink-0 font-semibold text-accent-strong;
   }
+  .contact-faq.schedule {
+    @apply max-w-[760px];
+  }
+  .schedule-embed {
+    @apply mt-3 overflow-hidden rounded-2xl border border-line bg-white;
+    height: clamp(420px, 65vh, 600px);
+  }
+  .schedule-embed iframe {
+    @apply h-full w-full border-0;
+  }
+  .schedule-link a {
+    @apply text-accent-strong underline-offset-2 hover:underline;
+  }
   @media (prefers-reduced-motion: reduce) {
     .visit-faq summary::after {
       @apply transition-none;

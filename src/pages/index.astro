@@ -216,6 +216,25 @@ const profiles = about.profiles.map((profile) => ({
         </details>
       )}
 
+      {contact.scheduleEnabled && contact.scheduleEmbedUrl && (
+        <details class="contact-faq schedule">
+          <summary>{contact.scheduleHeading}</summary>
+          <div class="schedule-embed">
+            <iframe
+              src={contact.scheduleEmbedUrl}
+              title={`${contact.scheduleHeading} — kalendarz Google`}
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          </div>
+          <p class="schedule-link">
+            <a href={contact.scheduleEmbedUrl} target="_blank" rel="noopener noreferrer">
+              Otwórz harmonogram w Google Calendar <span aria-hidden="true">→</span>
+            </a>
+          </p>
+        </details>
+      )}
+
       <div class="contact-meta">
         <div><strong>Telefon</strong>{contact.phone}</div>
         <div><strong>E-mail</strong>{contact.email}</div>

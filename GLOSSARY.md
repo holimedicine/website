@@ -55,8 +55,9 @@ Key domain terms and technical concepts for `holimedicine-website`.
 | **Szukaj** | Search page at `/szukaj/` (`src/pages/szukaj.astro`) covering **przepisy**, **Baza wiedzy** articles, and **produkty**. Article results link to their **article pages**; recipe and product results deep-link into the matching modal. The query is mirrored to `?q=`. Reachable from the nav link with the magnifier icon and from the mobile menu. See ADR 0024. |
 | **knowledge tile** | Large gradient link tile on `/baza-wiedzy/` (`.knowledge-tile` inside `.knowledge-grid`), built from the same styles as the **partners CTA**. The whole tile is one `<a>`; it shows a section number, title, description, and an action pill with an arrow. |
 | **Zakres opieki** | Homepage section (`#zakres`) backed by the `zakres` singleton. |
-| **Kontakt** | Homepage section (`#kontakt`) backed by the `contact` singleton; the nav CTA links here. Contains the visit FAQ accordion and the editable price list. |
+| **Kontakt** | Homepage section (`#kontakt`) backed by the `contact` singleton; the nav CTA links here. Contains the visit FAQ accordion, the editable price list, and the optional work schedule. |
 | **cennik** | Editable price list in the `contact` singleton (`pricingHeading`, `pricingItems`), rendered under the visit FAQ as a collapsible native `<details>` accordion with rows of name and price; the block is hidden until at least one row exists. |
+| **harmonogram pracy** | Optional Google Calendar embed in the `contact` singleton (`scheduleEnabled`, `scheduleHeading`, `scheduleEmbedUrl`), rendered under the price list as a native `<details>` accordion with a lazy responsive iframe and a fallback link. The checkbox hides it at any time; Google's embed has no date-range option, so it shows the upcoming agenda (or one month at a time). See ADR 0036. |
 
 ## Technical terms
 

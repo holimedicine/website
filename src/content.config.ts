@@ -305,6 +305,31 @@ const contact = defineCollection({
         })
       )
       .default([]),
+    scheduleEnabled: z.boolean().default(false),
+    scheduleHeading: z.string().default('Harmonogram pracy'),
+    scheduleEmbedUrl: z
+      .string()
+      .default('')
+      .refine(
+        (value) => {
+          if (!value) return true;
+
+          try {
+            const url = new URL(value);
+            return (
+              url.protocol === 'https:' &&
+              url.hostname === 'calendar.google.com' &&
+              url.pathname === '/calendar/embed'
+            );
+          } catch {
+            return false;
+          }
+        },
+        {
+          message:
+            'Harmonogram: adres musi być pusty albo wskazywać https://calendar.google.com/calendar/embed?...',
+        }
+      ),
     phone: z.string().default('+48 000 000 000'),
     email: z.string().default('dscupial@gmail.com'),
     address: z.string().default('ul. Paderewskiego 25, 42-400 Zawiercie'),
