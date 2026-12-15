@@ -90,6 +90,25 @@ test('expands the price list in the contact section', async ({ page }) => {
   }
 });
 
+test('keeps the contact accordions in one aligned column', async ({ page }) => {
+  await page.goto('./');
+
+  const accordions = page.locator('#kontakt .contact-faq');
+  expect(await accordions.count()).toBeGreaterThanOrEqual(2);
+
+  const edges = await accordions.evaluateAll((elements) =>
+    elements.map((element) => {
+      const box = element.getBoundingClientRect();
+      return { left: box.left, right: box.right };
+    })
+  );
+
+  for (const edge of edges.slice(1)) {
+    expect(edge.left).toBeCloseTo(edges[0].left, 0);
+    expect(edge.right).toBeCloseTo(edges[0].right, 0);
+  }
+});
+
 test('shows the Google Calendar schedule when enabled', async ({ page }) => {
   await page.route('https://calendar.google.com/**', (route) => route.abort());
   await page.goto('./');

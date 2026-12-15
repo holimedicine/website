@@ -1063,7 +1063,7 @@
     @apply mb-1 block text-[0.75rem] uppercase tracking-[0.08em] text-text-primary;
   }
   .contact-faq {
-    @apply mx-auto mt-7 max-w-[560px] border-t border-line pt-5 text-left;
+    @apply mx-auto mt-7 max-w-[760px] border-t border-line pt-5 text-left;
   }
   .contact-faq summary {
     @apply relative cursor-pointer pr-8 font-display text-[1.02rem] font-semibold text-text-primary;
@@ -1104,9 +1104,6 @@
   }
   .pricing li span:last-child {
     @apply shrink-0 font-semibold text-accent-strong;
-  }
-  .contact-faq.schedule {
-    @apply max-w-[760px];
   }
   .schedule-embed {
     @apply mt-3 overflow-hidden rounded-2xl border border-line bg-white;
