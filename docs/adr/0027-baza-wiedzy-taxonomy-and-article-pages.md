@@ -6,6 +6,7 @@
 - Amended: 2026-12-04 — articles gained optional `coverImage`/`coverAlt` fields rendered on cards and article pages
 - Amended: 2026-12-05 — added the `kaciki` section type and the "Kącik filmowy" section
 - Amended: 2026-12-14 — split book articles and film categories into dedicated Keystatic collections (ADR 0035)
+- Amended: 2026-12-15 — replaced the empty "Ruch" section with "Dziecko", moved its four topic articles there, and renamed the "Ruchowy" topic to "Aparat ruchu"
 
 ## Context
 
@@ -146,3 +147,27 @@ became the `kacikFilmowy` collection whose entries are categories rather than
 articles. Both live in a new top-level "Kąciki" group in Keystatic. Book URLs and
 section URLs are unchanged; `loadKnowledgeBase()` and the search index merge the
 two article collections. See ADR 0035.
+
+## Amendment (2026-12-15)
+
+The empty "Ruch" section was removed and replaced by a top-level "Dziecko"
+section (`sekcje-bazy-wiedzy/dziecko.json`, `kind: articles`, `order: 5`).
+"Zdrowie według układów" moved to `order: 6`, so the hub and nav order is now:
+Zacznij tutaj, Styl życia, Żywienie, Suplementy, Dziecko, Zdrowie według
+układów, Co mówi nauka?, Kącik czytelniczy, Kącik filmowy.
+
+The four articles previously filed under the "Dziecko" topic of "Zdrowie według
+układów" (`kamienie-milowe`, `karmienie-piersia`, `komfort-dziecka`,
+`kolka-gazy-i-wzdecia-u-niemowlecia`) are now flat articles of the new section,
+so their URLs changed from `/baza-wiedzy/uklady/dziecko/<artykul>/` to
+`/baza-wiedzy/dziecko/<artykul>/` and the topic page
+`/baza-wiedzy/uklady/dziecko/` no longer exists. No redirects were added; the
+only published article that moved is `kolka-gazy-i-wzdecia-u-niemowlecia`.
+
+The empty "Ruchowy" topic was renamed to "Aparat ruchu"
+(`tematy-bazy-wiedzy/aparat-ruchu.json`, `order: 5`), keeping the "Zdrowie
+według układów" topic count at nine and leaving the "W przygotowaniu" line in
+the same shape. The section summary now lists "aparat ruchu" instead of
+"ruchowy" and no longer ends with "dziecko". No Keystatic or
+`src/content.config.ts` change was needed: sections and topics are file-driven
+collections.
