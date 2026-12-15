@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-12-15
+- Amended: 2026-12-15 — the schedule now opens in the monthly view.
 
 ## Context
 
@@ -50,3 +51,9 @@ deploy.
   commit.
 - If a Content Security Policy is introduced later, it must allow
   `https://calendar.google.com` in `frame-src`.
+
+## Amendment (2026-12-15) — monthly view by default
+
+The embed now uses `mode=MONTH` instead of `mode=AGENDA`, so visitors see the
+monthly grid first. The tabs stay visible, so the agenda and week views remain
+one click away.

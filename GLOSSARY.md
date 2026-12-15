@@ -57,7 +57,7 @@ Key domain terms and technical concepts for `holimedicine-website`.
 | **Zakres opieki** | Homepage section (`#zakres`) backed by the `zakres` singleton. |
 | **Kontakt** | Homepage section (`#kontakt`) backed by the `contact` singleton; the nav CTA links here. Contains the visit FAQ accordion, the editable price list, and the optional work schedule. |
 | **cennik** | Editable price list in the `contact` singleton (`pricingHeading`, `pricingItems`), rendered under the visit FAQ as a collapsible native `<details>` accordion with rows of name and price; the block is hidden until at least one row exists. |
-| **harmonogram pracy** | Optional Google Calendar embed in the `contact` singleton (`scheduleEnabled`, `scheduleHeading`, `scheduleEmbedUrl`), rendered under the price list as a native `<details>` accordion with a lazy responsive iframe and a fallback link. The checkbox hides it at any time; Google's embed has no date-range option, so it shows the upcoming agenda (or one month at a time). See ADR 0036. |
+| **harmonogram pracy** | Optional Google Calendar embed in the `contact` singleton (`scheduleEnabled`, `scheduleHeading`, `scheduleEmbedUrl`), rendered under the price list as a native `<details>` accordion with a lazy responsive iframe and a fallback link. The checkbox hides it at any time; Google's embed has no date-range option, so it shows one month at a time by default (agenda and week views are available from the tabs). See ADR 0036. |
 
 ## Technical terms
 
