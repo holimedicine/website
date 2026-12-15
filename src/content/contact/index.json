@@ -7,23 +7,23 @@
   "pricingItems": [
     {
       "name": "Konsultacja pierwszorazowa bez terapii manualnej",
-      "price": "250 zł"
+      "price": "200 zł"
     },
     {
       "name": "Konsultacja pierwszorazowa z Terapią Manualną    ",
-      "price": "300 zł"
-    },
-    {
-      "name": "Konsultacja (kolejna wizyta) ",
       "price": "220 zł"
     },
     {
+      "name": "Konsultacja (kolejna wizyta) ",
+      "price": "170 zł"
+    },
+    {
       "name": " Konsultacja z Terapią Manualną   (kolejna wizyta) ",
-      "price": "250 zł"
+      "price": "190 zł"
     },
     {
       "name": "Wizyta domowa z terapią manualną",
-      "price": "400 zł + koszty dojazdu zgodne z cennikiem taryfy taxi"
+      "price": "350 zł + koszty dojazdu zgodne z cennikiem taryfy taxi"
     }
   ],
   "scheduleEnabled": true,
