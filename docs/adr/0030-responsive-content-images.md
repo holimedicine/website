@@ -3,6 +3,8 @@
 - Status: Accepted
 - Date: 2026-12-02
 - Amended: 2026-12-04 — article cards and article pages render optional `edukacja` covers through the same resolver
+- Amended: 2026-12-16 — heavy CMS image uploads are downscaled in the dev GitHub
+  proxy so `createCommitOnBranch` payloads fit GitHub's upload limits
 
 ## Context
 
@@ -70,3 +72,17 @@ same storage and resolver as every other content image; `ArticleCard` requests
 widths `240/328/480` in a 2:3 `object-contain` frame, and the article page
 requests `280/420/560` in a 280px column. A missing file still fails the build
 or render instead of producing an empty image.
+
+## Amendment (2026-12-16)
+
+Keystatic commits new uploads base64-encoded inside a single GraphQL
+`createCommitOnBranch` request. A ~13 MB photo produced an ~18 MB mutation that
+GitHub's edge closed with HTTP 499 (large GraphQL commit payloads fail once the
+upload takes too long). For dev saves whose image additions exceed ~1.2 MB, the
+`/__keystatic-github-proxy__` middleware in `astro.config.mjs` now uses Sharp to
+auto-orient, downscale to at most 1920 px wide and recompress JPG/PNG/WebP files
+(keeping each file's format and path) before forwarding the mutation. Smaller
+uploads and all production builds are untouched, so the "originals stay in Git"
+rule above still applies to ordinary files, but very large uploads are now
+stored optimized. This is a dev-only workaround for the Keystatic/GitHub payload
+limit (see ADR 0003).

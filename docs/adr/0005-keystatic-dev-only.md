@@ -2,6 +2,8 @@
 
 - Status: Accepted
 - Date: 2026-10-01
+- Amended: 2026-12-16 — the static build uses a separate Vite cache directory so
+  it cannot clobber the running dev server's Keystatic dependencies.
 
 ## Context
 
@@ -39,3 +41,14 @@ const keystaticEnabled = !isBuild;
 In this Astro version the **function form of `defineConfig` is not invoked**, so
 conditional integrations cannot be expressed that way. Use the env-var object
 form above instead. (Verified during the migration.)
+
+## Amendment (2026-12-16)
+
+`astro dev` and `astro build` share Vite's default cache directory
+(`node_modules/.vite`). Because the static build runs with Keystatic disabled,
+it writes dependency-optimizer metadata without the Keystatic packages; a dev
+server that is still running then serves stale module URLs and returns
+`504 Outdated Optimize Dep`, leaving the Keystatic admin blank. `astro.config.mjs`
+therefore sets `vite.cacheDir` to `node_modules/.vite` in dev and
+`node_modules/.vite-build` for the static build, so running a build (or
+`npm run verify`) no longer breaks a live editor.
