@@ -122,7 +122,7 @@ const productDialogs = await Promise.all(
                     {entry.data.image && (
                       <ResponsiveImage
                         src={entry.data.image}
-                        alt={entry.data.imageAlt ?? ''}
+                        alt={entry.data.imageAlt ?? entry.data.title}
                         class="prod-card-img"
                         widths={[320, 480, 640]}
                         sizes="(min-width: 1024px) 330px, (min-width: 761px) 30vw, calc(100vw - 48px)"
@@ -151,7 +151,7 @@ const productDialogs = await Promise.all(
               </div>
             )
           ) : (
-            <div class="table-wrap reveal">
+            <div class="table-wrap reveal" tabindex="0" role="region" aria-label={section.data.title}>
               <table class="prod-table">
                 <thead>
                   <tr>
@@ -192,7 +192,7 @@ const productDialogs = await Promise.all(
         {entry.data.image && (
           <ResponsiveImage
             src={entry.data.image}
-            alt={entry.data.imageAlt ?? ''}
+            alt={entry.data.imageAlt ?? entry.data.title}
             class="prod-modal-img"
             widths={[640, 960, 1280]}
             sizes="(min-width: 800px) 760px, calc(100vw - 32px)"

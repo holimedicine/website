@@ -190,7 +190,7 @@ const Content = article ? (await render(article)).Content : undefined;
           <figure class="kb-article-cover">
             <ResponsiveImage
               src={article.data.coverImage}
-              alt={article.data.coverAlt ?? ''}
+              alt={article.data.coverAlt ?? article.data.title}
               widths={[280, 420, 560]}
               sizes="280px"
             />

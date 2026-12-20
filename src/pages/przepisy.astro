@@ -76,6 +76,8 @@ const recipeDialogs = await Promise.all(
         <button
           type="button"
           class:list={['subcat-tab', { active: index === 0 }]}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+          aria-controls={category.id}
           data-target={category.id}
         >
           {category.data.title}
@@ -95,7 +97,7 @@ const recipeDialogs = await Promise.all(
                 {entry.data.coverImage && (
                   <ResponsiveImage
                     src={entry.data.coverImage}
-                    alt={entry.data.alt ?? ''}
+                    alt={entry.data.alt ?? entry.data.title}
                     class="recipe-img"
                     widths={[320, 480, 640]}
                     sizes="(min-width: 1024px) 330px, (min-width: 761px) 30vw, calc(100vw - 48px)"
@@ -142,7 +144,7 @@ const recipeDialogs = await Promise.all(
         {entry.data.coverImage && (
           <ResponsiveImage
             src={entry.data.coverImage}
-            alt={entry.data.alt ?? ''}
+            alt={entry.data.alt ?? entry.data.title}
             class="recipe-modal-img"
             widths={[640, 960, 1280]}
             sizes="(min-width: 800px) 760px, calc(100vw - 32px)"
@@ -188,7 +190,11 @@ const recipeDialogs = await Promise.all(
     });
 
     const activateTab = (target: string) => {
-      tabs.forEach((tab) => tab.classList.toggle('active', tab.dataset.target === target));
+      tabs.forEach((tab) => {
+        const active = tab.dataset.target === target;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-pressed', String(active));
+      });
       panels.forEach((panel) => panel.classList.toggle('active', panel.id === target));
     };
 

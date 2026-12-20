@@ -11,6 +11,8 @@ export type ContentEntry = {
   author?: string;
   order: number;
   coverImage?: string;
+  coverAlt?: string;
+  alt?: string;
   tag?: string;
   section: string;
   topic?: string;
@@ -102,6 +104,8 @@ function readEntries(collection: ArticleCollection): ContentEntry[] {
             : 'Donat Cupiał',
         order: Number(data.order ?? 0),
         coverImage: data.coverImage ? String(data.coverImage) : undefined,
+        coverAlt: data.coverAlt ? String(data.coverAlt) : undefined,
+        alt: data.alt ? String(data.alt) : undefined,
         tag: data.tag ? String(data.tag) : undefined,
         section: String(data.section ?? ''),
         topic: data.topic ? String(data.topic) : undefined,
@@ -283,6 +287,8 @@ export type ProductEntry = {
   author?: string;
   examples?: string;
   summary?: string;
+  image?: string;
+  imageAlt?: string;
   hasContent: boolean;
   /** Raw body without frontmatter, used by content-driven search tests. */
   body?: string;
@@ -303,6 +309,8 @@ export function listProducts(): ProductEntry[] {
         author: data.author ? String(data.author) : 'Donat Cupiał',
         examples: data.examples ? String(data.examples) : undefined,
         summary: data.summary ? String(data.summary) : undefined,
+        image: data.image ? String(data.image) : undefined,
+        imageAlt: data.imageAlt ? String(data.imageAlt) : undefined,
         hasContent: hasBody(source),
         body: bodyOf(source),
       };

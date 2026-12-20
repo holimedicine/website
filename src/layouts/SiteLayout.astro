@@ -33,8 +33,11 @@ const printPath = normalizePath(canonicalPath ?? Astro.url.pathname);
   noindex={noindex}
 >
   <slot name="head" slot="head" />
+  <a href="#main" class="skip-link">Przejdź do treści</a>
   <Nav overlay={navOverlay} />
-  <slot />
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
   <PrintChrome path={printPath} url={canonical} />
   <Footer />
 

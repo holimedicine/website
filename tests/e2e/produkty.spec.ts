@@ -44,6 +44,18 @@ test('renders card sections as clickable tiles in the configured order', async (
     for (const card of await cardsIn(page, section.slug).all()) {
       await expect(card.locator('.prod-card-open')).toHaveCount(1);
     }
+
+    const withImages = section.items
+      .map((slug) => productFor(slug))
+      .filter((product) => Boolean(product.image));
+    const images = page.locator(`.prod-section[data-section="${section.slug}"] img.prod-card-img`);
+    await expect(images).toHaveCount(withImages.length);
+    for (const [index, product] of withImages.entries()) {
+      const image = images.nth(index);
+      await expect(image).toHaveAttribute('alt', product.imageAlt ?? product.title);
+      await expect(image).toHaveAttribute('width', /^[1-9]\d*$/);
+      await expect(image).toHaveAttribute('height', /^[1-9]\d*$/);
+    }
   }
 });
 
@@ -61,6 +73,15 @@ test('renders the table section with editable columns and rows', async ({ page }
   await expect(table.locator('tbody tr').first().locator('td')).toHaveText(
     tableSection.rows[0]
   );
+
+  const wrap = page.locator(
+    `.prod-section[data-section="${tableSection.slug}"] .table-wrap`
+  );
+  await expect(wrap).toHaveAttribute('tabindex', '0');
+  await expect(wrap).toHaveAttribute('role', 'region');
+  await expect(wrap).toHaveAttribute('aria-label', tableSection.title);
+  await wrap.focus();
+  await expect(wrap).toBeFocused();
 });
 
 test('renders one dialog per unique product', async ({ page }) => {

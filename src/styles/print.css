@@ -461,9 +461,20 @@
   }
 
   /* Modals print only the open item. The body class is set by modals.ts;
-     :has() covers pages where the class is not available. */
-  body.has-open-dialog > :not(dialog[open]):not(.print-chrome),
-  body:has(dialog[open]) > :not(dialog[open]):not(.print-chrome) {
+     :has() covers pages where the class is not available. Dialogs live inside
+     <main>, so hide the rest of main and keep only the open dialog. */
+  body.has-open-dialog > :not(main):not(dialog[open]):not(.print-chrome),
+  body:has(dialog[open]) > :not(main):not(dialog[open]):not(.print-chrome) {
+    display: none !important;
+  }
+
+  body.has-open-dialog > main:not(:has(dialog[open])),
+  body:has(dialog[open]) > main:not(:has(dialog[open])) {
+    display: none !important;
+  }
+
+  body.has-open-dialog > main > :not(dialog[open]),
+  body:has(dialog[open]) > main > :not(dialog[open]) {
     display: none !important;
   }
 

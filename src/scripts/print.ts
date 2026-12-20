@@ -102,7 +102,9 @@ export function initPrint(): void {
     if (!printScroll) printScroll = { x: window.scrollX, y: window.scrollY };
     prepareDialogForPrint();
     updatePrintMeta();
-    window.scrollTo(0, 0);
+    // `behavior: 'instant'` overrides the site-wide smooth scrolling so the
+    // paginated page starts at the top immediately.
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
   });
 
   window.addEventListener('afterprint', () => {
@@ -110,7 +112,7 @@ export function initPrint(): void {
     if (printScroll) {
       const { x, y } = printScroll;
       printScroll = null;
-      window.scrollTo(x, y);
+      window.scrollTo({ top: y, left: x, behavior: 'instant' as ScrollBehavior });
     }
   });
 

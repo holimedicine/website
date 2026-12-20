@@ -36,7 +36,7 @@ const isDraft = status === 'draft';
       {coverImage && (
         <ResponsiveImage
           src={coverImage}
-          alt={coverAlt ?? ''}
+          alt={coverAlt ?? title}
           class="kb-card-img"
           widths={[240, 328, 480]}
           sizes="(min-width: 1024px) 328px, (min-width: 761px) 30vw, calc(100vw - 48px)"
@@ -55,7 +55,7 @@ const isDraft = status === 'draft';
       {coverImage && (
         <ResponsiveImage
           src={coverImage}
-          alt={coverAlt ?? ''}
+          alt={coverAlt ?? title}
           class="kb-card-img"
           widths={[240, 328, 480]}
           sizes="(min-width: 1024px) 328px, (min-width: 761px) 30vw, calc(100vw - 48px)"

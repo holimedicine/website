@@ -228,6 +228,44 @@ test('keeps collaboration current inside the collaborator directory', async ({ p
   }
 });
 
+test.describe('touch targets', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  const article = listPublishedArticles().find((entry) => entry.hasContent);
+  const articlePath = article
+    ? `baza-wiedzy/${article.section}/${article.topic ? `${article.topic}/` : ''}${article.slug}/`
+    : null;
+
+  const targets = [
+    { path: 'baza-wiedzy/', selector: '.kb-text-link' },
+    { path: 'wspolpraca/partnerzy/', selector: '.collaborator-link' },
+    { path: './', selector: '.contact-faq summary' },
+    ...(articlePath ? [{ path: articlePath, selector: '.print-button' }] : []),
+  ];
+
+  for (const target of targets) {
+    test(`keeps ${target.selector} at least 44px tall on ${target.path}`, async ({ page }) => {
+      await page.goto(target.path);
+
+      if (target.path === 'wspolpraca/partnerzy/') {
+        for (const summary of await page.locator('.profession summary').all()) {
+          await summary.click();
+        }
+      }
+
+      const controls = page.locator(target.selector);
+      await expect(controls.first()).toBeVisible();
+
+      for (const control of await controls.all()) {
+        const box = await control.boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.height).toBeGreaterThanOrEqual(44);
+        expect(box!.width).toBeGreaterThanOrEqual(44);
+      }
+    });
+  }
+});
+
 test.describe('mobile navigation', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
@@ -238,10 +276,22 @@ test.describe('mobile navigation', () => {
     const menu = page.locator('#navMobile');
 
     await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-controls', 'navMobile');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(menu).not.toHaveClass(/open/);
 
     await toggle.click();
     await expect(menu).toHaveClass(/open/);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+
+    const toggleBox = await toggle.boundingBox();
+    expect(toggleBox).not.toBeNull();
+    expect(toggleBox!.width).toBeGreaterThanOrEqual(44);
+    expect(toggleBox!.height).toBeGreaterThanOrEqual(44);
+
+    const firstLinkBox = await menu.locator('a').first().boundingBox();
+    expect(firstLinkBox).not.toBeNull();
+    expect(firstLinkBox!.height).toBeGreaterThanOrEqual(44);
 
     await expect(menu.getByRole('link', { name: 'Sprawdź z kim współpracujemy' })).toHaveAttribute(
       'href',

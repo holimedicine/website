@@ -59,6 +59,23 @@ test('keeps the first section close to the hero', async ({ page }) => {
   expect(paddingTop).toBeLessThanOrEqual(56);
 });
 
+test.describe('small phone', () => {
+  test.use({ viewport: { width: 320, height: 568 } });
+
+  test('wraps long pricing rows instead of overflowing', async ({ page }) => {
+    await page.goto('./');
+
+    const pricing = page.locator('details.pricing');
+    await pricing.locator('summary').click();
+
+    const sizes = await pricing.evaluate((element) => ({
+      scrollWidth: element.scrollWidth,
+      clientWidth: element.clientWidth,
+    }));
+    expect(sizes.scrollWidth).toBeLessThanOrEqual(sizes.clientWidth);
+  });
+});
+
 test('expands the visit description in the contact section', async ({ page }) => {
   await page.goto('./');
 

@@ -37,18 +37,23 @@ const bazaWiedzyPage = defineCollection({
   }),
 });
 
-const articleSchema = z.object({
-  title: z.string(),
-  author: z.string().default('Donat Cupiał'),
-  teaser: z.string().optional(),
-  coverImage: z.string().optional(),
-  coverAlt: z.string().optional(),
-  section: z.string(),
-  topic: z.string().optional(),
-  tag: z.string().optional(),
-  order: z.number().default(0),
-  status: z.enum(['published', 'draft']).default('published'),
-});
+const articleSchema = z
+  .object({
+    title: z.string(),
+    author: z.string().default('Donat Cupiał'),
+    teaser: z.string().optional(),
+    coverImage: z.string().optional(),
+    coverAlt: z.string().optional(),
+    section: z.string(),
+    topic: z.string().optional(),
+    tag: z.string().optional(),
+    order: z.number().default(0),
+    status: z.enum(['published', 'draft']).default('published'),
+  })
+  .refine((data) => !data.coverImage || Boolean(data.coverAlt?.trim()), {
+    message: 'coverAlt jest wymagany, gdy ustawiono coverImage',
+    path: ['coverAlt'],
+  });
 
 const edukacja = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/edukacja' }),
@@ -62,14 +67,19 @@ const kacikCzytelniczy = defineCollection({
 
 const kacikFilmowy = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/kacik-filmowy' }),
-  schema: z.object({
-    title: z.string(),
-    order: z.number().default(0),
-    summary: z.string().default(''),
-    tileNote: z.string().default(''),
-    coverImage: z.string(),
-    coverAlt: z.string().default(''),
-  }),
+  schema: z
+    .object({
+      title: z.string(),
+      order: z.number().default(0),
+      summary: z.string().default(''),
+      tileNote: z.string().default(''),
+      coverImage: z.string(),
+      coverAlt: z.string().default(''),
+    })
+    .refine((data) => Boolean(data.coverAlt.trim()), {
+      message: 'coverAlt jest wymagany, gdy ustawiono coverImage',
+      path: ['coverAlt'],
+    }),
 });
 
 const kategoriePrzepisow = defineCollection({
@@ -83,36 +93,46 @@ const kategoriePrzepisow = defineCollection({
 
 const przepisy = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/przepisy' }),
-  schema: z.object({
-    title: z.string(),
-    author: z.string().default('Natalia Cupiał'),
-    tag: z.string().optional(),
-    summary: z.string().optional(),
-    coverImage: z.string().optional(),
-    alt: z.string().optional(),
-  }),
+  schema: z
+    .object({
+      title: z.string(),
+      author: z.string().default('Natalia Cupiał'),
+      tag: z.string().optional(),
+      summary: z.string().optional(),
+      coverImage: z.string().optional(),
+      alt: z.string().optional(),
+    })
+    .refine((data) => !data.coverImage || Boolean(data.alt?.trim()), {
+      message: 'alt jest wymagany, gdy ustawiono coverImage',
+      path: ['alt'],
+    }),
 });
 
 const produkty = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/produkty' }),
-  schema: z.object({
-    title: z.string(),
-    author: z.string().default('Donat Cupiał'),
-    examples: z.string().optional(),
-    summary: z.string().optional(),
-    image: z.string().nullish(),
-    imageAlt: z.string().optional(),
-    link: z.string().nullish(),
-    linkLabel: z.string().default('Zobacz produkt'),
-    details: z
-      .array(
-        z.object({
-          label: z.string(),
-          value: z.string(),
-        })
-      )
-      .default([]),
-  }),
+  schema: z
+    .object({
+      title: z.string(),
+      author: z.string().default('Donat Cupiał'),
+      examples: z.string().optional(),
+      summary: z.string().optional(),
+      image: z.string().nullish(),
+      imageAlt: z.string().optional(),
+      link: z.string().nullish(),
+      linkLabel: z.string().default('Zobacz produkt'),
+      details: z
+        .array(
+          z.object({
+            label: z.string(),
+            value: z.string(),
+          })
+        )
+        .default([]),
+    })
+    .refine((data) => !data.image || Boolean(data.imageAlt?.trim()), {
+      message: 'imageAlt jest wymagany, gdy ustawiono image',
+      path: ['imageAlt'],
+    }),
 });
 
 const produktyPage = defineCollection({
@@ -146,33 +166,46 @@ const sekcjeProduktow = defineCollection({
 
 const about = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/about' }),
-  schema: z.object({
-    eyebrow: z.string().default('O nas'),
-    heading: z.string(),
-    photo: z.string().optional(),
-    photoAlt: z.string().optional(),
-    profiles: z
-      .array(
-        z.object({
-          name: z.string(),
-          role: z.string(),
-          photo: z.string().nullish(),
-          photoAlt: z.string().optional(),
-          bio: z.string(),
-          gallery: z
-            .array(
-              z.object({
-                image: z.string(),
-                alt: z.string().optional(),
-                caption: z.string().optional(),
-                document: z.string().nullish(),
-              })
-            )
-            .default([]),
-        })
-      )
-      .default([]),
-  }),
+  schema: z
+    .object({
+      eyebrow: z.string().default('O nas'),
+      heading: z.string(),
+      photo: z.string().optional(),
+      photoAlt: z.string().optional(),
+      profiles: z
+        .array(
+          z.object({
+            name: z.string(),
+            role: z.string(),
+            photo: z.string().nullish(),
+            photoAlt: z.string().optional(),
+            bio: z.string(),
+            gallery: z
+              .array(
+                z.object({
+                  image: z.string(),
+                  alt: z.string().optional(),
+                  caption: z.string().optional(),
+                  document: z.string().nullish(),
+                })
+              )
+              .default([]),
+          })
+        )
+        .default([]),
+    })
+    .refine((data) => !data.photo || Boolean(data.photoAlt?.trim()), {
+      message: 'photoAlt jest wymagany, gdy ustawiono photo',
+      path: ['photoAlt'],
+    })
+    .refine((data) => data.profiles.every((p) => !p.photo || Boolean(p.photoAlt?.trim())), {
+      message: 'photoAlt jest wymagany w profilu, gdy ustawiono photo',
+      path: ['profiles'],
+    })
+    .refine((data) => data.profiles.every((p) => p.gallery.every((g) => Boolean(g.alt?.trim()))), {
+      message: 'alt jest wymagany dla każdej galerii profilu',
+      path: ['profiles'],
+    }),
 });
 
 const podejscie = defineCollection({
@@ -262,25 +295,33 @@ const wspolpraca = defineCollection({
 
 const professions = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/professions' }),
-  schema: z.object({
-    title: z.string(),
-    order: z.number().default(0),
-    summary: z.string().optional(),
-    members: z
-      .array(
-        z.object({
-          name: z.string(),
-          role: z.string().optional(),
-          workplace: z.string().optional(),
-          photo: z.string().nullish(),
-          photoAlt: z.string().optional(),
-          bio: z.string().optional(),
-          link: z.string().nullish(),
-          linkLabel: z.string().optional(),
-        })
-      )
-      .default([]),
-  }),
+  schema: z
+    .object({
+      title: z.string(),
+      order: z.number().default(0),
+      summary: z.string().optional(),
+      members: z
+        .array(
+          z.object({
+            name: z.string(),
+            role: z.string().optional(),
+            workplace: z.string().optional(),
+            photo: z.string().nullish(),
+            photoAlt: z.string().optional(),
+            bio: z.string().optional(),
+            link: z.string().nullish(),
+            linkLabel: z.string().optional(),
+          })
+        )
+        .default([]),
+    })
+    .refine(
+      (data) => data.members.every((m) => !m.photo || Boolean(m.photoAlt?.trim())),
+      {
+        message: 'photoAlt jest wymagany, gdy ustawiono photo',
+        path: ['members'],
+      }
+    ),
 });
 
 const contact = defineCollection({

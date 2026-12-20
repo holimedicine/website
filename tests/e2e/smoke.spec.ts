@@ -77,8 +77,11 @@ for (const pageInfo of pages) {
     expect(response?.ok()).toBe(true);
     await expect(page).toHaveTitle(pageInfo.title);
     await expect(page.locator('html')).toHaveAttribute('lang', 'pl');
+    await expect(page.locator('main#main')).toHaveCount(1);
+    await expect(page.locator('a.skip-link[href="#main"]')).toHaveCount(1);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
     await expect(page.locator('h1').first()).toContainText(pageInfo.heading);
+    await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('#year')).toHaveText(String(new Date().getFullYear()));
 
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
@@ -102,3 +105,45 @@ for (const pageInfo of pages) {
     expect(errors).toEqual([]);
   });
 }
+
+test('skip link is the first tab stop and moves focus to main content', async ({ page }) => {
+  await page.goto('./');
+
+  const skipLink = page.locator('a.skip-link');
+  await page.keyboard.press('Tab');
+  await expect(skipLink).toBeFocused();
+  await expect(skipLink).toBeInViewport();
+
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#main$/);
+  await expect(page.locator('main#main')).toBeFocused();
+});
+
+test('loads self-hosted variable fonts instead of Google Fonts', async ({ page }) => {
+  const fontRequests: string[] = [];
+  page.on('request', (request) => {
+    if (request.resourceType() === 'font' || /fonts\.(googleapis|gstatic)\.com/.test(request.url())) {
+      fontRequests.push(request.url());
+    }
+  });
+
+  await page.goto('./', { waitUntil: 'networkidle' });
+
+  expect(fontRequests.filter((url) => /fonts\.(googleapis|gstatic)\.com/.test(url))).toEqual([]);
+
+  const preloads = page.locator('link[rel="preload"][as="font"]');
+  await expect(preloads).toHaveCount(2);
+  for (let index = 0; index < 2; index += 1) {
+    await expect(preloads.nth(index)).toHaveAttribute('href', /^\/_astro\/.*\.woff2$/);
+  }
+
+  const loadedFonts = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return Array.from(document.fonts)
+      .filter((font) => font.status === 'loaded')
+      .map((font) => font.family.replace(/["']/g, ''));
+  });
+  expect(loadedFonts).toEqual(
+    expect.arrayContaining(['Montserrat Variable', 'Public Sans Variable'])
+  );
+});

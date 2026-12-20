@@ -60,7 +60,7 @@ const profiles = about.profiles.map((profile) => ({
       <div class="couple-photo-wrap reveal">
         <ResponsiveImage
           src={about.photo}
-          alt={about.photoAlt ?? ''}
+          alt={about.photoAlt ?? about.heading}
           widths={[480, 800, 1200]}
           sizes="(min-width: 900px) 1032px, calc(100vw - 48px)"
         />
@@ -111,7 +111,7 @@ const profiles = about.profiles.map((profile) => ({
             <figure class="profile-modal-photo">
               <ResponsiveImage
                 src={profile.photo}
-                alt={profile.photoAlt ?? ''}
+                alt={profile.photoAlt ?? profile.name}
                 widths={[320, 480, 640]}
                 sizes="(min-width: 900px) 320px, calc(100vw - 52px)"
               />
@@ -133,7 +133,7 @@ const profiles = about.profiles.map((profile) => ({
                     <figure>
                       <ResponsiveImage
                         src={item.image}
-                        alt={item.alt ?? ''}
+                        alt={item.alt ?? item.caption ?? ''}
                         widths={[300, 450, 600]}
                         sizes="(min-width: 400px) 300px, 78vw"
                       />

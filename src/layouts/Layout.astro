@@ -1,8 +1,11 @@
 ---
+import '../styles/fonts.css';
 import '../styles/global.css';
 import '../styles/print.css';
 import { withBase } from '../utils/url';
 import { absoluteUrl, normalizePath, SITE_NAME } from '../utils/seo';
+import montserratLatinExt from '@fontsource-variable/montserrat/files/montserrat-latin-ext-wght-normal.woff2?url';
+import publicSansLatinExt from '@fontsource-variable/public-sans/files/public-sans-latin-ext-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -50,6 +53,8 @@ const imageAlt = title;
     <meta name="theme-color" content="#f4f8f7" />
     <meta name="apple-mobile-web-app-title" content="Holimedicine" />
     <meta name="generator" content={Astro.generator} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={montserratLatinExt} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={publicSansLatinExt} />
 
     <title>{title}</title>
     <meta name="description" content={description} />
