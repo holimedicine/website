@@ -1,0 +1,43 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { withBase } from '../utils/url';
+
+const quickLinks = [
+  { href: '/baza-wiedzy/', label: 'Baza wiedzy' },
+  { href: '/przepisy/', label: 'Przepisy' },
+  { href: '/produkty/', label: 'Suplementy i probiotyki' },
+  { href: '/wspolpraca/', label: 'Współpraca' },
+];
+---
+
+<SiteLayout
+  title="Nie znaleziono strony (404) | Holimedicine"
+  description="Strona, której szukasz, nie istnieje lub została przeniesiona. Wróć na stronę główną albo skorzystaj z wyszukiwarki."
+  noindex
+>
+  <PageHeader
+    eyebrow="404"
+    title="Nie znaleźliśmy tej strony"
+    lead="Strona, której szukasz, nie istnieje lub została przeniesiona. Sprawdź adres, wróć na stronę główną albo skorzystaj z wyszukiwarki."
+    compact
+  />
+
+  <section class="section site-container page-body-tight">
+    <div class="not-found-actions">
+      <a href={withBase('/')} class="btn-primary">Strona główna</a>
+      <a href={withBase('/szukaj/')} class="btn-secondary">Przejdź do wyszukiwarki</a>
+    </div>
+
+    <nav class="not-found-links" aria-label="Popularne strony">
+      <h2>Możesz też zajrzeć tutaj</h2>
+      <ul>
+        {quickLinks.map((link) => (
+          <li>
+            <a href={withBase(link.href)}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </section>
+</SiteLayout>

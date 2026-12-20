@@ -284,8 +284,9 @@ export default defineConfig({
   integrations: [
     react(),
     mdx(),
-    // `/szukaj/` is marked noindex, so it is kept out of the sitemap too.
-    sitemap({ filter: (page) => !page.includes('/szukaj') }),
+    // `/szukaj/` is marked noindex and `/404.html` is an error page, so keep
+    // both out of the sitemap.
+    sitemap({ filter: (page) => !page.includes('/szukaj') && !page.includes('/404') }),
     ...(keystaticEnabled
       ? [keystatic(), keystaticGithubProxyIntegration]
       : []),

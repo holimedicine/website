@@ -2066,4 +2066,30 @@
       @apply py-3.5 pr-12 pl-12;
     }
   }
+
+  /* 404 PAGE */
+  .not-found-actions {
+    @apply flex flex-wrap items-center gap-4;
+  }
+  .not-found-links {
+    @apply mt-10;
+  }
+  .not-found-links h2 {
+    @apply m-0 mb-4 font-display text-[1.3rem];
+  }
+  .not-found-links ul {
+    @apply m-0 flex list-none flex-wrap gap-3 p-0;
+  }
+  .not-found-links a {
+    @apply inline-flex min-h-11 cursor-pointer items-center rounded-full border border-line bg-bg-card px-4 py-2 text-[0.88rem] font-semibold text-accent-strong transition-colors;
+  }
+  .not-found-links a:hover,
+  .not-found-links a:focus-visible {
+    @apply border-accent-soft;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .not-found-links a {
+      @apply transition-none;
+    }
+  }
 }

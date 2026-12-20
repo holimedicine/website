@@ -106,6 +106,19 @@ for (const pageInfo of pages) {
   });
 }
 
+test('unknown path renders a 404 page with home and search links', async ({ page }) => {
+  const response = await page.goto('baza-wiedzy/produkty', { waitUntil: 'load' });
+
+  expect(response?.status()).toBe(404);
+  await expect(page).toHaveTitle('Nie znaleziono strony (404) | Holimedicine');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
+  await expect(page.locator('main#main h1')).toHaveText('Nie znaleźliśmy tej strony');
+  await expect(page.locator('main#main a[href="/"]')).toHaveText('Strona główna');
+  await expect(page.locator('main#main a[href="/szukaj/"]')).toHaveText(
+    'Przejdź do wyszukiwarki'
+  );
+});
+
 test('skip link is the first tab stop and moves focus to main content', async ({ page }) => {
   await page.goto('./');
 

@@ -49,6 +49,7 @@ rather than duplicating the rules.
 | [0035](./0035-split-kaciki-collections-and-film-categories.md) | Split Kąciki into dedicated collections and film categories | Accepted | 2026-12-14                            |
 | [0036](./0036-google-calendar-schedule-embed.md)        | Google Calendar work schedule embed in the Kontakt section | Accepted | 2026-12-15                            |
 | [0037](./0037-self-hosted-fonts-and-accessibility-baseline.md) | Self-hosted variable fonts and accessibility baseline | Accepted | 2026-12-20                            |
+| [0038](./0038-custom-404-page.md)                        | Custom 404 page with recovery links                    | Accepted | 2026-12-20                                  |
 
 ## When to add an ADR
 
