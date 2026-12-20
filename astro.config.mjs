@@ -281,6 +281,12 @@ const keystaticDevHost = {
 export default defineConfig({
   site: 'https://holimedicine.eu',
   base,
+  // Legacy top-level supplements URL, now nested in Baza wiedzy (ADR 0027).
+  // Static output can only emit a meta-refresh page (HTTP 200 + noindex +
+  // canonical), not a real 301; the fragment of old deep links is dropped.
+  redirects: {
+    '/produkty': '/baza-wiedzy/suplementy/',
+  },
   integrations: [
     react(),
     mdx(),

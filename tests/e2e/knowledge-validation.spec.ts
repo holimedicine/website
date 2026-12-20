@@ -18,7 +18,7 @@ const sections: KnowledgeSection[] = [
     title: 'Suplementy',
     order: 2,
     kind: 'supplements',
-    href: '/produkty/',
+    href: '/baza-wiedzy/suplementy/',
   },
   {
     id: 'uklady',

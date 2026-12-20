@@ -41,8 +41,10 @@ when the model changes.
 - Add a JSON file to `src/content/tematy-bazy-wiedzy/` (title, order, section,
   summary) to create a topic page. Topics are used by sections such as
   "Zdrowie według układów".
-- Section 4 ("Suplementy") uses `kind: supplements` and `href: /produkty/`, so it
-  links to the existing supplements page instead of generating a new section page.
+- Section 4 ("Suplementy") uses `kind: supplements` and
+  `href: /baza-wiedzy/suplementy/`. The generic section route skips
+  `supplements`, so that URL is served by the dedicated
+  `src/pages/baza-wiedzy/suplementy.astro` page; `/produkty/` redirects there.
 
 ## Validate schema
 

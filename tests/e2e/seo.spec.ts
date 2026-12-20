@@ -81,7 +81,7 @@ test('sitemap lists indexable pages but not the noindex search page', async ({ r
     '/baza-wiedzy/',
     '/edukacja/',
     '/przepisy/',
-    '/produkty/',
+    '/baza-wiedzy/suplementy/',
     ...knowledgeSections
       .filter((section) => !section.href)
       .map((section) => `/baza-wiedzy/${section.slug}/`),

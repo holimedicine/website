@@ -136,7 +136,7 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
       text: [entry.data.examples, details, toPlainText(entry.body ?? '')]
         .filter(Boolean)
         .join(' '),
-      url: withBase(`/produkty/#produkt-${slugify(entry.id)}`),
+      url: withBase(`/baza-wiedzy/suplementy/#produkt-${slugify(entry.id)}`),
     });
   }
 

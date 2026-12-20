@@ -21,7 +21,7 @@ const cardsIn = (page: Page, sectionSlug: string) =>
   page.locator(`.prod-section[data-section="${sectionSlug}"] .prod-card`);
 
 test('renders product sections in the configured order', async ({ page }) => {
-  await page.goto('produkty/');
+  await page.goto('baza-wiedzy/suplementy/');
 
   await expect(page.locator('.prod-section > .sub-title')).toHaveText(
     sections.map((section) => section.title)
@@ -35,7 +35,7 @@ test('renders product sections in the configured order', async ({ page }) => {
 });
 
 test('renders card sections as clickable tiles in the configured order', async ({ page }) => {
-  await page.goto('produkty/');
+  await page.goto('baza-wiedzy/suplementy/');
 
   for (const section of cardSections) {
     const titles = section.items.map((slug) => productFor(slug).title);
@@ -63,7 +63,7 @@ test('renders the table section with editable columns and rows', async ({ page }
   test.skip(!tableSection, 'No table section configured in the CMS.');
   if (!tableSection) return;
 
-  await page.goto('produkty/');
+  await page.goto('baza-wiedzy/suplementy/');
 
   const table = page.locator(
     `.prod-section[data-section="${tableSection.slug}"] table.prod-table`
@@ -85,7 +85,7 @@ test('renders the table section with editable columns and rows', async ({ page }
 });
 
 test('renders one dialog per unique product', async ({ page }) => {
-  await page.goto('produkty/');
+  await page.goto('baza-wiedzy/suplementy/');
 
   const uniqueSlugs = Array.from(
     new Set(cardSections.flatMap((section) => section.items))
@@ -106,7 +106,7 @@ test('card opens the full product details and the close button closes them', asy
   const product = productFor(section.items[0]);
   const dialog = page.locator(`#${dialogId(product.slug)}`);
 
-  await page.goto('produkty/');
+  await page.goto('baza-wiedzy/suplementy/');
   await expect(dialog).not.toBeVisible();
 
   await cardsIn(page, section.slug)
@@ -128,7 +128,7 @@ test('card opens the full product details and the close button closes them', asy
 });
 
 test('shows the author under the title in every product modal', async ({ page }) => {
-  await page.goto('produkty/');
+  await page.goto('baza-wiedzy/suplementy/');
 
   const slugs = Array.from(new Set(cardSections.flatMap((section) => section.items)));
 
@@ -142,7 +142,7 @@ test('shows the author under the title in every product modal', async ({ page })
 });
 
 test('Escape closes the product modal', async ({ page }) => {
-  await page.goto('produkty/');
+  await page.goto('baza-wiedzy/suplementy/');
 
   const dialog = page.locator('dialog.prod-modal').first();
   await page.locator('.prod-card-open').first().click();
@@ -158,7 +158,7 @@ test('deep link opens the matching product', async ({ page }) => {
   if (!section) return;
 
   const product = productFor(section.items[0]);
-  await page.goto(`produkty/#${dialogId(product.slug)}`);
+  await page.goto(`baza-wiedzy/suplementy/#${dialogId(product.slug)}`);
 
   const dialog = page.locator(`#${dialogId(product.slug)}`);
   await expect(dialog).toBeVisible();
@@ -167,7 +167,7 @@ test('deep link opens the matching product', async ({ page }) => {
 
 test('shows the product intro and the collaboration link', async ({ page }) => {
   const productsPage = readProductsPage();
-  await page.goto('produkty/');
+  await page.goto('baza-wiedzy/suplementy/');
 
   const intro = page.locator('.prod-intro');
   await expect(intro).toBeVisible();

@@ -7,6 +7,7 @@
 - Amended: 2026-12-05 — added the `kaciki` section type and the "Kącik filmowy" section
 - Amended: 2026-12-14 — split book articles and film categories into dedicated Keystatic collections (ADR 0035)
 - Amended: 2026-12-15 — replaced the empty "Ruch" section with "Dziecko", moved its four topic articles there, and renamed the "Ruchowy" topic to "Aparat ruchu"
+- Amended: 2026-12-20 — moved the supplements page from `/produkty/` to `/baza-wiedzy/suplementy/` and redirected the old URL
 
 ## Context
 
@@ -171,3 +172,24 @@ the same shape. The section summary now lists "aparat ruchu" instead of
 "ruchowy" and no longer ends with "dziecko". No Keystatic or
 `src/content.config.ts` change was needed: sections and topics are file-driven
 collections.
+
+## Amendment (2026-12-20)
+
+The supplements page moved from `/produkty/` into the knowledge-base hierarchy
+at `/baza-wiedzy/suplementy/` (`src/pages/baza-wiedzy/suplementy.astro`). The
+"Suplementy" section keeps `kind: supplements`, but its `href` now points at the
+nested URL; the generic section route still skips `supplements`, so the
+dedicated page renders it. The URL is now consistent with the other sections,
+and the page keeps its own title, canonical and product modal deep links
+(`/baza-wiedzy/suplementy/#produkt-<slug>`).
+
+Because GitHub Pages is static, a real HTTP 301 is not available. The old
+`/produkty/` path is handled by Astro's `redirects` config, which emits a
+meta-refresh page with `noindex` and a canonical link to the new URL. It works
+for visitors and crawlers, but it is a `200` response and it drops the fragment
+of old `/produkty/#produkt-…` deep links. A true 301 would need an edge
+redirect rule (Cloudflare) outside this repository.
+
+Search-index product URLs, the nav's current-page list, E2E tests and the
+glossary were updated in the same change. Collection names (`produkty`,
+`produktyPage`, `sekcjeProduktow`) and their content files are unchanged.

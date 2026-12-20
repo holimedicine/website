@@ -179,7 +179,7 @@ export const sekcjeBazyWiedzy = collection({
     href: fields.text({
       label: 'Link docelowy (opcjonalnie)',
       description:
-        'Wypełnij tylko wtedy, gdy sekcja ma prowadzić do istniejącej strony wewnętrznej, np. /produkty/. Podaj ścieżkę zaczynającą się od /. Pozostaw puste dla zwykłej sekcji.',
+        'Wypełnij tylko wtedy, gdy sekcja ma prowadzić do istniejącej strony wewnętrznej, np. /baza-wiedzy/suplementy/. Podaj ścieżkę zaczynającą się od /. Pozostaw puste dla zwykłej sekcji.',
     }),
   },
 });

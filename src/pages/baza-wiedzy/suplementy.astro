@@ -1,12 +1,12 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
-import SiteLayout from '../layouts/SiteLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import ContentRenderer from '../components/ContentRenderer.astro';
-import PrintButton from '../components/PrintButton.astro';
-import ResponsiveImage from '../components/ResponsiveImage.astro';
-import { withBase } from '../utils/url';
-import { slugify } from '../utils/slug';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ContentRenderer from '../../components/ContentRenderer.astro';
+import PrintButton from '../../components/PrintButton.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import { withBase } from '../../utils/url';
+import { slugify } from '../../utils/slug';
 
 const products = await getCollection('produkty');
 const pageEntry = await getEntry('produktyPage', 'index');
@@ -241,7 +241,7 @@ const productDialogs = await Promise.all(
   ))}
 
   <script>
-    import { initModalGroup } from '../scripts/modals';
+    import { initModalGroup } from '../../scripts/modals';
 
     initModalGroup({
       dialogSelector: 'dialog.prod-modal',

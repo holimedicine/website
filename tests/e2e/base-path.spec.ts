@@ -20,7 +20,7 @@ const pages = [
   'baza-wiedzy/',
   'edukacja/',
   'przepisy/',
-  'produkty/',
+  'baza-wiedzy/suplementy/',
   'szukaj/',
   'wspolpraca/',
   'wspolpraca/partnerzy/',

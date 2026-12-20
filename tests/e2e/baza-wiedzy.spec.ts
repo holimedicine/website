@@ -70,7 +70,7 @@ test('a normal section tile opens the section page', async ({ page: browserPage 
   await expect(browserPage.locator('.page-header h1')).toHaveText(section.title);
 });
 
-test('the supplements tile opens the products page', async ({ page: browserPage }) => {
+test('the supplements tile opens the supplements page', async ({ page: browserPage }) => {
   const section = sections.find((candidate) => candidate.kind === 'supplements');
   expect(section).toBeTruthy();
   if (!section) return;
@@ -78,7 +78,9 @@ test('the supplements tile opens the products page', async ({ page: browserPage 
   await browserPage.goto('baza-wiedzy/');
   await browserPage.locator(`.knowledge-tile[data-section="${section.slug}"]`).click();
 
-  await expect(browserPage).toHaveURL(/\/produkty\/?$/);
+  await expect(browserPage).toHaveURL(
+    new RegExp(`${hrefFor(section).replace(/\/$/, '')}/?$`)
+  );
   await expect(browserPage.locator('.page-header h1')).not.toBeEmpty();
 });
 

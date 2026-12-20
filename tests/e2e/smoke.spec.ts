@@ -45,9 +45,9 @@ const pages = [
     heading: 'Jemy tak, jak zalecamy',
   },
   {
-    path: 'produkty/',
+    path: 'baza-wiedzy/suplementy/',
     title: 'Suplementy i probiotyki — co mówią badania | Holimedicine',
-    canonical: 'https://holimedicine.eu/produkty/',
+    canonical: 'https://holimedicine.eu/baza-wiedzy/suplementy/',
     heading: 'Suplementy i probiotyki – co mówią badania',
   },
   {

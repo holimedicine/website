@@ -76,7 +76,7 @@ const links: NavLink[] = (
       href: '/baza-wiedzy',
       label: 'Baza wiedzy',
       page: 'baza-wiedzy',
-      pages: ['baza-wiedzy', 'edukacja', 'produkty'],
+      pages: ['baza-wiedzy', 'edukacja'],
       children: knowledgeSections.map((section) => ({
         href: section.data.href ?? `/baza-wiedzy/${section.id}/`,
         label: section.data.title,

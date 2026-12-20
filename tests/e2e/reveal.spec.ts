@@ -16,7 +16,7 @@ const pages = [
   'baza-wiedzy/',
   ...(knowledgeSection ? [`baza-wiedzy/${knowledgeSection.slug}/`] : []),
   'edukacja/',
-  'produkty/',
+  'baza-wiedzy/suplementy/',
   'przepisy/',
   'wspolpraca/',
 ];
@@ -77,7 +77,7 @@ test.describe('scroll reveal on a small phone', () => {
     expect(cardSection, 'No card section configured in the CMS.').toBeTruthy();
     if (!cardSection) return;
 
-    await page.goto('produkty/');
+    await page.goto('baza-wiedzy/suplementy/');
 
     const grid = page.locator(
       `.prod-section[data-section="${cardSection.slug}"] .prod-grid`

@@ -57,7 +57,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
   `src/content/edukacja/*.mdx` with `section`, optional `topic`, and `status`.
   Published articles get dedicated pages under `/baza-wiedzy/`; drafts are shown
   as "Wkrótce", have no page, and are excluded from search and the sitemap.
-  "Suplementy" (`kind: supplements`) links to the existing `/produkty/` page.
+  "Suplementy" (`kind: supplements`) links to `/baza-wiedzy/suplementy/`.
 - **Builds are test-gated:** `npm run build` runs `scripts/check-dist.mjs` and
   the Playwright E2E suite. Content-only commits (only `src/content/**`,
   `src/assets/**`, or `public/images/**`) run `npm run build:site` and skip E2E;

@@ -63,7 +63,7 @@ test.describe('print styles', () => {
   });
 
   test('prints from the top of the page so the fixed footer is not clipped', async ({ page }) => {
-    await page.goto('produkty/');
+    await page.goto('baza-wiedzy/suplementy/');
     await page.evaluate(() => window.scrollTo(0, 600));
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
 
@@ -100,7 +100,7 @@ test.describe('print styles', () => {
   });
 
   test('makes scroll-reveal sections below the fold visible on paper', async ({ page }) => {
-    await page.goto('produkty/');
+    await page.goto('baza-wiedzy/suplementy/');
 
     // The last product grid sits far below the viewport, so its IntersectionObserver
     // has not revealed it yet on screen.
@@ -168,7 +168,7 @@ test.describe('print styles', () => {
     if (!productSlug) return;
 
     const dialogId = `produkt-${slugify(productSlug)}`;
-    await page.goto(`produkty/#${dialogId}`);
+    await page.goto(`baza-wiedzy/suplementy/#${dialogId}`);
     const dialog = page.locator(`#${dialogId}`);
     await expect(dialog).toBeVisible();
 
@@ -185,7 +185,7 @@ test.describe('print styles', () => {
   });
 
   test('lets supplement tables use the full print width', async ({ page }) => {
-    await page.goto('produkty/');
+    await page.goto('baza-wiedzy/suplementy/');
 
     // The current CMS content has no table section, so inject the same markup
     // the page would render. This keeps the test focused on the print CSS.
