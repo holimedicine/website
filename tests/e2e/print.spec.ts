@@ -5,7 +5,10 @@ import {
   listProductSections,
   listProducts,
   listPublishedArticles,
+  readContactPage,
 } from './support/content';
+
+const contactPage = readContactPage();
 import { slugify } from '../../src/utils/slug';
 
 const article = listPublishedArticles().find((entry) => entry.hasContent);
@@ -36,8 +39,71 @@ test.describe('print styles', () => {
     await expect(page.locator('.print-band-header .print-wordmark')).toHaveText('holimedicine.eu');
     await expect(page.locator('[data-print-url]')).toHaveText(page.url());
     await expect(page.locator('[data-print-path]')).toHaveText(new URL(page.url()).pathname);
-    await expect(page.locator('.print-qr-code svg')).toBeVisible();
-    await expect(page.locator('.print-qr-label')).toContainText('Umów wizytę');
+    await expect(page.locator('[data-print-qr] svg')).toBeVisible();
+    await expect(
+      page.locator('.print-qr:has([data-print-qr]) .print-qr-label')
+    ).toContainText('Umów wizytę');
+    await expect(page.locator('[data-print-article-qr] svg')).toBeVisible();
+    await expect(
+      page.locator('.print-qr:has([data-print-article-qr]) .print-qr-label')
+    ).toContainText('Ten artykuł');
+    await expect(page.locator('[data-print-article-url]')).toHaveText(
+      page.url().replace(/^https?:\/\//, '')
+    );
+    if (contactPage.phone) {
+      await expect(page.locator('.print-band-footer')).toContainText(contactPage.phone);
+    }
+    if (contactPage.email) {
+      await expect(page.locator('.print-band-footer')).toContainText(contactPage.email);
+    }
+
+    // Phone and e-mail render on separate lines, and the footer text column
+    // keeps a readable floor width so the band cannot squeeze into a narrow
+    // strip (WebKit) or overgrow the bottom margin.
+    const expectedContactLines = [contactPage.phone, contactPage.email].filter(Boolean).length;
+    await expect(page.locator('.print-band-footer .print-contact')).toHaveCount(
+      expectedContactLines
+    );
+    const bandTextBox = await page.locator('.print-band-footer .print-band-text').boundingBox();
+    expect(bandTextBox?.width ?? 0).toBeGreaterThanOrEqual(185);
+    const bandBox = await page.locator('.print-band-footer').boundingBox();
+    expect(bandBox?.height ?? Infinity).toBeLessThanOrEqual(95);
+
+    // Nothing in the footer band may overflow its right edge (the booking
+    // label was clipped at the paper edge in WebKit when the band only
+    // spanned the inset 150mm).
+    const bandOverflow = await page
+      .locator('.print-band-footer')
+      .evaluate((el) => el.scrollWidth - el.clientWidth);
+    expect(bandOverflow).toBeLessThanOrEqual(1);
+    const bookingLabelBox = await page
+      .locator('.print-qr:has([data-print-qr]) .print-qr-label')
+      .boundingBox();
+    expect(
+      (bookingLabelBox?.x ?? Infinity) + (bookingLabelBox?.width ?? Infinity)
+    ).toBeLessThanOrEqual((bandBox?.x ?? 0) + (bandBox?.width ?? 0) + 1);
+  });
+
+  test('regenerates the article QR for the exact printed link', async ({ page }) => {
+    if (!article) throw new Error('No published article with content found');
+
+    await page.goto(articlePath(article));
+
+    const articleQr = page.locator('[data-print-article-qr] svg');
+    await expect(page.locator('[data-print-article-url]')).toHaveText(
+      page.url().replace(/^https?:\/\//, '')
+    );
+    const before = await articleQr.innerHTML();
+
+    await page.evaluate(() => {
+      window.history.pushState(null, '', `${window.location.pathname}#fragment`);
+      window.dispatchEvent(new Event('beforeprint'));
+    });
+
+    await expect(page.locator('[data-print-article-url]')).toHaveText(
+      `${new URL(page.url()).host}${new URL(page.url()).pathname}#fragment`
+    );
+    await expect.poll(async () => articleQr.innerHTML()).not.toBe(before);
   });
 
   test('the print button calls window.print', async ({ page }) => {
@@ -139,7 +205,11 @@ test.describe('print styles', () => {
     await expect(page.locator('[data-print-path]')).toHaveText(
       `${new URL(page.url()).pathname}${new URL(page.url()).hash}`
     );
-    await expect(page.locator('.print-qr-code svg')).toBeVisible();
+    await expect(page.locator('[data-print-qr] svg')).toBeVisible();
+    await expect(page.locator('[data-print-article-qr] svg')).toBeVisible();
+    await expect(page.locator('[data-print-article-url]')).toContainText(
+      new URL(page.url()).hash
+    );
 
     await expect
       .poll(() => dialog.evaluate((element) => getComputedStyle(element).position))

@@ -633,10 +633,15 @@
     display: block;
   }
 
+  /* Inset differs per engine: Firefox/Safari already inset the containing
+     block by the @page margins, so 0 here spans the full content width;
+     Chromium zeroes @page margins and insets via body padding — the
+     @supports block below restores 15mm there. Without this, the band is
+     only 150mm wide in WebKit and the booking label overflows the page. */
   .print-band {
     position: fixed;
-    left: 15mm;
-    right: 15mm;
+    left: 0;
+    right: 0;
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -671,6 +676,11 @@
       -webkit-box-decoration-break: clone;
     }
 
+    .print-band {
+      left: 15mm;
+      right: 15mm;
+    }
+
     .print-band-header {
       top: 7mm;
     }
@@ -690,7 +700,8 @@
   }
 
   .print-path,
-  .print-url {
+  .print-url,
+  .print-contact {
     color: #555;
     font-size: 7.5pt;
     overflow-wrap: anywhere;
@@ -700,11 +711,22 @@
     text-align: right;
   }
 
+  /* Long source URLs wrap at segment breaks; the smaller size keeps even
+     the longest article paths to two lines so the band stays inside the
+     bottom margin. */
+  .print-url {
+    font-size: 6.5pt;
+  }
+
+  /* The 52mm floor keeps the text column readable when the QR group takes
+     most of the band (WebKit otherwise squeezes it to a few characters per
+     line and the band grows into the content). */
   .print-band-text {
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
     gap: 1mm;
-    min-width: 0;
+    min-width: 52mm;
   }
 
   .print-qr {
@@ -712,6 +734,25 @@
     align-items: center;
     gap: 3mm;
     flex-shrink: 0;
+  }
+
+  /* Both QR codes share the footer band; labels stay beside their code so
+     each printed code is identifiable without enlarging the margins. */
+  .print-qrs {
+    display: flex;
+    align-items: center;
+    gap: 5mm;
+    flex-shrink: 0;
+  }
+
+  .print-qr-label-article {
+    max-width: 30mm;
+  }
+
+  /* Both labels may wrap instead of overflowing the band (e.g. under
+     printer scaling that shrinks the printable area). */
+  .print-qr-label span:last-child {
+    overflow-wrap: anywhere;
   }
 
   /* White padding is the QR quiet zone (≈4.5 modules) — keep it unbroken. */
@@ -723,8 +764,8 @@
 
   .print-qr-code svg {
     display: block;
-    width: 16mm;
-    height: 16mm;
+    width: 14mm;
+    height: 14mm;
   }
 
   .print-qr-label {

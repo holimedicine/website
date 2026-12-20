@@ -371,6 +371,9 @@ const contact = defineCollection({
             'Harmonogram: adres musi być pusty albo wskazywać https://calendar.google.com/calendar/embed?...',
         }
       ),
+    companyName: z.string().default(''),
+    nip: z.string().default(''),
+    regon: z.string().default(''),
     phone: z.string().default('+48 000 000 000'),
     email: z.string().default('dscupial@gmail.com'),
     address: z.string().default('ul. Paderewskiego 25, 42-400 Zawiercie'),

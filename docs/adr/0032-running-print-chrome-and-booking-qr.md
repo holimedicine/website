@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-12-05
+- Amended: 2026-12-20 — the print footer gains the second, labelled “Ten artykuł” QR (build-time canonical SVG, regenerated client-side before printing for the exact URL incl. modal hashes), the contact phone/e-mail from the `contact` singleton, and `uqr` moves to `dependencies` as a lazily loaded client chunk; later the same day the footer text column gained a 52 mm floor (phone/e-mail on separate lines, 14 mm QRs, 6.5 pt source URL) so the band cannot be squeezed narrow in WebKit or overgrow the bottom margin, and the bands' side insets were normalized per engine (0 in Firefox/Safari, 15 mm in Chromium) so WebKit spans the full content width instead of clipping the booking label at the paper edge.
 
 ## Context
 
@@ -44,6 +45,18 @@ regenerated per URL.
   footer disappears when printing from halfway down a page.
 - The open-dialog rule exempts `.print-chrome`, and the open dialog is still
   moved to normal flow for pagination (ADR 0031).
+- Amended 2026-12-20: the footer band also carries a second QR code labelled
+  “Ten artykuł” encoding the exact printed page/modal URL (the booking QR
+  keeps its “Umów wizytę” label at the right edge), plus the phone/e-mail
+  from the `contact` singleton. The article QR is rendered at build time
+  for the canonical URL (`articleQrSvg()` in `src/utils/print-qr.ts`) and
+  regenerated in `src/scripts/print.ts` on `beforeprint`, so modal deep
+  links (hash) are encoded as well. It sits in the footer beside the
+  booking QR rather than in the header, fitting the existing 30 mm bottom
+  margin without enlarging any `@page` margins. Because the browser now
+  bundles the generator, `uqr` moved from `devDependencies` to
+  `dependencies`; the chunk is dynamically imported and warmed on page
+  load/first interaction, with the build-time SVG as the no-JS fallback.
 
 ## Consequences
 
@@ -60,3 +73,22 @@ regenerated per URL.
   show the local URL while production prints show `https://holimedicine.eu/...`.
 - `uqr` is needed at build time only. Keep it in `devDependencies` and make sure
   the deployment install does not omit dev dependencies (`npm ci` does not).
+- Amended 2026-12-20: `uqr` is now also bundled for the browser (lazy chunk
+  warmed on load), so it lives in `dependencies`. The article QR falls back
+  to the build-time canonical SVG when JS is unavailable or the chunk has
+  not loaded yet, and its label/URL text is refreshed together with the QR
+  in `updatePrintMeta`.
+- Amended 2026-12-20 (later the same day): the footer band's text column
+  carries a `min-width: 52mm` floor and the QR SVGs shrank from 16 mm to
+  14 mm, with the phone/e-mail from the `contact` singleton printed on
+  separate lines and the source URL at 6.5 pt. Without the floor, WebKit
+  squeezed the text column to a few characters per line; the wrapped
+  column then made the band taller than the 30 mm bottom margin so it
+  overlapped the article text. The band now measures ~23 mm even for the
+  longest article paths. The bands also use `left/right: 0` by default
+  with `15mm` restored inside the Chromium `@supports` block: in
+  Firefox/Safari the `@page` margins already inset the fixed containing
+  block, so the previous `15mm` insets double-counted and left only a
+  150 mm band, overflowing the booking label past the paper edge. Both
+  QR labels may wrap (`overflow-wrap: anywhere`) as a guard against
+  printer scaling shrinking the printable area.

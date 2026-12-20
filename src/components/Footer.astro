@@ -1,6 +1,39 @@
 ---
+import { getEntry } from 'astro:content';
+
+const contactEntry = await getEntry('contact', 'index');
+const contact = contactEntry?.data;
+
+const details = [
+  contact?.companyName && { text: contact.companyName },
+  contact?.nip && { text: `NIP: ${contact.nip}` },
+  contact?.regon && { text: `REGON: ${contact.regon}` },
+  contact?.email && { text: contact.email, href: `mailto:${contact.email}` },
+  contact?.phone && {
+    text: contact.phone,
+    href: `tel:${contact.phone.replace(/\s/g, '')}`,
+  },
+].filter((item): item is { text: string; href?: string } => Boolean(item));
 ---
 
 <footer class="site-footer">
   © <span id="year"></span> Natalia i Donat Cupiał — holimedicine.eu — Medycyna holistyczna i terapia manualna Zawiercie
+  {
+    details.length > 0 && (
+      <p class="site-footer-meta">
+        {details.map((item, index) => (
+          <>
+            {index > 0 && <span aria-hidden="true">·</span>}
+            {item.href ? (
+              <a class="hover:underline" href={item.href}>
+                {item.text}
+              </a>
+            ) : (
+              <span>{item.text}</span>
+            )}
+          </>
+        ))}
+      </p>
+    )
+  }
 </footer>

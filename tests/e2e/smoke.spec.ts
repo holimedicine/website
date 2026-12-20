@@ -2,10 +2,12 @@ import { expect, test } from '@playwright/test';
 import {
   listKnowledgeSections,
   readCollaborationPage,
+  readContactPage,
   readKnowledgePage,
 } from './support/content';
 
 const collaboration = readCollaborationPage();
+const contactPage = readContactPage();
 const knowledge = readKnowledgePage();
 const section = listKnowledgeSections().find((candidate) => !candidate.href);
 
@@ -83,6 +85,30 @@ for (const pageInfo of pages) {
     await expect(page.locator('h1').first()).toContainText(pageInfo.heading);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('#year')).toHaveText(String(new Date().getFullYear()));
+
+    const footer = page.locator('.site-footer');
+    const footerDetails = [
+      contactPage.companyName,
+      contactPage.nip && `NIP: ${contactPage.nip}`,
+      contactPage.regon && `REGON: ${contactPage.regon}`,
+      contactPage.email,
+      contactPage.phone,
+    ].filter(Boolean);
+    for (const detail of footerDetails) {
+      await expect(footer).toContainText(detail);
+    }
+    if (contactPage.email) {
+      await expect(footer.locator('a[href^="mailto:"]')).toHaveAttribute(
+        'href',
+        `mailto:${contactPage.email}`
+      );
+    }
+    if (contactPage.phone) {
+      await expect(footer.locator('a[href^="tel:"]')).toHaveAttribute(
+        'href',
+        `tel:${contactPage.phone.replace(/\s/g, '')}`
+      );
+    }
 
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',

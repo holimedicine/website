@@ -204,6 +204,18 @@ export const contact = singleton({
         },
       },
     }),
+    companyName: fields.text({
+      label: 'Firma',
+      description: 'Pełna nazwa działalności widoczna w stopce strony.',
+    }),
+    nip: fields.text({
+      label: 'NIP',
+      description: 'Numer NIP widoczny w stopce strony, np. 649-234-28-72.',
+    }),
+    regon: fields.text({
+      label: 'REGON',
+      description: 'Numer REGON widoczny w stopce strony, np. 546-319-121.',
+    }),
     phone: fields.text({
       label: 'Telefon',
       defaultValue: '+48 000 000 000',

@@ -1,5 +1,6 @@
 ---
-import { bookingQrSvg, PRINT_BOOKING_URL } from '../utils/print-qr';
+import { getEntry } from 'astro:content';
+import { articleQrSvg, bookingQrSvg, PRINT_BOOKING_URL } from '../utils/print-qr';
 
 interface Props {
   /** Page path shown in the running header (build-time value; refreshed before printing). */
@@ -9,8 +10,12 @@ interface Props {
 }
 
 const { path, url } = Astro.props;
-const qrSvg = bookingQrSvg();
+const contactEntry = await getEntry('contact', 'index');
+const contact = contactEntry?.data;
+const bookingQr = bookingQrSvg();
+const articleQr = articleQrSvg(url);
 const bookingLabel = PRINT_BOOKING_URL.replace(/^https?:\/\//, '');
+const articleLabel = url.replace(/^https?:\/\//, '');
 ---
 
 <div class="print-chrome" aria-hidden="true">
@@ -22,13 +27,24 @@ const bookingLabel = PRINT_BOOKING_URL.replace(/^https?:\/\//, '');
     <div class="print-band-text">
       <span class="print-wordmark">holimedicine.eu</span>
       <span class="print-url" data-print-url>{url}</span>
+      {contact?.phone && <span class="print-contact">{contact.phone}</span>}
+      {contact?.email && <span class="print-contact">{contact.email}</span>}
     </div>
-    <div class="print-qr">
-      <div class="print-qr-code" data-print-qr set:html={qrSvg} />
-      <p class="print-qr-label">
-        <span>Umów wizytę</span>
-        <span>{bookingLabel}</span>
-      </p>
+    <div class="print-qrs">
+      <div class="print-qr print-qr-article">
+        <div class="print-qr-code" data-print-article-qr set:html={articleQr} />
+        <p class="print-qr-label print-qr-label-article">
+          <span>Ten artykuł</span>
+          <span data-print-article-url>{articleLabel}</span>
+        </p>
+      </div>
+      <div class="print-qr">
+        <div class="print-qr-code" data-print-qr set:html={bookingQr} />
+        <p class="print-qr-label">
+          <span>Umów wizytę</span>
+          <span>{bookingLabel}</span>
+        </p>
+      </div>
     </div>
   </div>
 </div>

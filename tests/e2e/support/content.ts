@@ -490,6 +490,11 @@ export type ContactPage = {
   scheduleEnabled: boolean;
   scheduleHeading: string;
   scheduleEmbedUrl: string;
+  companyName: string;
+  nip: string;
+  regon: string;
+  phone: string;
+  email: string;
 };
 
 export function readContactPage(): ContactPage {
@@ -516,6 +521,11 @@ export function readContactPage(): ContactPage {
     scheduleEnabled: data.scheduleEnabled === true,
     scheduleHeading: String(data.scheduleHeading ?? ''),
     scheduleEmbedUrl: String(data.scheduleEmbedUrl ?? ''),
+    companyName: String(data.companyName ?? ''),
+    nip: String(data.nip ?? ''),
+    regon: String(data.regon ?? ''),
+    phone: String(data.phone ?? ''),
+    email: String(data.email ?? ''),
   };
 }
 

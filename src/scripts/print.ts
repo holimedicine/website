@@ -3,7 +3,8 @@
  *
  * Buttons marked with `data-print` call the browser's print dialog. Before the
  * dialog opens, the print-only footer is updated with the current URL so a
- * printed page always carries its source address (including modal deep links).
+ * printed page always carries its source address (including modal deep links),
+ * and the “Ten artykuł” QR code is regenerated for that exact URL.
  *
  * A modal `<dialog>` lives in the browser's top layer. Browsers keep top-layer
  * dialogs positioned independently of the page, which can stop long content from
@@ -31,13 +32,56 @@ const scrollContainerFor = (dialog: HTMLDialogElement) =>
     '.recipe-modal-scroll, .prod-modal-scroll, .collab-modal-scroll, .profile-modal-scroll'
   );
 
-const updatePrintMeta = () => {
+type RenderSvg = typeof import('uqr').renderSVG;
+
+let renderSvgPromise: Promise<RenderSvg> | null = null;
+
+/**
+ * Loads `uqr` as a separate chunk (started on page load / first interaction
+ * by `initPrint`) so normal page views do not execute the QR generator, but
+ * a `Ctrl/Cmd+P` pressed after load still finds it ready. If the chunk is
+ * not ready in time, the build-time article QR remains as a fallback.
+ */
+const loadRenderSvg = (): Promise<RenderSvg> => {
+  renderSvgPromise ??= import('uqr').then((mod) => mod.renderSVG);
+  return renderSvgPromise;
+};
+
+// Keep these options in sync with `QR_SVG_OPTIONS` in `src/utils/print-qr.ts`.
+const ARTICLE_QR_SVG_OPTIONS = {
+  ecc: 'M',
+  border: 0,
+  pixelSize: 1,
+  blackColor: '#000000',
+  whiteColor: '#ffffff',
+} as const;
+
+const updatePrintMeta = async (): Promise<void> => {
+  const currentUrl = window.location.href;
+
   const urlElement = document.querySelector<HTMLElement>('[data-print-url]');
-  if (urlElement) urlElement.textContent = window.location.href;
+  if (urlElement) urlElement.textContent = currentUrl;
 
   const pathElement = document.querySelector<HTMLElement>('[data-print-path]');
   if (pathElement) {
     pathElement.textContent = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  }
+
+  const articleUrlElement = document.querySelector<HTMLElement>('[data-print-article-url]');
+  if (articleUrlElement) {
+    articleUrlElement.textContent = currentUrl.replace(/^https?:\/\//, '');
+  }
+
+  // Regenerate the “Ten artykuł” QR for the exact current URL so modal deep
+  // links (hash) print correctly; the build-time SVG is the no-JS fallback.
+  const articleQrElement = document.querySelector<HTMLElement>('[data-print-article-qr]');
+  if (articleQrElement) {
+    try {
+      const renderSVG = await loadRenderSvg();
+      articleQrElement.innerHTML = renderSVG(currentUrl, ARTICLE_QR_SVG_OPTIONS);
+    } catch {
+      // Keep the build-time QR when the chunk cannot be loaded.
+    }
   }
 };
 
@@ -89,19 +133,19 @@ const restoreDialogAfterPrint = () => {
 };
 
 export function initPrint(): void {
-  document.addEventListener('click', (event) => {
+  document.addEventListener('click', async (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
     if (!target.closest('[data-print]')) return;
 
-    updatePrintMeta();
+    await updatePrintMeta();
     window.print();
   });
 
   window.addEventListener('beforeprint', () => {
     if (!printScroll) printScroll = { x: window.scrollX, y: window.scrollY };
     prepareDialogForPrint();
-    updatePrintMeta();
+    void updatePrintMeta();
     // `behavior: 'instant'` overrides the site-wide smooth scrolling so the
     // paginated page starts at the top immediately.
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
@@ -116,5 +160,18 @@ export function initPrint(): void {
     }
   });
 
-  updatePrintMeta();
+  // Warm the QR chunk after load (or on first interaction) so the runtime
+  // “Ten artykuł” regeneration is ready when printing starts.
+  const warmQrChunk = () => {
+    void loadRenderSvg().catch(() => undefined);
+  };
+  if (document.readyState === 'complete') {
+    warmQrChunk();
+  } else {
+    window.addEventListener('load', warmQrChunk, { once: true });
+  }
+  window.addEventListener('pointerdown', warmQrChunk, { once: true });
+  window.addEventListener('keydown', warmQrChunk, { once: true });
+
+  void updatePrintMeta();
 }
