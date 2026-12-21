@@ -1,54 +1,79 @@
 {
   "eyebrow": "Zakres opieki",
   "heading": "W czym możemy pomóc",
+  "lead": "Od profilaktyki i medycyny stylu życia, przez diagnostykę laboratoryjną, po choroby przewlekłe i wsparcie żywieniowe — poznaj pełny zakres opieki Holimedicine i wybierz obszar, który Cię dotyczy.",
   "items": [
     {
       "title": "Medycyna stylu życia i medycyna profilaktyczna",
-      "body": "Jako pierwsza linia leczenia i profilaktyki chorób. A w niej: optymalizacja nawyków; normalizacja snu; dbałość o zdrowy ruch; świadome odżywianie; relacje społeczne. Ponadto: badania okresowe, plan profilaktyki dopasowany do wieku, historii rodzinnej i stylu życia."
+      "body": "Jako pierwsza linia leczenia i profilaktyki chorób. A w niej: optymalizacja nawyków; normalizacja snu; dbałość o zdrowy ruch; świadome odżywianie; relacje społeczne. Ponadto: badania okresowe, plan profilaktyki dopasowany do wieku, historii rodzinnej i stylu życia.",
+      "href": "/baza-wiedzy/styl-zycia/",
+      "linkLabel": "Artykuły o stylu życia"
     },
     {
       "title": "Choroby metaboliczne i endokrynologiczne",
-      "body": "Diagnostyka i leczenie: cukrzycy, dyslipidemii, otyłości, insulinooporności, zespołu metabolicznego, chorób tarczycy, nadciśnienia tętniczego."
+      "body": "Diagnostyka i leczenie: cukrzycy, dyslipidemii, otyłości, insulinooporności, zespołu metabolicznego, chorób tarczycy, nadciśnienia tętniczego.",
+      "href": "/baza-wiedzy/uklady/hormony-i-metabolizm/",
+      "linkLabel": "Temat: układ endokrynologiczny"
     },
     {
       "title": "Wsparcie żywieniowe",
-      "body": "Podstawy dietetyki klinicznej wplecione w codzienną opiekę, dostosowane do stylu życia, poziomu aktywności fizycznej, a także istniejących schorzeń. Leczenie żywieniowe w myśl sentencji „Niech pożywienie będzie twoim lekiem, a lek pożywieniem”."
+      "body": "Podstawy dietetyki klinicznej wplecione w codzienną opiekę, dostosowane do stylu życia, poziomu aktywności fizycznej, a także istniejących schorzeń. Leczenie żywieniowe w myśl sentencji „Niech pożywienie będzie twoim lekiem, a lek pożywieniem”.",
+      "href": "/baza-wiedzy/zywienie/",
+      "linkLabel": "Artykuły o żywieniu"
     },
     {
       "title": "Diagnostyka laboratoryjna",
-      "body": "Interpretacja wyników badań w szerszym kontekście, nie tylko jako pojedyncze liczby poza normą."
+      "body": "Interpretacja wyników badań w szerszym kontekście, nie tylko jako pojedyncze liczby poza normą.",
+      "href": "/baza-wiedzy/zacznij-tutaj/",
+      "linkLabel": "Artykuły: jak przygotować się do wizyty"
     },
     {
       "title": "Medycyna rodzinna",
-      "body": "Kompleksowa opieka dla pacjentów w każdym wieku, od diagnostyki po prowadzenie chorób przewlekłych."
+      "body": "Kompleksowa opieka dla pacjentów w każdym wieku, od diagnostyki po prowadzenie chorób przewlekłych.",
+      "href": "/baza-wiedzy/zacznij-tutaj/",
+      "linkLabel": "Artykuły: przygotowanie do wizyty"
     },
     {
       "title": "Zdrowie psychiczne",
-      "body": "Pierwszy kontakt i wsparcie przy stresie, wypaleniu i zaburzeniach snu. W cięższych objawach kierujemy do psychiatry lub psychoterapeuty."
+      "body": "Pierwszy kontakt i wsparcie przy stresie, wypaleniu i zaburzeniach snu. W cięższych objawach kierujemy do psychiatry lub psychoterapeuty.",
+      "href": "/baza-wiedzy/uklady/psychika/",
+      "linkLabel": "Temat: Psychika"
     },
     {
       "title": "Przewlekłe stany zapalne",
-      "body": "Ocena przyczyn podwyższonych wskaźników zapalnych (np. CRP, OB) i przewlekłych dolegliwości: wykluczanie chorób wymagających swoistego i nieswoistego leczenia (infekcje, choroby reumatyczne, jelitowe) oraz praca nad czynnikami stylu życia (masa ciała, palenie, sen, aktywność). Szukanie i usuwanie źródeł przewlekłego zapalenia w organizmie, nie tylko łagodzenie jego objawów."
+      "body": "Ocena przyczyn podwyższonych wskaźników zapalnych (np. CRP, OB) i przewlekłych dolegliwości: wykluczanie chorób wymagających swoistego i nieswoistego leczenia (infekcje, choroby reumatyczne, jelitowe) oraz praca nad czynnikami stylu życia (masa ciała, palenie, sen, aktywność). Szukanie i usuwanie źródeł przewlekłego zapalenia w organizmie, nie tylko łagodzenie jego objawów.",
+      "href": "/baza-wiedzy/co-mowi-nauka/",
+      "linkLabel": "Co mówi nauka? — dowody i kontrowersje"
     },
     {
       "title": "Choroby autoimmunologiczne",
-      "body": "Diagnostyka i prowadzenie schorzeń takich jak: choroby tarczycy (Hashimoto, Graves-Basedow); reumatyczne zapalenie stawów; nieswoiste choroby zapalne jelit (WZJG, ChLC), choroby dermatologiczne (np.: łuszczyca). Ponadto diagnostyka i leczenie chorób alergicznych (też związanych z nietolerancjami pokarmowymi)."
+      "body": "Diagnostyka i prowadzenie schorzeń takich jak: choroby tarczycy (Hashimoto, Graves-Basedow); reumatyczne zapalenie stawów; nieswoiste choroby zapalne jelit (WZJG, ChLC), choroby dermatologiczne (np.: łuszczyca). Ponadto diagnostyka i leczenie chorób alergicznych (też związanych z nietolerancjami pokarmowymi).",
+      "href": "/baza-wiedzy/co-mowi-nauka/",
+      "linkLabel": "Artykuły: co mówi nauka?"
     },
     {
       "title": "Choroby przewodu pokarmowego",
-      "body": "Wsparcie przy nieswoistych chorobach zapalnych jelit - WZJG, ChLC; eradykacja H.pylori; zapalenie żołądka; dysbioza bakteryjna - SIBO, IMO, SIFO, LIBO; zespół jelita drażliwego (IBS) oraz w przewlekłych dolegliwościach takich jak: zaparcia, wzdęcia, biegunki, nudności, niespecyficzne bóle brzucha."
+      "body": "Wsparcie przy nieswoistych chorobach zapalnych jelit - WZJG, ChLC; eradykacja H.pylori; zapalenie żołądka; dysbioza bakteryjna - SIBO, IMO, SIFO, LIBO; zespół jelita drażliwego (IBS) oraz w przewlekłych dolegliwościach takich jak: zaparcia, wzdęcia, biegunki, nudności, niespecyficzne bóle brzucha.",
+      "href": "/baza-wiedzy/uklady/pokarmowy/",
+      "linkLabel": "Temat: układ pokarmowy"
     },
     {
       "title": "Choroby narządu ruchu",
-      "body": "Diagnoza i leczenie dolegliwości układu mięśniowo-szkieletowego. Na przykład: ostre i przewlekłe bóle kręgosłupa, dyskopatie, rwa kulszowa i barkowa, zmiany zwyrodnieniowe stawów, zespoły przeciążeniowe (np. łokieć tenisisty, zespół cieśni nadgarstka, zapalenie Achillesa, zespół bolesnego barku), tzw \"zablokowania stawowe\", oraz wady postawy. Wykorzystanie podejścia funkcjonalnego, terapii manualnej, chiropraktyki."
+      "body": "Diagnoza i leczenie dolegliwości układu mięśniowo-szkieletowego. Na przykład: ostre i przewlekłe bóle kręgosłupa, dyskopatie, rwa kulszowa i barkowa, zmiany zwyrodnieniowe stawów, zespoły przeciążeniowe (np. łokieć tenisisty, zespół cieśni nadgarstka, zapalenie Achillesa, zespół bolesnego barku), tzw \"zablokowania stawowe\", oraz wady postawy. Wykorzystanie podejścia funkcjonalnego, terapii manualnej, chiropraktyki.",
+      "href": "/baza-wiedzy/uklady/aparat-ruchu/",
+      "linkLabel": "Temat: aparat ruchu (rwa kulszowa)"
     },
     {
       "title": "Choroby neurologiczne",
-      "body": "Profilaktyka chorób Parkinsona, Alzheimera oraz otępienia; różne rodzaje bóli głowy i migreny, neuralgie, zespoły bólowe kręgosłupa, wykorzystanie leków nootropowych oraz marihuany medycznej. Wielokierunkowa ocena bólu przewlekłego i wspólne wypracowanie planu, który realnie poprawia jakość życia."
+      "body": "Profilaktyka chorób Parkinsona, Alzheimera oraz otępienia; różne rodzaje bóli głowy i migreny, neuralgie, zespoły bólowe kręgosłupa, wykorzystanie leków nootropowych oraz marihuany medycznej. Wielokierunkowa ocena bólu przewlekłego i wspólne wypracowanie planu, który realnie poprawia jakość życia.",
+      "href": "/baza-wiedzy/uklady/nerwowy/",
+      "linkLabel": "Temat: układ nerwowy (bóle głowy)"
     },
     {
       "title": "Edukacja zdrowotna",
-      "body": "Przystępna edukacja pomagająca pacjentom rozumieć własne zdrowie oraz szerzyć świadomość w rodzinnym gronie."
+      "body": "Przystępna edukacja pomagająca pacjentom rozumieć własne zdrowie oraz szerzyć świadomość w rodzinnym gronie.",
+      "href": "/baza-wiedzy/zacznij-tutaj/",
+      "linkLabel": "Artykuły: jak oceniamy dowody i kiedy iść do lekarza"
     }
   ]
 }

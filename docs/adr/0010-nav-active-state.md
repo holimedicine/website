@@ -16,6 +16,9 @@
 - Amended: 2026-11-24 — a **Start** home link with a house icon now leads the
   desktop and mobile nav. It is marked `aria-current="page"` on `/`; the
   scroll-spy still owns the `location` state for the homepage sections.
+- Amended: 2026-12-21 — **Zakres opieki** moved from the `/#zakres` homepage
+  section to the `/zakres-opieki/` subpage and left the scroll-spy list; see
+  ADR 0039.
 
 ## Context
 

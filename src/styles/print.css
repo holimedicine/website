@@ -69,7 +69,8 @@
   .prod-card-more,
   .kb-card-action,
   .kb-tag-filter,
-  .kb-tag-status {
+  .kb-tag-status,
+  .zakres-index {
     display: none !important;
   }
 
@@ -270,8 +271,7 @@
   .kb-video-category-grid,
   .collab-grid,
   .profiles-grid,
-  .phil-grid,
-  .services-grid {
+  .phil-grid {
     display: block;
   }
 
@@ -281,7 +281,7 @@
   .kb-video-category-tile,
   .collab-card,
   .profile-card,
-  .service-item,
+  .zakres-item,
   .phil-card {
     break-inside: avoid;
     border: 0;
@@ -298,7 +298,7 @@
   .kb-video-category-tile .kb-video-category-title,
   .collab-card h3,
   .profile-card h3,
-  .service-item h3,
+  .zakres-item h2,
   .phil-card h3 {
     margin: 0;
     padding: 0;
@@ -310,7 +310,7 @@
   .kb-card p,
   .collab-card p,
   .profile-card p,
-  .service-item p,
+  .zakres-item p,
   .phil-card p {
     margin: 2pt 0 0;
     padding: 0;

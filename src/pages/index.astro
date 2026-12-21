@@ -175,19 +175,17 @@ const profiles = about.profiles.map((profile) => ({
     </div>
   </section>
 
-  <!-- ZAKRES OPIEKI -->
+  <!-- ZAKRES OPIEKI (zwiastun strony /zakres-opieki/, ADR 0039) -->
   <section class="section site-container" id="zakres">
     <div class="section-head reveal">
       <p class="eyebrow">{zakres.eyebrow}</p>
       <h2>{zakres.heading}</h2>
+      {zakres.lead && <p>{zakres.lead}</p>}
     </div>
-    <div class="services-grid reveal">
-      {zakres.items.map((item) => (
-        <div class="service-item">
-          <h3>{item.title}</h3>
-          <p>{item.body}</p>
-        </div>
-      ))}
+    <div class="hero-actions reveal">
+      <a class="btn-primary" href={withBase('/zakres-opieki/')}>
+        Zobacz pełny zakres opieki →
+      </a>
     </div>
   </section>
 

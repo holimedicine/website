@@ -628,37 +628,50 @@
     }
   }
 
-  /* SERVICES (homepage scope-of-care tiles) */
-  .services-grid {
-    @apply grid grid-cols-3 gap-6;
+  /* ZAKRES OPIEKI (dedicated page, ADR 0039) */
+  .zakres-index {
+    @apply mb-12 rounded-2xl border border-line bg-bg-soft px-6 py-6;
   }
-  .service-item {
-    @apply rounded-2xl border border-line bg-bg-card px-6 py-7 transition duration-300;
-    box-shadow: 0 12px 30px rgba(27, 58, 75, 0.05);
+  .zakres-index ul {
+    @apply m-0 grid list-none gap-x-8 gap-y-2 p-0;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   }
-  .service-item:hover,
-  .service-item:focus-within {
-    @apply border-accent-soft;
-    transform: translateY(-2px);
+  .zakres-index a {
+    @apply font-semibold text-accent-strong;
   }
-  .service-item h3 {
-    @apply mb-2.5 text-[1.05rem] text-accent-strong;
+  .zakres-index a:hover {
+    @apply underline;
   }
-  .service-item p {
-    @apply m-0 text-[0.88rem] text-text-muted;
+  .zakres-list {
+    @apply grid max-w-[820px] gap-10;
   }
-  @media (max-width: 760px) {
-    .services-grid {
-      @apply grid-cols-1;
-    }
+  .zakres-item {
+    @apply border-t border-line pt-8;
+    scroll-margin-top: 6rem;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .service-item,
-    .service-item:hover,
-    .service-item:focus-within {
-      @apply transition-none;
-      transform: none;
-    }
+  .zakres-item:first-child {
+    @apply border-t-0 pt-0;
+  }
+  .zakres-item h2 {
+    @apply mb-3 text-[1.35rem] text-accent-strong;
+  }
+  .zakres-item p {
+    @apply m-0 max-w-[760px] text-text-muted;
+  }
+  .zakres-item p + p {
+    @apply mt-3;
+  }
+  .zakres-link {
+    @apply inline-flex items-center gap-2 font-semibold text-accent-strong;
+  }
+  .zakres-link:hover {
+    @apply underline;
+  }
+  .zakres-cta {
+    @apply mt-14 max-w-[820px] border-t border-line pt-10;
+  }
+  .zakres-cta p {
+    @apply m-0 mb-5 max-w-[640px] text-text-muted;
   }
 
   /* RECIPES */

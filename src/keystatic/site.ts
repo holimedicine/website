@@ -116,6 +116,12 @@ export const zakres = singleton({
   schema: {
     eyebrow: eyebrowField('Zakres opieki'),
     heading: headingField('W czym możemy pomóc'),
+    lead: fields.text({
+      label: 'Wstęp',
+      description:
+        'Krótki opis pod nagłówkiem — widoczny też w zwiastunie „Zakres opieki” na stronie głównej.',
+      multiline: true,
+    }),
     items: fields.array(
       fields.object({
         title: fields.text({
@@ -125,6 +131,15 @@ export const zakres = singleton({
         body: fields.text({
           label: 'Opis',
           multiline: true,
+        }),
+        href: fields.text({
+          label: 'Link do powiązanej treści (opcjonalnie)',
+          description:
+            'Adres w obrębie strony, np. /baza-wiedzy/zywienie/. Zostaw puste, jeśli nie ma dokąd linkować.',
+        }),
+        linkLabel: fields.text({
+          label: 'Etykieta linku',
+          description: 'Tekst linku widoczny pod opisem usługi.',
         }),
       }),
       {

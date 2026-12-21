@@ -9,6 +9,9 @@
   `src/assets/images/o-nas` and is optimized; see ADR 0030.
 - Amended: 2026-12-15 — added the optional Google Calendar work schedule to the
   contact singleton; see ADR 0036.
+- Amended: 2026-12-21 — the `zakres` singleton now backs the dedicated
+  `/zakres-opieki/` page plus a homepage teaser, instead of a homepage
+  section; see ADR 0039.
 
 ## Context
 

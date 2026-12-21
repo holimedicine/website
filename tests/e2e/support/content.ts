@@ -529,6 +529,44 @@ export function readContactPage(): ContactPage {
   };
 }
 
+export type ScopeOfCareItem = {
+  title: string;
+  body: string;
+  href?: string;
+  linkLabel?: string;
+};
+
+export type ScopeOfCarePage = {
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  items: ScopeOfCareItem[];
+};
+
+export function readScopeOfCarePage(): ScopeOfCarePage {
+  const file = path.join(CONTENT_ROOT, 'zakres', 'index.json');
+  const data = JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, unknown>;
+
+  const items = Array.isArray(data.items)
+    ? data.items.map((item) => {
+        const record = (item ?? {}) as Record<string, unknown>;
+        return {
+          title: String(record.title ?? ''),
+          body: String(record.body ?? ''),
+          href: record.href ? String(record.href) : undefined,
+          linkLabel: record.linkLabel ? String(record.linkLabel) : undefined,
+        };
+      })
+    : [];
+
+  return {
+    eyebrow: String(data.eyebrow ?? ''),
+    heading: String(data.heading ?? ''),
+    lead: String(data.lead ?? ''),
+    items,
+  };
+}
+
 export type ProfileGalleryItem = {
   image: string;
   alt?: string;

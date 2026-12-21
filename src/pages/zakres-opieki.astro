@@ -1,0 +1,79 @@
+---
+import { getEntry } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { withBase } from '../utils/url';
+
+const entry = await getEntry('zakres', 'index');
+
+if (!entry) {
+  throw new Error('Brak treści strony Zakres opieki w CMS.');
+}
+
+const content = entry.data;
+
+const slugify = (value: string) =>
+  value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/ł/g, 'l')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+const items = content.items.map((item) => ({
+  ...item,
+  slug: slugify(item.title),
+}));
+---
+
+<SiteLayout
+  title="Zakres opieki — w czym możemy pomóc | Holimedicine"
+  description="Zakres opieki lekarskiej w Holimedicine: profilaktyka i medycyna stylu życia, choroby metaboliczne, przewodu pokarmowego, ruchu i neurologiczne, wsparcie żywieniowe oraz diagnostyka laboratoryjna."
+>
+  <PageHeader
+    eyebrow={content.eyebrow}
+    title={content.heading}
+    lead={content.lead || undefined}
+    compact
+  />
+
+  <section class="section site-container page-body-tight">
+    <nav class="zakres-index" aria-label="Spis usług">
+      <h2 class="sub-title">Spis usług</h2>
+      <ul>
+        {items.map((item) => (
+          <li>
+            <a href={`#${item.slug}`}>{item.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="zakres-list reveal">
+      {items.map((item) => (
+        <article class="zakres-item" id={item.slug}>
+          <h2>{item.title}</h2>
+          <p>{item.body}</p>
+          {item.href && (
+            <p>
+              <a class="zakres-link" href={withBase(item.href)}>
+                {item.linkLabel ?? 'Czytaj powiązane artykuły'} →
+              </a>
+            </p>
+          )}
+        </article>
+      ))}
+    </div>
+
+    <div class="zakres-cta">
+      <p>
+        Nie masz pewności, który obszar dotyczy Twojej sytuacji? Skontaktuj się z nami — podpowiemy
+        dalsze kroki.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href={withBase('/#kontakt')}>Umów wizytę</a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

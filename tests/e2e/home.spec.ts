@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { readContactPage } from './support/content';
+import { readContactPage, readScopeOfCarePage } from './support/content';
 
 const contact = readContactPage();
+const scopeOfCare = readScopeOfCarePage();
 
 test('renders all homepage sections and hero links', async ({ page }) => {
   await page.goto('./');
@@ -9,6 +10,13 @@ test('renders all homepage sections and hero links', async ({ page }) => {
   for (const id of ['o-nas', 'podejscie', 'zakres', 'kontakt']) {
     await expect(page.locator(`#${id}`)).toBeVisible();
   }
+
+  // Zakres opieki is only a teaser linking to its dedicated page (ADR 0039).
+  const zakresTeaser = page.locator('#zakres');
+  await expect(zakresTeaser.locator('h2')).toHaveText(scopeOfCare.heading);
+  await expect(zakresTeaser).toContainText(scopeOfCare.lead);
+  await expect(zakresTeaser.locator('article')).toHaveCount(0);
+  await expect(zakresTeaser.locator('a[href="/zakres-opieki/"]')).toBeVisible();
 
   await expect(page.locator('.hero-banner')).toBeVisible();
   await expect(page.locator('.hero-banner h1')).toContainText('Holimedicine');
@@ -161,9 +169,11 @@ test('scroll-spy marks the current section and clears on contact', async ({ page
 
   const locationLinks = page.locator('[data-nav-section][aria-current="location"]');
 
-  await page.evaluate(() => document.getElementById('zakres')?.scrollIntoView());
-  await expect(page.locator('[data-nav-section="zakres"][aria-current="location"]')).toHaveCount(2);
+  await page.evaluate(() => document.getElementById('podejscie')?.scrollIntoView());
+  await expect(page.locator('[data-nav-section="podejscie"][aria-current="location"]')).toHaveCount(2);
   await expect(locationLinks).toHaveCount(2);
+  // Zakres opieki is a separate page now, not a homepage scroll-spy section.
+  await expect(page.locator('[data-nav-section="zakres"]')).toHaveCount(0);
 
   await page.evaluate(() => document.getElementById('kontakt')?.scrollIntoView());
   await expect(locationLinks).toHaveCount(0);

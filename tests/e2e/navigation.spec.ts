@@ -14,6 +14,7 @@ const modulePages = [
   { path: 'baza-wiedzy/', nav: 'baza-wiedzy' },
   { path: 'przepisy/', nav: 'przepisy' },
   { path: 'wspolpraca/', nav: 'wspolpraca' },
+  { path: 'zakres-opieki/', nav: 'zakres-opieki' },
 ];
 
 for (const { path, nav } of modulePages) {

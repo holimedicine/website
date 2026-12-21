@@ -229,11 +229,14 @@ const zakres = defineCollection({
   schema: z.object({
     eyebrow: z.string().default('Zakres opieki'),
     heading: z.string().default('W czym możemy pomóc'),
+    lead: z.string().default(''),
     items: z
       .array(
         z.object({
           title: z.string(),
           body: z.string(),
+          href: z.string().optional(),
+          linkLabel: z.string().optional(),
         })
       )
       .default([]),

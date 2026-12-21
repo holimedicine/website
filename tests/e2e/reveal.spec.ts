@@ -19,6 +19,7 @@ const pages = [
   'baza-wiedzy/suplementy/',
   'przepisy/',
   'wspolpraca/',
+  'zakres-opieki/',
 ];
 
 const scrollThrough = async (page: Page) => {
@@ -90,15 +91,15 @@ test.describe('scroll reveal on a small phone', () => {
       .toBe('1');
   });
 
-  test('reveals the homepage service grid', async ({ page }) => {
-    await page.goto('./');
+  test('reveals the scope-of-care list', async ({ page }) => {
+    await page.goto('zakres-opieki/');
 
-    const grid = page.locator('.services-grid');
-    await grid.evaluate((element) => element.scrollIntoView({ block: 'start' }));
+    const list = page.locator('.zakres-list');
+    await list.evaluate((element) => element.scrollIntoView({ block: 'start' }));
 
-    await expect(grid).toHaveClass(/reveal-visible/);
+    await expect(list).toHaveClass(/reveal-visible/);
     await expect
-      .poll(() => grid.evaluate((element) => getComputedStyle(element).opacity))
+      .poll(() => list.evaluate((element) => getComputedStyle(element).opacity))
       .toBe('1');
   });
 });
