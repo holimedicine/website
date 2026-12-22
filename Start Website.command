@@ -19,12 +19,24 @@ if [ ! -f .env ]; then
   echo "   Copy .env.example to .env and fill in the GitHub App values."
 fi
 
+# Never start a second server on another port: an existing dev server on 4321
+# already serves the latest content and a duplicate would hide which URL is
+# actually being viewed (and can show a stale tab).
+if curl -fsS -o /dev/null "http://localhost:4321/"; then
+  echo "-> A local server is already running at http://localhost:4321/"
+  echo "   Opening it in your browser..."
+  open "http://localhost:4321/"
+  sleep 3
+  exit 0
+fi
+
 echo
 echo "-> Local site:     http://localhost:4321/"
 echo "-> Content editor: http://localhost:4321/keystatic/"
 echo "   Press Ctrl+C to stop."
 echo
 
+open "http://localhost:4321/"
 npm run dev
 
 echo

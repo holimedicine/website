@@ -281,6 +281,14 @@ const keystaticDevHost = {
 export default defineConfig({
   site: 'https://holimedicine.eu',
   base,
+  // Local content changes should show up on the next reload instead of being
+  // served from the browser's heuristic cache (a stale tab used to make local
+  // pages look older than the deployed site).
+  server: {
+    headers: {
+      'Cache-Control': 'no-store',
+    },
+  },
   // Legacy top-level supplements URL, now nested in Baza wiedzy (ADR 0027).
   // Static output can only emit a meta-refresh page (HTTP 200 + noindex +
   // canonical), not a real 301; the fragment of old deep links is dropped.
