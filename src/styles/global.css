@@ -209,6 +209,7 @@
   }
   .nav-search {
     @apply inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line px-3 py-2 text-[0.78rem] font-medium text-text-muted transition-colors whitespace-nowrap;
+    background: rgba(58, 125, 113, 0.2);
   }
   .nav-search svg {
     @apply h-3.5 w-3.5;
@@ -217,6 +218,7 @@
   .nav-search:focus-visible,
   .nav-search[aria-current] {
     @apply border-accent-soft text-text-primary;
+    background: rgba(58, 125, 113, 0.3);
   }
   .nav-toggle {
     @apply hidden min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center border-none bg-transparent text-[1.4rem] leading-none text-text-primary;
