@@ -1,6 +1,11 @@
 import { collection, fields, singleton } from '@keystatic/core';
 import { block } from '@keystatic/core/content-components';
-import { contentIcon, contentImage, normalizeImageFilename } from './content-components';
+import {
+  contentIcon,
+  contentImage,
+  contentNutraTable,
+  normalizeImageFilename,
+} from './content-components';
 import { authorField, eyebrowField, headingField, orderField, slugTitle } from './fields';
 
 type ImageConfig = {
@@ -23,12 +28,15 @@ const filmImages: ImageConfig = {
   publicPath: '/src/assets/images/kacik-filmowy/',
 };
 
-const createContentField = (images: ImageConfig) =>
+const createContentField = (images: ImageConfig, includeNutraTable = false) =>
   fields.mdx({
     label: 'Treść',
     components: {
       Obraz: contentImage(images),
       Ikona: contentIcon(images),
+      // The structured nutraceutical table is only offered in regular
+      // articles (see `leczenie-zaburzen-lipidowych`); corners do not need it.
+      ...(includeNutraTable ? { TabelaNutraceutykow: contentNutraTable() } : {}),
       YouTube: block({
         label: 'Film YouTube',
         description:
@@ -77,7 +85,7 @@ const createContentField = (images: ImageConfig) =>
     },
   });
 
-const createArticleFields = (images: ImageConfig) => ({
+const createArticleFields = (images: ImageConfig, includeNutraTable = false) => ({
   title: slugTitle(
     'Tytuł',
     'Identyfikator jest częścią adresu artykułu. Zmiana zmienia link do artykułu.'
@@ -121,7 +129,7 @@ const createArticleFields = (images: ImageConfig) => ({
     description:
       'Kategoria książki w Kąciku czytelniczym, np. „Ruch”, „Zdrowie”, „Rodzicielstwo”. Wpisz jedną z istniejących wartości — po tagach filtrują się karty w kąciku. Dla zwykłych artykułów pozostaw puste.',
   }),
-  content: createContentField(images),
+  content: createContentField(images, includeNutraTable),
 });
 
 export const bazaWiedzyPage = singleton({
@@ -225,7 +233,7 @@ export const edukacja = collection({
       collection: 'sekcjeBazyWiedzy',
       validation: { isRequired: true },
     }),
-    ...createArticleFields(articleImages),
+    ...createArticleFields(articleImages, true),
   },
 });
 

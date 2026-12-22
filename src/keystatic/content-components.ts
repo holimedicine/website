@@ -85,6 +85,86 @@ export function contentImage({ directory, publicPath }: ContentAssets) {
 }
 
 /**
+ * Structured nutraceutical recommendation table: groups of rows with dosage,
+ * expected LDL-C reduction and ESC/ACC/AHA recommendation class and level.
+ * Rendered by `ContentNutraTable.astro`; styles live in `global.css`
+ * (`.holi-nutra-table`), not in the MDX body — Keystatic cannot parse raw
+ * HTML/`style` blocks inside article content.
+ */
+export function contentNutraTable() {
+  return block({
+    label: 'Tabela nutraceutyków',
+    description:
+      'Tabela rekomendacji: grupy nutraceutyków i ich wiersze z dawkowaniem, oczekiwaną redukcją LDL-C, klasą i poziomem rekomendacji. Nagłówek i tekst przed tabelą dopisz osobno w treści.',
+    schema: {
+      groups: fields.array(
+        fields.object({
+          heading: fields.text({
+            label: 'Nagłówek grupy',
+            description: 'Wiersz kategorii na całą szerokość tabeli, np. „Inhibitory wchłaniania cholesterolu z jelit”.',
+            validation: { isRequired: true },
+          }),
+          rows: fields.array(
+            fields.object({
+              name: fields.text({
+                label: 'Nazwa',
+                validation: { isRequired: true },
+              }),
+              nameNote: fields.text({
+                label: 'Dopisek pod nazwą (opcjonalnie)',
+                description: 'Np. „(beta-glukan, psyllium, glukomannan)”. Zostaw puste, aby go nie pokazywać.',
+              }),
+              dosage: fields.text({
+                label: 'Rekomendowane dawkowanie',
+                validation: { isRequired: true },
+              }),
+              dosageNote: fields.text({
+                label: 'Dopisek pod dawką (opcjonalnie)',
+                description: 'Np. „(frakcje polifenoli, BPF)”. Zostaw puste, aby go nie pokazywać.',
+              }),
+              reduction: fields.text({
+                label: 'Oczekiwana redukcja LDL-C',
+                validation: { isRequired: true },
+              }),
+              recommendationClass: fields.select({
+                label: 'Klasa rekomendacji',
+                options: [
+                  { label: 'Klasa I', value: 'I' },
+                  { label: 'Klasa IIa', value: 'IIa' },
+                ],
+                defaultValue: 'I',
+              }),
+              recommendationLevel: fields.select({
+                label: 'Poziom rekomendacji',
+                options: [
+                  { label: 'Poziom A', value: 'A' },
+                  { label: 'Poziom B', value: 'B' },
+                ],
+                defaultValue: 'A',
+              }),
+              highlighted: fields.checkbox({
+                label: 'Wyróżniony wiersz',
+                description: 'Podświetla wiersz na stronie, np. bergamotę.',
+                defaultValue: false,
+              }),
+            }),
+            {
+              label: 'Wiersze',
+              itemLabel: (props) => props.fields.name.value || 'Wiersz',
+            }
+          ),
+        }),
+        {
+          label: 'Grupy',
+          description: 'Kolejność grup i wierszy na stronie. Przeciągnij, aby zmienić kolejność.',
+          itemLabel: (props) => props.fields.heading.value || 'Grupa',
+        }
+      ),
+    },
+  });
+}
+
+/**
  * Small icon that sits inline inside a sentence. Editors can pick one of the
  * built-in icons or upload their own SVG/PNG, which overrides the preset.
  */

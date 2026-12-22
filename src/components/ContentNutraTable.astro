@@ -1,0 +1,78 @@
+---
+interface NutraRow {
+  name: string;
+  nameNote?: string;
+  dosage: string;
+  dosageNote?: string;
+  reduction: string;
+  recommendationClass?: string;
+  recommendationLevel?: string;
+  highlighted?: boolean;
+}
+
+interface NutraGroup {
+  heading: string;
+  rows: NutraRow[];
+}
+
+interface Props {
+  groups?: NutraGroup[];
+}
+
+const { groups = [] } = Astro.props;
+---
+
+<div class="holi-table-wrap">
+  <table class="holi-nutra-table">
+    <thead>
+      <tr>
+        <th scope="col">Nazwa</th>
+        <th scope="col">Rekomendowane dawkowanie</th>
+        <th scope="col">Oczekiwana redukcja LDL-C</th>
+        <th scope="col">Klasa rekomendacji</th>
+        <th scope="col">Poziom rekomendacji</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        groups.map((group) => (
+          <>
+            <tr class="holi-cat-row">
+              <td colspan="5">{group.heading}</td>
+            </tr>
+            {(group.rows ?? []).map((row) => (
+              <tr class:list={['holi-data-row', row.highlighted && 'holi-row-highlight']}>
+                <td>
+                  <span class="holi-name">{row.name}</span>
+                  {row.nameNote && <span class="holi-sub">{row.nameNote}</span>}
+                </td>
+                <td>
+                  {row.dosage}
+                  {row.dosageNote && <span class="holi-sub">{row.dosageNote}</span>}
+                </td>
+                <td>{row.reduction}</td>
+                <td>
+                  {row.recommendationClass && (
+                    <span
+                      class:list={[
+                        'holi-badge',
+                        row.recommendationClass === 'I' ? 'holi-badge-i' : 'holi-badge-iia',
+                      ]}
+                    >
+                      {row.recommendationClass}
+                    </span>
+                  )}
+                </td>
+                <td>
+                  {row.recommendationLevel && (
+                    <span class="holi-level">{row.recommendationLevel}</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
