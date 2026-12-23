@@ -45,6 +45,23 @@ const profiles = about.profiles.map((profile) => ({
   <!-- HERO -->
   <HeroBanner />
 
+  <!-- PODEJŚCIE -->
+  <section class="section site-container" id="podejscie">
+    <div class="section-head reveal">
+      <p class="eyebrow">{podejscie.eyebrow}</p>
+      <h2>{podejscie.heading}</h2>
+      <ApproachIntro />
+    </div>
+    <div class="phil-grid">
+      {podejscie.pillars.map((pillar) => (
+        <div class="phil-card reveal">
+          <h3>{pillar.title}</h3>
+          <p>{pillar.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
   <!-- O NAS -->
   <section class="section site-container" id="o-nas">
     <div class="section-head reveal">
@@ -157,23 +174,6 @@ const profiles = about.profiles.map((profile) => ({
       </div>
     </dialog>
   ))}
-
-  <!-- PODEJŚCIE -->
-  <section class="section site-container" id="podejscie">
-    <div class="section-head reveal">
-      <p class="eyebrow">{podejscie.eyebrow}</p>
-      <h2>{podejscie.heading}</h2>
-      <ApproachIntro />
-    </div>
-    <div class="phil-grid">
-      {podejscie.pillars.map((pillar) => (
-        <div class="phil-card reveal">
-          <h3>{pillar.title}</h3>
-          <p>{pillar.body}</p>
-        </div>
-      ))}
-    </div>
-  </section>
 
   <!-- ZAKRES OPIEKI (zwiastun strony /zakres-opieki/, ADR 0039) -->
   <section class="section site-container" id="zakres">

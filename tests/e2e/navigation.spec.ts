@@ -135,6 +135,10 @@ test('shows the refreshed nav labels and CTA plus', async ({ page }) => {
   await page.goto('./');
 
   const desktopNav = page.locator('.nav-links');
+  const firstLabels = await desktopNav
+    .locator('a')
+    .evaluateAll((els) => els.slice(0, 3).map((el) => el.textContent?.trim()));
+  expect(firstLabels).toEqual(['Start', 'Medycyna holistyczna', 'O nas']);
   await expect(desktopNav.getByRole('link', { name: 'Medycyna holistyczna' })).toBeVisible();
   await expect(desktopNav.getByRole('link', { name: 'Baza wiedzy' })).toBeVisible();
   await expect(page.locator('.nav-cta .cta-plus')).toHaveCount(1);

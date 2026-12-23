@@ -7,7 +7,7 @@ const scopeOfCare = readScopeOfCarePage();
 test('renders all homepage sections and hero links', async ({ page }) => {
   await page.goto('./');
 
-  for (const id of ['o-nas', 'podejscie', 'zakres', 'kontakt']) {
+  for (const id of ['podejscie', 'o-nas', 'zakres', 'kontakt']) {
     await expect(page.locator(`#${id}`)).toBeVisible();
   }
 
@@ -61,7 +61,7 @@ test('keeps the first section close to the hero', async ({ page }) => {
   await page.goto('./');
 
   const paddingTop = await page
-    .locator('#o-nas')
+    .locator('#podejscie')
     .evaluate((el) => parseFloat(getComputedStyle(el).paddingTop));
 
   expect(paddingTop).toBeLessThanOrEqual(56);

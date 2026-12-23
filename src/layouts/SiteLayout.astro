@@ -114,7 +114,7 @@ const printPath = normalizePath(canonicalPath ?? Astro.url.pathname);
       );
     }
 
-    const sectionIds = ['o-nas', 'podejscie', 'kontakt'];
+    const sectionIds = ['podejscie', 'o-nas', 'kontakt'];
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el) => el !== null);
