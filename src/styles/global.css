@@ -1094,6 +1094,10 @@
   .youtube-embed-frame {
     @apply relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-line bg-bg-elevated;
   }
+  /* Shorts are vertical (9:16); cap the width so two-per-row stays readable. */
+  .youtube-embed--short .youtube-embed-frame {
+    @apply mx-auto aspect-[9/16] max-w-[320px];
+  }
   .youtube-embed-frame iframe {
     @apply absolute inset-0 h-full w-full border-0;
   }

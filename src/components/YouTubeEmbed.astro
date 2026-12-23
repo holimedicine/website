@@ -1,14 +1,17 @@
 ---
 interface Props {
-  /** YouTube video ID from `watch?v=...` or `youtu.be/...`. */
+  /** YouTube video ID from `watch?v=...`, `youtu.be/...` or `/shorts/...`. */
   id: string;
   /** Accessible title announced by screen readers. */
   title: string;
   /** Optional one-sentence description shown under the player. */
   description?: string;
+  /** `standard` renders a 16:9 player; `short` renders a vertical 9:16 Short. */
+  format?: 'standard' | 'short';
 }
 
-const { id, title, description } = Astro.props;
+const { id, title, description, format = 'standard' } = Astro.props;
+const isShort = format === 'short';
 
 if (!/^[A-Za-z0-9_-]{11}$/.test(id)) {
   throw new Error(
@@ -20,7 +23,7 @@ const embedSrc = `https://www.youtube-nocookie.com/embed/${id}`;
 const watchHref = `https://www.youtube.com/watch?v=${id}`;
 ---
 
-<figure class="youtube-embed">
+<figure class:list={['youtube-embed', isShort && 'youtube-embed--short']}>
   <div class="youtube-embed-frame">
     <iframe
       src={embedSrc}

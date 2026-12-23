@@ -5,6 +5,7 @@ type VideoEmbed = {
   id: string;
   title: string;
   description: string | undefined;
+  format: string | undefined;
 };
 
 const parseVideoEmbeds = (body: string): VideoEmbed[] =>
@@ -13,7 +14,8 @@ const parseVideoEmbeds = (body: string): VideoEmbed[] =>
       const id = attributes.match(/\bid="([^"]*)"/)?.[1];
       const title = attributes.match(/\btitle="([^"]*)"/)?.[1];
       const description = attributes.match(/\bdescription="([^"]*)"/)?.[1];
-      return id && title ? { id, title, description } : null;
+      const format = attributes.match(/\bformat="([^"]*)"/)?.[1];
+      return id && title ? { id, title, description, format } : null;
     })
     .filter((video): video is VideoEmbed => video !== null);
 
@@ -75,7 +77,7 @@ test('renders every YouTube component as a lazy nocookie player with a fallback 
         const { width, height } = element.getBoundingClientRect();
         return width / height;
       });
-      expect(ratio).toBeCloseTo(16 / 9, 1);
+      expect(ratio).toBeCloseTo(video.format === 'short' ? 9 / 16 : 16 / 9, 1);
     }
   }
 });

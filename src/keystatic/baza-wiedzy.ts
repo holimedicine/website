@@ -63,6 +63,16 @@ const createContentField = (images: ImageConfig, includeNutraTable = false) =>
             description:
               'Jedno zdanie widoczne pod filmem, nad linkiem do YouTube. Podaj autora lub nazwę kanału, np. „Położna Maria Lepucka pokazuje…”.',
           }),
+          format: fields.select({
+            label: 'Format filmu',
+            description:
+              '„Standardowy” dla filmów poziomych (16:9). „Krótki pionowy” dla Shortsów z adresu /shorts/ (9:16).',
+            options: [
+              { label: 'Standardowy (16:9)', value: 'standard' },
+              { label: 'Krótki pionowy (9:16)', value: 'short' },
+            ],
+            defaultValue: 'standard',
+          }),
         },
       }),
     },

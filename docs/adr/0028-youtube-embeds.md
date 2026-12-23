@@ -59,3 +59,12 @@ Print styles keep the description and hide only the arrow glyph.
 The Kącik filmowy category pages also render `YouTube` blocks, so the test in
 `tests/e2e/youtube-embed.spec.ts` now checks film categories as well as
 articles and asserts the rendered description.
+
+## Amendment (2026-12-23) — vertical Shorts (`format="short"`)
+
+The block gained an optional `format` field (`standard` by default, `short`
+for vertical Shorts from `/shorts/` URLs). A `short` embed renders a 9:16
+frame capped at 320px wide (`.youtube-embed--short` in `global.css`) instead
+of 16:9, so vertical videos are not pillarboxed. Existing entries without
+`format` keep the 16:9 rendering. The E2E test reads `format` from the MDX
+and asserts the matching aspect ratio.
