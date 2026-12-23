@@ -1,0 +1,19 @@
+---
+import ContentIcon from './ContentIcon.astro';
+
+interface Props {
+  /** Main educational disclaimer text (editable in Keystatic). */
+  text: string;
+  /** Optional article-specific addition shown after the main text, without duplicating it. */
+  note?: string | null;
+}
+
+const { text, note } = Astro.props;
+const extra = note?.trim();
+const fullText = extra ? `${text.trim()} ${extra}` : text;
+---
+
+<p class="kb-disclaimer">
+  <ContentIcon preset="info" />
+  <span>{fullText}</span>
+</p>

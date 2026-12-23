@@ -16,6 +16,7 @@ export type ContentEntry = {
   tag?: string;
   section: string;
   topic?: string;
+  disclaimerNote?: string;
   status: 'published' | 'draft';
   hasContent: boolean;
   /** Raw body without frontmatter, used by content-driven search tests. */
@@ -109,6 +110,7 @@ function readEntries(collection: ArticleCollection): ContentEntry[] {
         tag: data.tag ? String(data.tag) : undefined,
         section: String(data.section ?? ''),
         topic: data.topic ? String(data.topic) : undefined,
+        disclaimerNote: data.disclaimerNote ? String(data.disclaimerNote) : undefined,
         status: data.status === 'draft' ? ('draft' as const) : ('published' as const),
         hasContent: hasBody(source),
         body: bodyOf(source),

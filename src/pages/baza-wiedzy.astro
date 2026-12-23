@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import EducationalDisclaimer from '../components/EducationalDisclaimer.astro';
 import { loadKnowledgeBase, sectionHref, sectionNumber } from '../utils/knowledge';
 import { withBase } from '../utils/url';
 
@@ -67,7 +68,7 @@ const page = pageEntry.data;
     </div>
 
     <div class="kb-hub-footer reveal">
-      <p class="kb-disclaimer">{page.disclaimer}</p>
+      <EducationalDisclaimer text={page.disclaimer} />
     </div>
   </section>
 </SiteLayout>

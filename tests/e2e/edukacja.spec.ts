@@ -75,4 +75,5 @@ test('old #edukacja-* deep links redirect to the article page', async ({ page })
 test('shows the educational disclaimer', async ({ page }) => {
   await page.goto('edukacja/');
   await expect(page.locator('.kb-disclaimer')).toHaveText(knowledgePage.disclaimer);
+  await expect(page.locator('.kb-disclaimer .content-icon svg')).toHaveCount(1);
 });

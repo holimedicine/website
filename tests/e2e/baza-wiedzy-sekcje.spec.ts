@@ -251,7 +251,11 @@ test('an article page shows the title, author, content and breadcrumbs', async (
   await expect(page.locator('.page-header h1')).toHaveText(article.title);
   await expect(page.locator('.kb-article-meta')).toContainText(article.author ?? '');
   await expect(page.locator('.kb-article-content')).not.toBeEmpty();
-  await expect(page.locator('.kb-disclaimer')).toHaveText(knowledgePage.disclaimer);
+  const expectedDisclaimer = article.disclaimerNote
+    ? `${knowledgePage.disclaimer} ${article.disclaimerNote}`
+    : knowledgePage.disclaimer;
+  await expect(page.locator('.kb-disclaimer')).toHaveText(expectedDisclaimer);
+  await expect(page.locator('.kb-disclaimer .content-icon svg')).toHaveCount(1);
 
   const breadcrumbs = page.locator('.kb-breadcrumbs li');
   await expect(breadcrumbs.first()).toContainText('Baza wiedzy');

@@ -1693,7 +1693,10 @@
     @apply mb-5;
   }
   .kb-disclaimer {
-    @apply mt-10 rounded-xl border border-line bg-bg-soft px-4 py-3 text-[0.82rem] text-text-muted;
+    @apply mt-10 flex items-start gap-2.5 rounded-xl border border-line bg-bg-soft px-4 py-3 text-[0.82rem] text-text-muted;
+  }
+  .kb-disclaimer .content-icon {
+    @apply mt-[0.12em] h-[1.3em] w-[1.3em] shrink-0;
   }
 
   /* ARTICLE TABLE OF CONTENTS */

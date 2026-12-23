@@ -129,6 +129,12 @@ const createArticleFields = (images: ImageConfig, includeNutraTable = false) => 
     description:
       'Kategoria książki w Kąciku czytelniczym, np. „Ruch”, „Zdrowie”, „Rodzicielstwo”. Wpisz jedną z istniejących wartości — po tagach filtrują się karty w kąciku. Dla zwykłych artykułów pozostaw puste.',
   }),
+  disclaimerNote: fields.text({
+    label: 'Dopisek do zastrzeżenia edukacyjnego (opcjonalnie)',
+    description:
+      'Dodatkowa informacja dopisywana po głównym zastrzeżeniu w ramce z ikoną informacji na dole artykułu, np. kiedy zadzwonić pod 112. Nie powtarzaj treści głównego zastrzeżenia.',
+    multiline: true,
+  }),
   content: createContentField(images, includeNutraTable),
 });
 

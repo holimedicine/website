@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
+import EducationalDisclaimer from '../../../components/EducationalDisclaimer.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ArticleCard from '../../../components/ArticleCard.astro';
 import ContentRenderer from '../../../components/ContentRenderer.astro';
@@ -204,7 +205,7 @@ const Content = article ? (await render(article)).Content : undefined;
               <ContentRenderer Content={Content} />
             </div>
 
-            <p class="kb-disclaimer">{disclaimer}</p>
+            <EducationalDisclaimer text={disclaimer} note={article.data.disclaimerNote} />
           </div>
         </div>
       </article>

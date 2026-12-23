@@ -83,7 +83,8 @@ test('renders every Ikona component inline with a preset SVG or an uploaded icon
   for (const { article, icons } of articlesWithIcons) {
     await page.goto(articlePath(article));
 
-    const rendered = page.locator('.content-icon');
+    // Scope to the article body: the disclaimer box below it also uses ContentIcon.
+    const rendered = page.locator('.kb-article-content .content-icon');
     await expect(rendered).toHaveCount(icons.length);
 
     for (const [index, icon] of icons.entries()) {
