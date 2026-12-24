@@ -31,7 +31,8 @@ export const about = singleton({
         }),
         photo: fields.image({
           label: 'Zdjęcie profilowe',
-          description: 'Portret widoczny w popupie, między nazwiskiem a biogramem.',
+          description:
+            'Portret widoczny na kaflu profilu oraz w popupie, między nazwiskiem a biogramem. Bez zdjęcia kafel pokaże monogram z inicjałów.',
           directory: 'src/assets/images/o-nas',
           publicPath: '/src/assets/images/o-nas/',
         }),

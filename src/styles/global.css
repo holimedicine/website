@@ -71,6 +71,14 @@
     @apply mx-auto max-w-[1080px] px-6;
   }
 
+  /* Wider container matching the nav/hero measure (1200px). Used by
+     sections whose heading must align with the hero text edge while an
+     inner full-bleed rail (e.g. the about carousel) breaks out to the
+     viewport width independently of the container. */
+  .wide-container {
+    @apply mx-auto max-w-[1200px] px-6;
+  }
+
   .skip-link {
     @apply fixed left-4 top-4 z-[100] -translate-y-[250%] rounded-full bg-accent-strong px-5 py-3 text-[0.85rem] font-semibold text-white transition-transform;
   }
@@ -547,26 +555,136 @@
     @apply mt-3.5 text-text-muted;
   }
 
-  /* ABOUT */
+  /* ABOUT — horizontal tile rail (Apple-style peek carousel) */
+  .about-carousel {
+    @apply relative;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
+  .about-carousel:not(.has-js) .about-nav {
+    display: none;
+  }
+  .about-layout {
+    @apply flex gap-[5px] overflow-x-auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    cursor: grab;
+    overflow-anchor: none;
+  }
+  .about-layout::-webkit-scrollbar {
+    display: none;
+  }
+  .about-layout.is-dragging {
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
+  }
+  .about-layout img {
+    -webkit-user-drag: none;
+  }
+  .about-tile {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
+  .about-main {
+    @apply flex flex-col rounded-2xl border border-line bg-bg-card px-[22px] py-6;
+    box-shadow: 0 12px 30px rgba(27, 58, 75, 0.05);
+  }
   .mission {
-    @apply mb-12 max-w-[760px] text-[1.05rem] text-text-muted;
+    @apply mb-5 text-[1.05rem] text-text-muted;
   }
   .mission strong {
     @apply text-text-primary;
   }
   .couple-photo-wrap {
-    @apply mb-12 overflow-hidden rounded-[20px] border border-line bg-bg-card;
-    box-shadow: 0 16px 40px rgba(27, 58, 75, 0.08);
+    @apply flex-1 overflow-hidden rounded-xl border border-line bg-bg-card;
+    min-height: 0;
   }
   .couple-photo-wrap img {
-    @apply block max-h-[560px] w-full object-cover;
+    @apply block h-full w-full object-cover;
+    object-position: top center;
   }
-  .profiles-grid {
-    @apply grid grid-cols-2 gap-6;
+  .profiles-stack {
+    display: contents;
+  }
+  .about-arrow {
+    @apply absolute top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-bg-card text-xl text-text-primary transition;
+    box-shadow: 0 8px 20px rgba(27, 58, 75, 0.14);
+  }
+  .about-arrow:hover:not(:disabled) {
+    @apply border-accent-soft text-accent-strong;
+  }
+  .about-arrow:disabled {
+    @apply cursor-default opacity-35;
+  }
+  .about-arrow--prev {
+    left: 12px;
+  }
+  .about-arrow--next {
+    right: 12px;
+  }
+  .about-dots {
+    @apply mt-4 flex items-center justify-center gap-2;
+  }
+  .about-dot {
+    @apply h-2.5 w-2.5 rounded-full bg-line p-0 transition;
+  }
+  .about-dot.is-active {
+    @apply bg-accent-strong;
+  }
+  @media (min-width: 700px) {
+    .about-tile {
+      flex-basis: calc((100% - 10px) / 2.5);
+    }
+    .profile-card-photo {
+      aspect-ratio: 16 / 10;
+    }
+    .profile-card:first-child {
+      order: 1;
+    }
+    .about-main {
+      order: 2;
+    }
+    .profile-card:last-child {
+      order: 3;
+    }
+    .about-main .couple-photo-wrap {
+      min-height: 280px;
+    }
+  }
+  @media (max-width: 699px) {
+    .about-carousel {
+      width: auto;
+      margin-inline: 0;
+    }
+    .about-layout {
+      flex-direction: column;
+      overflow: visible;
+      cursor: default;
+    }
+    .about-tile {
+      flex: none;
+      width: 86%;
+      margin-inline: auto;
+    }
+    .about-arrow,
+    .about-dots {
+      display: none;
+    }
   }
   .profile-card {
-    @apply relative flex flex-col rounded-2xl border border-line bg-bg-card px-[26px] py-7 transition duration-300;
+    @apply relative flex flex-col rounded-2xl border border-line bg-bg-card px-[22px] py-6 transition duration-300;
     box-shadow: 0 12px 30px rgba(27, 58, 75, 0.05);
+  }
+  .profile-card-photo {
+    @apply mb-5 aspect-[4/3] overflow-hidden rounded-xl border border-line;
+  }
+  .profile-card-img {
+    @apply block h-full w-full object-cover;
+    object-position: top center;
+  }
+  .profile-card-photo--empty {
+    @apply flex items-center justify-center bg-accent-soft text-[2.75rem] font-semibold tracking-wide text-accent-strong;
   }
   .profile-card:hover,
   .profile-card:focus-within {
@@ -584,8 +702,8 @@
     display: -webkit-box;
     overflow: hidden;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-    line-clamp: 4;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
   }
   .profile-card-more {
     @apply mt-auto pt-5 text-[0.75rem] uppercase tracking-[0.08em] text-accent-strong;
@@ -595,11 +713,6 @@
   }
   .profile-card-open:focus-visible {
     outline-offset: -3px;
-  }
-  @media (max-width: 700px) {
-    .profiles-grid {
-      @apply grid-cols-1;
-    }
   }
   @media (prefers-reduced-motion: reduce) {
     .profile-card,
@@ -627,6 +740,124 @@
   @media (max-width: 760px) {
     .phil-grid {
       @apply grid-cols-1;
+    }
+  }
+
+  /* APPROACH (homepage "#podejscie"): full-bleed section with the intro
+     column on the left, pillar cards stacked on the right, and the animated
+     figure behind them in the gap between the two columns. The figure layer
+     is masked with a radial gradient so it is fully visible only around the
+     figure and fades into the page background away from it. The same
+     breakpoint-less breakout as ".about-carousel" stretches the section
+     edge to edge; only the decorative layer and inner padding follow the
+     viewport width, the reading column stays capped. */
+  .approach-section {
+    @apply relative;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    overflow: hidden;
+  }
+  .approach-bg {
+    @apply pointer-events-none absolute inset-0;
+    z-index: 0;
+  }
+  .approach-bg-img {
+    position: absolute;
+    top: var(--approach-img-center-y, 50%);
+    left: 57%;
+    height: var(--approach-img-height, 118%);
+    width: auto;
+    max-width: none;
+    transform: translate(-50%, -50%);
+    -webkit-mask-image: radial-gradient(
+      ellipse 36% 92% at 50% 50%,
+      black 30%,
+      transparent 72%
+    );
+    mask-image: radial-gradient(ellipse 36% 92% at 50% 50%, black 30%, transparent 72%);
+    will-change: transform;
+  }
+  /* Scroll-scrubbed frame sequence: the sprite stacks all 30 frames
+     vertically; background-position-y (driven by --approach-progress,
+     0..1 from the scroll script) selects the frame. Only the first third
+     of the sequence (frames 0-10 of 30) is used, so a full scroll through
+     the section rotates the figure by at most one third of a turn.
+     At rest the progress stays constant and the figure holds still. */
+  .approach-bg-frame {
+    width: calc(var(--approach-img-height, 118%) * 16 / 9);
+    background-repeat: no-repeat;
+    background-size: 100% 3000%;
+  }
+  /* Two stacked layers crossfade between adjacent sprite frames: layer A
+     shows frame --approach-frame-a, layer B (on top) shows the next frame
+     with opacity --approach-frame-mix. Snapping each layer to a whole
+     frame avoids showing a slice of two frames at once. */
+  .approach-bg-frame--a {
+    background-position: 50% calc(var(--approach-frame-a, 0) / 29 * 100%);
+  }
+  .approach-bg-frame--b {
+    background-position: 50% calc(var(--approach-frame-b, 1) / 29 * 100%);
+    opacity: var(--approach-frame-mix, 0);
+  }
+  .approach-bg-img--poster {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .approach-bg-img--animated {
+      display: none;
+    }
+    .approach-bg-img--poster {
+      display: block;
+    }
+  }
+  /* The intro column sits between two guides: its left edge aligns with
+     the hero/nav content edge (1200px centered box + 24px padding, the
+     same box as .hero-grid and .nav-inner) and its right edge ends at
+     47% of the viewport width. */
+  .approach-layout {
+    @apply relative grid items-start;
+    z-index: 1;
+    --approach-guide-left: max(1.5rem, calc((100vw - 1200px) / 2 + 1.5rem));
+    grid-template-columns:
+      minmax(0, calc(47vw - var(--approach-guide-left)))
+      minmax(300px, 440px);
+    justify-content: space-between;
+    gap: clamp(2.5rem, 6vw, 7rem);
+    padding-left: var(--approach-guide-left);
+    padding-right: clamp(1.5rem, 5vw, 6rem);
+  }
+  .section-head.approach-intro {
+    @apply mb-0;
+    max-width: calc(47vw - var(--approach-guide-left));
+  }
+  .approach-pillars {
+    @apply flex w-full flex-col gap-6;
+  }
+  /* Pillar cards are 17% transparent so the figure layer behind them
+     (the gap on desktop, the whole card column on mobile) shows through. */
+  .approach-card {
+    background-color: rgba(255, 255, 255, 0.83);
+  }
+  @media (max-width: 1400px) {
+    .approach-bg-img {
+      left: 60%;
+    }
+  }
+  @media (max-width: 900px) {
+    /* Single column: the figure stays an absolutely positioned backdrop
+       behind the whole section, sized to the card column by the fit
+       script. The 20%-transparent cards let it show through. */
+    .approach-layout {
+      @apply grid-cols-1;
+    }
+    .section-head.approach-intro {
+      @apply max-w-[640px];
+    }
+    .approach-pillars {
+      @apply max-w-[640px];
+    }
+    .approach-bg-img {
+      left: 50%;
     }
   }
 

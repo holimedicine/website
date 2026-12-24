@@ -569,6 +569,25 @@ export function readScopeOfCarePage(): ScopeOfCarePage {
   };
 }
 
+export type ApproachPage = {
+  eyebrow: string;
+  heading: string;
+  pillars: { title: string; body: string }[];
+};
+
+export function readApproachPage(): ApproachPage {
+  const file = path.join(CONTENT_ROOT, 'podejscie', 'index.mdx');
+  const source = fs.readFileSync(file, 'utf8');
+  const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  const data = (match ? loadYaml(match[1]) : {}) as Record<string, unknown>;
+
+  return {
+    eyebrow: String(data.eyebrow ?? ''),
+    heading: String(data.heading ?? ''),
+    pillars: readCardList(data.pillars),
+  };
+}
+
 export type ProfileGalleryItem = {
   image: string;
   alt?: string;

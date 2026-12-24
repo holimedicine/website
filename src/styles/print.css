@@ -95,6 +95,7 @@
 
   /* Layout resets: @page provides the margins. */
   .site-container,
+  .wide-container,
   .nav-inner {
     max-width: none;
     padding: 0;
@@ -270,9 +271,41 @@
   .kb-grid,
   .kb-video-category-grid,
   .collab-grid,
-  .profiles-grid,
+  .about-layout,
+  .approach-layout,
+  .approach-pillars,
   .phil-grid {
     display: block;
+  }
+
+  .profiles-stack {
+    display: block;
+  }
+
+  .about-layout {
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .about-arrow,
+  .about-dots,
+  .approach-bg {
+    display: none;
+  }
+
+  .about-layout [data-clone] {
+    display: none;
+  }
+
+  .about-carousel,
+  .approach-section {
+    width: auto;
+    margin-inline: 0;
+    overflow: visible;
+  }
+
+  .approach-layout {
+    padding-inline: 0;
   }
 
   .recipe-card,
@@ -322,6 +355,7 @@
   .prod-card-img,
   .kb-card-img,
   .kb-video-category-image,
+  .profile-card-photo,
   .collab-card img {
     display: none;
   }

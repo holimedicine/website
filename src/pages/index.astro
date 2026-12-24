@@ -33,6 +33,10 @@ const slugifyProfileName = (name: string) =>
 
 const profiles = about.profiles.map((profile) => ({
   ...profile,
+  initials: profile.name
+    .split(/\s+/)
+    .map((part) => part.charAt(0))
+    .join(''),
   dialogId: `profil-${slugifyProfileName(profile.name)}`,
 }));
 ---
@@ -46,61 +50,129 @@ const profiles = about.profiles.map((profile) => ({
   <HeroBanner />
 
   <!-- PODEJŚCIE -->
-  <section class="section site-container" id="podejscie">
-    <div class="section-head reveal">
-      <p class="eyebrow">{podejscie.eyebrow}</p>
-      <h2>{podejscie.heading}</h2>
-      <ApproachIntro />
-    </div>
-    <div class="phil-grid">
-      {podejscie.pillars.map((pillar) => (
-        <div class="phil-card reveal">
-          <h3>{pillar.title}</h3>
-          <p>{pillar.body}</p>
-        </div>
-      ))}
+  <section class="section approach-section" id="podejscie">
+    <div class="approach-layout">
+      <div class="approach-bg" data-approach-bg aria-hidden="true">
+        <div
+          class="approach-bg-img approach-bg-img--animated approach-bg-frame approach-bg-frame--a"
+          style={`background-image: url(${withBase('/images/podejscie/holistic-figure-sprite.webp')})`}
+        ></div>
+        <div
+          class="approach-bg-img approach-bg-img--animated approach-bg-frame approach-bg-frame--b"
+          style={`background-image: url(${withBase('/images/podejscie/holistic-figure-sprite.webp')})`}
+          aria-hidden="true"
+        ></div>
+        <img
+          class="approach-bg-img approach-bg-img--poster"
+          src={withBase('/images/podejscie/holistic-figure-poster.png')}
+          alt=""
+          width="640"
+          height="360"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="section-head approach-intro reveal">
+        <p class="eyebrow">{podejscie.eyebrow}</p>
+        <h2>{podejscie.heading}</h2>
+        <ApproachIntro />
+      </div>
+      <div class="approach-pillars">
+        {podejscie.pillars.map((pillar) => (
+          <div class="phil-card approach-card reveal">
+            <h3>{pillar.title}</h3>
+            <p>{pillar.body}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
   <!-- O NAS -->
-  <section class="section site-container" id="o-nas">
+  <section class="section wide-container" id="o-nas">
     <div class="section-head reveal">
       <p class="eyebrow">{about.eyebrow}</p>
       <h2>{about.heading}</h2>
     </div>
 
-    <div class="mission reveal">
-      <Mission />
-    </div>
+    <div class="about-carousel reveal">
+      <button
+        type="button"
+        class="about-arrow about-arrow--prev about-nav"
+        data-about-prev
+        aria-label="Poprzedni kafel"
+      >
+        <span aria-hidden="true">‹</span>
+      </button>
+      <button
+        type="button"
+        class="about-arrow about-arrow--next about-nav"
+        data-about-next
+        aria-label="Następny kafel"
+      >
+        <span aria-hidden="true">›</span>
+      </button>
 
-    {about.photo && (
-      <div class="couple-photo-wrap reveal">
-        <ResponsiveImage
-          src={about.photo}
-          alt={about.photoAlt ?? about.heading}
-          widths={[480, 800, 1200]}
-          sizes="(min-width: 900px) 1032px, calc(100vw - 48px)"
-        />
+      <div
+        class="about-layout"
+        tabindex="0"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Kafle: Donat Cupiał, wspólna misja i zdjęcie, Natalia Cupiał"
+      >
+        <div class="about-main about-tile" data-about-label="Wspólnie o nas">
+        <div class="mission">
+          <Mission />
+        </div>
+
+        {about.photo && (
+          <div class="couple-photo-wrap">
+            <ResponsiveImage
+              src={about.photo}
+              alt={about.photoAlt ?? about.heading}
+              widths={[480, 800, 1200]}
+              sizes="(min-width: 700px) 400px, calc(86vw - 88px)"
+            />
+          </div>
+        )}
       </div>
-    )}
 
-    <div class="profiles-grid reveal">
-      {profiles.map((profile) => (
-        <article class="profile-card">
-          <div class="role">{profile.role}</div>
-          <h3>{profile.name}</h3>
-          <p class="profile-card-bio">{profile.bio}</p>
-          <span class="profile-card-more" aria-hidden="true">Czytaj więcej →</span>
-          <button
-            type="button"
-            class="profile-card-open"
-            aria-haspopup="dialog"
-            aria-controls={profile.dialogId}
-            aria-label={`Czytaj więcej o: ${profile.name}`}
-            data-dialog={profile.dialogId}
-          />
-        </article>
-      ))}
+      <div class="profiles-stack">
+        {profiles.map((profile) => (
+          <article class="profile-card about-tile" data-about-label={profile.name}>
+            {profile.photo ? (
+              <div class="profile-card-photo">
+                <ResponsiveImage
+                  src={profile.photo}
+                  alt={profile.photoAlt ?? profile.name}
+                  class="profile-card-img"
+                  widths={[320, 480, 640]}
+                  sizes="(min-width: 700px) 400px, calc(86vw - 88px)"
+                />
+              </div>
+            ) : (
+              <div class="profile-card-photo profile-card-photo--empty" aria-hidden="true">
+                <span>{profile.initials}</span>
+              </div>
+            )}
+            <div class="role">{profile.role}</div>
+            <h3>{profile.name}</h3>
+            <p class="profile-card-bio">{profile.bio}</p>
+            <span class="profile-card-more" aria-hidden="true">Czytaj więcej →</span>
+            <button
+              type="button"
+              class="profile-card-open"
+              aria-haspopup="dialog"
+              aria-controls={profile.dialogId}
+              aria-label={`Czytaj więcej o: ${profile.name}`}
+              data-dialog={profile.dialogId}
+            />
+          </article>
+        ))}
+        </div>
+      </div>
+
+      <div class="about-dots about-nav" data-about-dots aria-label="Wybierz kafel"></div>
     </div>
   </section>
 
@@ -246,7 +318,12 @@ const profiles = about.profiles.map((profile) => ({
   </section>
 
   <script>
+    import { initAboutCarousel } from '../scripts/about-carousel';
+    import { initApproachParallax } from '../scripts/approach-parallax';
     import { initModalGroup } from '../scripts/modals';
+
+    initAboutCarousel();
+    initApproachParallax();
 
     initModalGroup({
       dialogSelector: 'dialog.profile-modal',
