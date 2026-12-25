@@ -8,6 +8,10 @@ import {
 const menuItem = (page: Page, label: string) =>
   page.locator('.nav-item-has-menu').filter({ hasText: label });
 
+// boundingBox() reports sub-pixel sizes, so an exact 44px min-height can
+// measure as 43.9999px; allow that epsilon while still catching real drops.
+const MIN_TOUCH_TARGET_SIZE = 43.99;
+
 const recipeCategories = listCategories();
 
 const modulePages = [
@@ -264,8 +268,8 @@ test.describe('touch targets', () => {
       for (const control of await controls.all()) {
         const box = await control.boundingBox();
         expect(box).not.toBeNull();
-        expect(box!.height).toBeGreaterThanOrEqual(44);
-        expect(box!.width).toBeGreaterThanOrEqual(44);
+        expect(box!.height).toBeGreaterThanOrEqual(MIN_TOUCH_TARGET_SIZE);
+        expect(box!.width).toBeGreaterThanOrEqual(MIN_TOUCH_TARGET_SIZE);
       }
     });
   }
@@ -291,12 +295,12 @@ test.describe('mobile navigation', () => {
 
     const toggleBox = await toggle.boundingBox();
     expect(toggleBox).not.toBeNull();
-    expect(toggleBox!.width).toBeGreaterThanOrEqual(44);
-    expect(toggleBox!.height).toBeGreaterThanOrEqual(44);
+    expect(toggleBox!.width).toBeGreaterThanOrEqual(MIN_TOUCH_TARGET_SIZE);
+    expect(toggleBox!.height).toBeGreaterThanOrEqual(MIN_TOUCH_TARGET_SIZE);
 
     const firstLinkBox = await menu.locator('a').first().boundingBox();
     expect(firstLinkBox).not.toBeNull();
-    expect(firstLinkBox!.height).toBeGreaterThanOrEqual(44);
+    expect(firstLinkBox!.height).toBeGreaterThanOrEqual(MIN_TOUCH_TARGET_SIZE);
 
     await expect(menu.getByRole('link', { name: 'Sprawdź z kim współpracujemy' })).toHaveAttribute(
       'href',
