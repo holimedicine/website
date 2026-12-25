@@ -247,72 +247,78 @@ const profiles = about.profiles.map((profile) => ({
     </dialog>
   ))}
 
-  <!-- ZAKRES OPIEKI (zwiastun strony /zakres-opieki/, ADR 0039) -->
-  <section class="section site-container" id="zakres">
-    <div class="section-head reveal">
-      <p class="eyebrow">{zakres.eyebrow}</p>
-      <h2>{zakres.heading}</h2>
-      {zakres.lead && <p>{zakres.lead}</p>}
-    </div>
-    <div class="hero-actions reveal">
-      <a class="btn-primary" href={withBase('/zakres-opieki/')}>
-        Zobacz pełny zakres opieki →
-      </a>
-    </div>
-  </section>
-
-  <!-- KONTAKT -->
-  <section class="section site-container" id="kontakt">
-    <div class="contact-box reveal">
-      <h2>{contact.heading}</h2>
-      <p>{contact.lead}</p>
-
-      <details class="contact-faq visit-faq">
-        <summary>{contact.visitQuestion}</summary>
-        <p>{contact.visitAnswer}</p>
-      </details>
-
-      {contact.pricingItems.length > 0 && (
-        <details class="contact-faq pricing">
-          <summary>{contact.pricingHeading}</summary>
-          <ul>
-            {contact.pricingItems.map((item) => (
-              <li>
-                <span>{item.name}</span>
-                <span>{item.price}</span>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
-
-      {contact.scheduleEnabled && contact.scheduleEmbedUrl && (
-        <details class="contact-faq schedule">
-          <summary>{contact.scheduleHeading}</summary>
-          <div class="schedule-embed">
-            <iframe
-              src={contact.scheduleEmbedUrl}
-              title={`${contact.scheduleHeading} — kalendarz Google`}
-              loading="lazy"
-              referrerpolicy="strict-origin-when-cross-origin"
-            ></iframe>
-          </div>
-          <p class="schedule-link">
-            <a href={contact.scheduleEmbedUrl} target="_blank" rel="noopener noreferrer">
-              Otwórz harmonogram w Google Calendar <span aria-hidden="true">→</span>
-            </a>
-          </p>
-        </details>
-      )}
-
-      <div class="contact-meta">
-        <div><strong>Telefon</strong>{contact.phone}</div>
-        <div><strong>E-mail</strong>{contact.email}</div>
-        <div><strong>Gabinet</strong>{contact.address}</div>
+  <!-- ZAKRES OPIEKI (zwiastun strony /zakres-opieki/, ADR 0039) + KONTAKT:
+       one wide-container block in two columns, so the teaser heading aligns
+       with the hero / "O nas" edge (1200px) instead of the narrower
+       site-container used previously. -->
+  <section class="section wide-container">
+    <div class="home-closing-layout">
+      <div id="zakres">
+        <div class="section-head reveal">
+          <p class="eyebrow">{zakres.eyebrow}</p>
+          <h2>{zakres.heading}</h2>
+          {zakres.lead && <p>{zakres.lead}</p>}
+        </div>
+        <div class="hero-actions reveal">
+          <a class="btn-primary" href={withBase('/zakres-opieki/')}>
+            Zobacz pełny zakres opieki →
+          </a>
+        </div>
       </div>
-      <div class="hero-actions justify-center mt-8">
-        <a href={contact.primaryCtaHref} class="btn-primary">{contact.primaryCtaLabel}</a>
-        <a href={contact.secondaryCtaHref} class="btn-secondary">{contact.secondaryCtaLabel}</a>
+
+      <div id="kontakt">
+        <div class="contact-box reveal">
+          <h2>{contact.heading}</h2>
+          <p>{contact.lead}</p>
+
+          <details class="contact-faq visit-faq">
+            <summary>{contact.visitQuestion}</summary>
+            <p>{contact.visitAnswer}</p>
+          </details>
+
+          {contact.pricingItems.length > 0 && (
+            <details class="contact-faq pricing">
+              <summary>{contact.pricingHeading}</summary>
+              <ul>
+                {contact.pricingItems.map((item) => (
+                  <li>
+                    <span>{item.name}</span>
+                    <span>{item.price}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+
+          {contact.scheduleEnabled && contact.scheduleEmbedUrl && (
+            <details class="contact-faq schedule">
+              <summary>{contact.scheduleHeading}</summary>
+              <div class="schedule-embed">
+                <iframe
+                  src={contact.scheduleEmbedUrl}
+                  title={`${contact.scheduleHeading} — kalendarz Google`}
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+              </div>
+              <p class="schedule-link">
+                <a href={contact.scheduleEmbedUrl} target="_blank" rel="noopener noreferrer">
+                  Otwórz harmonogram w Google Calendar <span aria-hidden="true">→</span>
+                </a>
+              </p>
+            </details>
+          )}
+
+          <div class="contact-meta">
+            <div><strong>Telefon</strong>{contact.phone}</div>
+            <div><strong>E-mail</strong>{contact.email}</div>
+            <div><strong>Gabinet</strong>{contact.address}</div>
+          </div>
+          <div class="hero-actions justify-center mt-8">
+            <a href={contact.primaryCtaHref} class="btn-primary">{contact.primaryCtaLabel}</a>
+            <a href={contact.secondaryCtaHref} class="btn-secondary">{contact.secondaryCtaLabel}</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>

@@ -67,8 +67,50 @@ test('keeps the first section close to the hero', async ({ page }) => {
   expect(paddingTop).toBeLessThanOrEqual(56);
 });
 
+test('aligns the scope teaser with the hero and about sections, beside contact', async ({
+  page,
+}) => {
+  await page.goto('./');
+
+  const heroCopy = await page.locator('.hero-copy').boundingBox();
+  const aboutEyebrow = await page.locator('#o-nas .eyebrow').boundingBox();
+  const zakresEyebrow = await page.locator('#zakres .eyebrow').boundingBox();
+  const kontaktBox = await page.locator('#kontakt .contact-box').boundingBox();
+
+  expect(heroCopy).not.toBeNull();
+  expect(aboutEyebrow).not.toBeNull();
+  expect(zakresEyebrow).not.toBeNull();
+  expect(kontaktBox).not.toBeNull();
+
+  // The teaser shares the hero / "O nas" measure (wide-container, 1200px).
+  expect(zakresEyebrow!.x).toBeCloseTo(aboutEyebrow!.x, 0);
+  expect(zakresEyebrow!.x).toBeCloseTo(heroCopy!.x, 0);
+
+  // Desktop: teaser and contact box sit side by side, tops aligned.
+  // Compare the column containers, not the .reveal children (still translated
+  // 18px below the fold), whose bounding boxes include that transform.
+  const zakresBox = await page.locator('#zakres').boundingBox();
+  const kontaktColumn = await page.locator('#kontakt').boundingBox();
+  expect(zakresBox).not.toBeNull();
+  expect(kontaktColumn).not.toBeNull();
+  expect(kontaktBox!.x).toBeGreaterThan(zakresEyebrow!.x);
+  expect(Math.abs(kontaktColumn!.y - zakresBox!.y)).toBeLessThanOrEqual(2);
+});
+
 test.describe('small phone', () => {
   test.use({ viewport: { width: 320, height: 568 } });
+
+  test('stacks the scope teaser above the contact box', async ({ page }) => {
+    await page.goto('./');
+
+    const zakres = await page.locator('#zakres').boundingBox();
+    const kontakt = await page.locator('#kontakt .contact-box').boundingBox();
+
+    expect(zakres).not.toBeNull();
+    expect(kontakt).not.toBeNull();
+    expect(kontakt!.y).toBeGreaterThanOrEqual(zakres!.y + zakres!.height - 2);
+    expect(Math.abs(kontakt!.x - zakres!.x)).toBeLessThanOrEqual(2);
+  });
 
   test('wraps long pricing rows instead of overflowing', async ({ page }) => {
     await page.goto('./');
