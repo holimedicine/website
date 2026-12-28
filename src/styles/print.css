@@ -70,6 +70,9 @@
   .kb-card-action,
   .kb-tag-filter,
   .kb-tag-status,
+  .opinie-form-box,
+  .opinie-actions,
+  .zl-widget-box,
   .zakres-index {
     display: none !important;
   }

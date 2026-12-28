@@ -1,0 +1,110 @@
+---
+import { getEntry } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { withBase } from '../utils/url';
+
+const contactEntry = await getEntry('contact', 'index');
+if (!contactEntry) throw new Error('Brak treści strony Kontakt w CMS.');
+const contact = contactEntry.data;
+const administrator = contact.companyName || 'Natalia i Donat Cupiał';
+---
+
+<SiteLayout
+  title="Polityka prywatności — Holimedicine"
+  description="Polityka prywatności serwisu holimedicine.eu: administrator danych, cele i podstawy przetwarzania, prawa osób, których dane dotyczą."
+>
+  <PageHeader eyebrow="Dokumenty" title="Polityka prywatności" compact />
+
+  <section class="section site-container page-body-tight">
+    <div class="legal-content">
+      <p>
+        Niniejsza Polityka prywatności opisuje, jak {administrator} (dalej: „my”, „gabinet”)
+        przetwarza dane osobowe w związku z serwisem holimedicine.eu, w szczególności w związku z
+        formularzem opinii na stronie <a href={withBase('/opinie/')}>/opinie/</a>.
+      </p>
+
+      <h2>1. Administrator danych</h2>
+      <p>
+        Administratorem danych osobowych jest {administrator}, NIP {contact.nip || '—'}, {contact.address.replace(/\s+/g, ' ')}.
+        Kontakt w sprawach ochrony danych: <a href={`mailto:${contact.email}`}>{contact.email}</a>,
+        {' '}{contact.phone}.
+      </p>
+
+      <h2>2. Jakie dane przetwarzamy i po co</h2>
+      <ul>
+        <li>
+          <strong>Formularz opinii:</strong> imię, nazwisko, adres e-mail, ocena i treść opinii, a
+          także zaznaczone przez Ciebie oświadczenia i zgody. Cel: przyjęcie i moderacja opinii
+          oraz — po Twojej akceptacji — jej publikacja na stronie. Podstawą prawną jest zgoda
+          (art. 6 ust. 1 lit. a RODO). Publicznie pokazujemy wyłącznie imię oraz inicjał nazwiska
+          (np. „Anna K.”); nazwiska i adresu e-mail nie publikujemy.
+        </li>
+        <li>
+          <strong>Bezpieczeństwo serwisu:</strong> dane techniczne zgłoszeń (m.in. czas wysyłki)
+          przetwarzamy, aby zapobiegać nadużyciom i spamowi — na podstawie prawnie uzasadnionego
+          interesu (art. 6 ust. 1 lit. f RODO).
+        </li>
+        <li>
+          <strong>Kontakt e-mailowy i telefoniczny:</strong> dane przekazane dobrowolnie
+          przetwarzamy w celu odpowiedzi na wiadomość (art. 6 ust. 1 lit. a lub f RODO). Prosimy
+          nie przesyłać danych zdrowotnych e-mailem.
+        </li>
+      </ul>
+      <p>
+        Nie prosimy w formularzu opinii o dane zdrowotne. Jeśli mimo to umieścisz je w treści
+        opinii, przy moderacji usuniemy takie fragmenty lub odrzucimy zgłoszenie.
+      </p>
+
+      <h2>3. Odbiorcy danych</h2>
+      <p>
+        Dane mogą być powierzane podmiotom, z których korzystamy przy prowadzeniu strony i
+        poczty (m.in. dostawcy hostingu i poczty e-mail), wyłącznie w zakresie niezbędnym do
+        realizacji powyższych celów i na podstawie umów powierzenia. Opublikowana opinia jest
+        widoczna publicznie w internecie — wraz z imieniem, inicjałem, oceną, treścią i datą.
+      </p>
+
+      <h2>4. Czas przechowywania danych</h2>
+      <ul>
+        <li>Opublikowana opinia — do czasu jej usunięcia lub wycofania zgody.</li>
+        <li>Zgłoszenia odrzucone w moderacji — usuwamy zwykle w ciągu 30 dni.</li>
+        <li>Dane techniczne związane z bezpieczeństwem — zwykle do 90 dni.</li>
+      </ul>
+
+      <h2>5. Prawa osób, których dane dotyczą</h2>
+      <p>
+        Przysługuje Ci prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia
+        przetwarzania, przeniesienia danych oraz wycofania zgody w dowolnym momencie (bez wpływu
+        na zgodność z prawem przetwarzania sprzed wycofania). Masz też prawo wniesienia skargi do
+        Prezesa Urzędu Ochrony Danych Osobowych. Aby skorzystać z praw, napisz na adres{' '}
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+      </p>
+
+      <h2>6. Pliki cookies i technologie zewnętrzne</h2>
+      <p>
+        Serwis nie stosuje własnych narzędzi analitycznych ani marketingowych cookies. Niektóre
+        elementy strony (np. harmonogram pracy z Google Calendar, filmy z YouTube) ładują się z
+        serwerów zewnętrznych dostawców i mogą wiązać się z przekazywaniem im adresu IP oraz
+        danych technicznych urządzenia — zgodnie z politykami tych dostawców.
+      </p>
+      <p>
+        W sekcji opinii osadzony jest oficjalny widget ZnanyLekarz (Docplanner), który wyświetla
+        ocenę i opinie z profilu lekarza. Po załadowaniu strony widget pobiera skrypty z domeny
+        platform.docplanner.com i może ustawiać własne pliki cookies oraz przetwarzać adres IP i
+        dane techniczne urządzenia — na zasadach opisanych w polityce prywatności ZnanyLekarz,
+        dostępnej pod adresem{' '}
+        <a href="https://www.znanylekarz.pl/polityka-cookies" target="_blank" rel="noopener noreferrer">
+          znanylekarz.pl/polityka-cookies
+        </a>
+        . Jeśli nie chcesz, aby widget się ładował, zablokuj skrypty tej domeny w przeglądarce —
+        sama opinia i formularz na naszej stronie działają niezależnie od niego.
+      </p>
+
+      <h2>7. Zmiany Polityki prywatności</h2>
+      <p>
+        Politykę możemy aktualizować w razie zmian prawnych lub funkcjonalnych serwisu.
+        Aktualna wersja zawsze znajduje się na tej stronie.
+      </p>
+    </div>
+  </section>
+</SiteLayout>

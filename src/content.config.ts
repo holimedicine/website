@@ -388,6 +388,57 @@ const contact = defineCollection({
   }),
 });
 
+const opiniePage = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/opinie-page' }),
+  schema: z.object({
+    eyebrow: z.string().default('Opinie pacjentów'),
+    heading: z.string().default('Zobacz, co mówią osoby, które u nas były'),
+    lead: z.string().default(''),
+    ownHeading: z.string().default('Opinie na naszej stronie'),
+    externalHeading: z.string().default('Opinie na ZnanyLekarz'),
+    externalLead: z.string().default('Możesz też zostawić opinię na ZnanyLekarz.'),
+    externalLabel: z.string().default('Profil na ZnanyLekarz'),
+    externalUrl: z
+      .string()
+      .default('')
+      .refine(
+        (value) => {
+          if (!value) return true;
+
+          try {
+            return new URL(value).protocol === 'https:';
+          } catch {
+            return false;
+          }
+        },
+        {
+          message: 'Adres opinii na portalu musi być pusty albo zaczynać się od https://',
+        }
+      ),
+    moderationNote: z.string().default('Zasady opisuje Regulamin opinii.'),
+    emptyText: z
+      .string()
+      .default(
+        'Pierwsze opinie na naszej stronie już wkrótce. Bądź pierwszym głosem — podziel się swoją opinią w formularzu poniżej.'
+      ),
+    addReviewLabel: z.string().default('Dodaj swoją opinię'),
+    allReviewsLabel: z.string().default('Zobacz wszystkie opinie'),
+    formHeading: z.string().default('Zostaw swoją opinię'),
+  }),
+});
+
+const opinie = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/opinie' }),
+  schema: z.object({
+    authorDisplay: z.string().min(1),
+    rating: z.number().int().min(1).max(5),
+    body: z.string().min(1).max(1000),
+    date: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/, 'Data opinii musi mieć format RRRR-MM-DD.'),
+  }),
+});
+
 export const collections = {
   sekcjeBazyWiedzy,
   tematyBazyWiedzy,
@@ -406,4 +457,6 @@ export const collections = {
   wspolpraca,
   professions,
   contact,
+  opiniePage,
+  opinie,
 };

@@ -1,5 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
+import { withBase } from '../utils/url';
 
 const contactEntry = await getEntry('contact', 'index');
 const contact = contactEntry?.data;
@@ -14,6 +15,12 @@ const details = [
     href: `tel:${contact.phone.replace(/\s/g, '')}`,
   },
 ].filter((item): item is { text: string; href?: string } => Boolean(item));
+
+const legalLinks = [
+  { text: 'Opinie', href: withBase('/opinie/') },
+  { text: 'Polityka prywatności', href: withBase('/polityka-prywatnosci/') },
+  { text: 'Regulamin opinii', href: withBase('/regulamin-opinii/') },
+];
 ---
 
 <footer class="site-footer">
@@ -36,4 +43,14 @@ const details = [
       </p>
     )
   }
+  <nav class="site-footer-legal" aria-label="Dokumenty i opinie">
+    {
+      legalLinks.map((link, index) => (
+        <>
+          {index > 0 && <span aria-hidden="true">·</span>}
+          <a class="hover:underline" href={link.href}>{link.text}</a>
+        </>
+      ))
+    }
+  </nav>
 </footer>

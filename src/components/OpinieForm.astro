@@ -1,0 +1,147 @@
+---
+import { withBase } from '../utils/url';
+
+interface Props {
+  /** Gabinet e-mail used as fallback when no form endpoint is configured. */
+  fallbackEmail: string;
+  /**
+   * Where submissions are posted (JSON). Empty = mailto fallback.
+   * Locally (astro dev) this defaults to the dev-only `/api/opinie/` queue.
+   */
+  endpoint?: string;
+}
+
+const { fallbackEmail, endpoint = '' } = Astro.props;
+const ratings = [1, 2, 3, 4, 5];
+---
+
+<form
+  class="opinie-form"
+  id="opinie-form"
+  data-fallback-email={fallbackEmail}
+  data-endpoint={endpoint}
+>
+  <div class="form-row">
+    <div class="form-field">
+      <label for="opinie-first-name">Imię *</label>
+      <input
+        id="opinie-first-name"
+        name="firstName"
+        type="text"
+        autocomplete="given-name"
+        required
+        maxlength="60"
+      />
+    </div>
+    <div class="form-field">
+      <label for="opinie-last-name">Nazwisko *</label>
+      <input
+        id="opinie-last-name"
+        name="lastName"
+        type="text"
+        autocomplete="family-name"
+        required
+        maxlength="60"
+        aria-describedby="opinie-name-hint"
+      />
+      <p class="form-hint" id="opinie-name-hint">
+        Publicznie pokażemy tylko imię i inicjał nazwiska, np. „Anna K.”.
+      </p>
+    </div>
+  </div>
+
+  <div class="form-field">
+    <label for="opinie-email">Adres e-mail *</label>
+    <input
+      id="opinie-email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      required
+      maxlength="120"
+      aria-describedby="opinie-email-hint"
+    />
+    <p class="form-hint" id="opinie-email-hint">
+      E-mail jest potrzebny do ewentualnego kontaktu w sprawie opinii i nie będzie publikowany.
+    </p>
+  </div>
+
+  <fieldset class="form-field">
+    <legend>Twoja ocena *</legend>
+    <div class="rating-inputs" role="radiogroup" aria-label="Ocena od 1 do 5">
+      {
+        ratings.map((value) => (
+          <label class="rating-option">
+            <input
+              type="radio"
+              name="rating"
+              value={value}
+              required
+              checked={value === 5}
+            />
+            <span class="rating-star" aria-hidden="true">
+              ★
+            </span>
+            <span class="rating-sr-text">{value}/5</span>
+          </label>
+        ))
+      }
+    </div>
+    <p class="form-hint" data-rating-output>Wybrano: 5/5</p>
+  </fieldset>
+
+  <div class="form-field">
+    <label for="opinie-body">Treść opinii *</label>
+    <textarea
+      id="opinie-body"
+      name="body"
+      rows="5"
+      required
+      maxlength="1000"
+      aria-describedby="opinie-body-hint"
+      placeholder="Napisz, jak oceniasz wizytę i opiekę w naszym gabinecie…"></textarea>
+    <p class="form-hint" id="opinie-body-hint">
+      Prosimy nie podawać danych zdrowotnych swoich ani innych osób (np. diagnoz, wyników badań).
+      Maks. 1000 znaków.
+    </p>
+  </div>
+
+  <div class="form-consents">
+    <label class="consent">
+      <input type="checkbox" name="usedService" required />
+      <span>Oświadczam, że korzystałem/korzystałam z usług Holimedicine.</span>
+    </label>
+    <label class="consent">
+      <input type="checkbox" name="acceptTerms" required />
+      <span>
+        Akceptuję{' '}
+        <a href={withBase('/regulamin-opinii/')} target="_blank" rel="noopener">Regulamin opinii</a>.
+      </span>
+    </label>
+    <label class="consent">
+      <input type="checkbox" name="consentRodo" required />
+      <span>
+        Wyrażam zgodę na przetwarzanie moich danych (imię, nazwisko, e-mail, treść opinii) oraz na
+        publikację opinii jako „imię + inicjał nazwiska”, zgodnie z{' '}
+        <a href={withBase('/polityka-prywatnosci/')} target="_blank" rel="noopener">
+          Polityką prywatności
+        </a>. Zgodę mogę wycofać w każdej chwili, pisząc na adres gabinetu.
+      </span>
+    </label>
+  </div>
+
+  {/* Honeypot: humans leave this empty, bots fill it. */}
+  <p class="hp-field" aria-hidden="true">
+    <label>
+      Nie wypełniaj tego pola
+      <input type="text" name="company" tabindex="-1" autocomplete="off" />
+    </label>
+  </p>
+
+  <p class="form-status" data-opinie-status role="status" hidden></p>
+
+  <div class="hero-actions">
+    <button class="btn-primary" type="submit">Wyślij opinię do moderacji</button>
+  </div>
+  <p class="form-hint">Opinia pojawi się na stronie dopiero po akceptacji.</p>
+</form>

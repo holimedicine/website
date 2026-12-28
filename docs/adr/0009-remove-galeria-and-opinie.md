@@ -1,7 +1,8 @@
 # 0009. Remove the Galeria page and Opinie section
 
-- Status: Accepted
+- Status: Accepted (Opinie part superseded by 0040)
 - Date: 2026-10-27
+- Amended: 2026-12-26 — the Opinie removal is reversed by ADR 0040 (CMS-managed, moderated opinions); the Galeria removal stands
 
 ## Context
 

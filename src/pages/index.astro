@@ -1,18 +1,23 @@
 ---
-import { getEntry, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import HeroBanner from '../components/HeroBanner.astro';
 import ResponsiveImage from '../components/ResponsiveImage.astro';
+import OpinieSection from '../components/OpinieSection.astro';
 import { withBase } from '../utils/url';
+import { sortOpinie } from '../utils/opinie';
 
 const aboutEntry = await getEntry('about', 'index');
 const podejscieEntry = await getEntry('podejscie', 'index');
 const zakresEntry = await getEntry('zakres', 'index');
 const contactEntry = await getEntry('contact', 'index');
+const opiniePageEntry = await getEntry('opiniePage', 'index');
 
-if (!aboutEntry || !podejscieEntry || !zakresEntry || !contactEntry) {
+if (!aboutEntry || !podejscieEntry || !zakresEntry || !contactEntry || !opiniePageEntry) {
   throw new Error('Brak treści strony głównej w CMS.');
 }
+
+const opinie = sortOpinie((await getCollection('opinie')).map((entry) => entry.data));
 
 const { Content: Mission } = await render(aboutEntry);
 const { Content: ApproachIntro } = await render(podejscieEntry);
@@ -247,10 +252,13 @@ const profiles = about.profiles.map((profile) => ({
     </dialog>
   ))}
 
-  <!-- ZAKRES OPIEKI (zwiastun strony /zakres-opieki/, ADR 0039) + KONTAKT:
+  <!-- ZAKRES OPIEKI (zwiastun strony /zakres-opieki/, ADR 0039) + OPINIE
+       (box w lewej kolumnie pod zakresem, ADR 0040) + KONTAKT:
        one wide-container block in two columns, so the teaser heading aligns
        with the hero / "O nas" edge (1200px) instead of the narrower
-       site-container used previously. -->
+       site-container used previously. Grid areas (see global.css) put the
+       Opinie box under Zakres opieki beside Kontakt on desktop, and after
+       Kontakt on mobile so the contact box is not pushed down. -->
   <section class="section wide-container">
     <div class="home-closing-layout">
       <div id="zakres">
@@ -265,6 +273,8 @@ const profiles = about.profiles.map((profile) => ({
           </a>
         </div>
       </div>
+
+      <OpinieSection page={opiniePageEntry.data} opinie={opinie} />
 
       <div id="kontakt">
         <div class="contact-box reveal">

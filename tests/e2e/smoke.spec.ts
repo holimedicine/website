@@ -74,6 +74,17 @@ for (const pageInfo of pages) {
     });
     page.on('pageerror', (error) => errors.push(error.message));
 
+    // The ZnanyLekarz widget (homepage Opinie box) refuses localhost
+    // referers with a 403, which would surface as a console error here.
+    // Block its loader in tests; the fallback anchor is asserted in
+    // opinie.spec.ts, and the live widget is verified manually.
+    await page.route('**platform.docplanner.com/**', (route) =>
+      route.fulfill({ contentType: 'application/javascript', body: '' })
+    );
+    await page.route('**widgets.znanylekarz.pl/**', (route) =>
+      route.fulfill({ contentType: 'text/html', body: '' })
+    );
+
     const response = await page.goto(pageInfo.path, { waitUntil: 'load' });
 
     expect(response?.ok()).toBe(true);

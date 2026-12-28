@@ -477,6 +477,68 @@ export function readCollaborationPage(): CollaborationPage {
   };
 }
 
+export type OpiniaEntry = {
+  authorDisplay: string;
+  rating: number;
+  body: string;
+  date: string;
+};
+
+export type OpiniePage = {
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  ownHeading: string;
+  externalHeading: string;
+  externalLabel: string;
+  externalUrl: string;
+  emptyText: string;
+  addReviewLabel: string;
+  formHeading: string;
+};
+
+export function readOpiniePage(): OpiniePage {
+  const file = path.join(CONTENT_ROOT, 'opinie-page', 'index.json');
+  const data = JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, unknown>;
+
+  return {
+    eyebrow: String(data.eyebrow ?? ''),
+    heading: String(data.heading ?? ''),
+    lead: String(data.lead ?? ''),
+    ownHeading: String(data.ownHeading ?? ''),
+    externalHeading: String(data.externalHeading ?? ''),
+    externalLabel: String(data.externalLabel ?? ''),
+    externalUrl: String(data.externalUrl ?? ''),
+    emptyText: String(data.emptyText ?? ''),
+    addReviewLabel: String(data.addReviewLabel ?? ''),
+    formHeading: String(data.formHeading ?? ''),
+  };
+}
+
+export function listOpinie(): OpiniaEntry[] {
+  const directory = path.join(CONTENT_ROOT, 'opinie');
+  if (!fs.existsSync(directory)) return [];
+
+  return fs
+    .readdirSync(directory)
+    .filter((file) => file.endsWith('.json'))
+    .map((file) => {
+      const data = JSON.parse(fs.readFileSync(path.join(directory, file), 'utf8')) as {
+        authorDisplay?: unknown;
+        rating?: unknown;
+        body?: unknown;
+        date?: unknown;
+      };
+      return {
+        authorDisplay: String(data.authorDisplay ?? ''),
+        rating: Number(data.rating ?? 0),
+        body: String(data.body ?? ''),
+        date: String(data.date ?? ''),
+      };
+    })
+    .sort((a, b) => b.date.localeCompare(a.date) || a.authorDisplay.localeCompare(b.authorDisplay, 'pl'));
+}
+
 export type PricingItem = {
   name: string;
   price: string;

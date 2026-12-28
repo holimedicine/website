@@ -1,0 +1,58 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import OpinieSection from '../components/OpinieSection.astro';
+import OpinieForm from '../components/OpinieForm.astro';
+import { withBase } from '../utils/url';
+import { sortOpinie } from '../utils/opinie';
+
+const pageEntry = await getEntry('opiniePage', 'index');
+const contactEntry = await getEntry('contact', 'index');
+
+if (!pageEntry || !contactEntry) {
+  throw new Error('Brak treści strony Opinie w CMS.');
+}
+
+const page = pageEntry.data;
+const opinie = sortOpinie((await getCollection('opinie')).map((entry) => entry.data));
+
+// Locally the dev server queues submissions to .opinie-pending/ (see
+// astro.config.mjs). In production this is empty until PUBLIC_OPINIE_ENDPOINT_URL
+// points at a form backend (e.g. a Cloudflare Worker) — then the form posts
+// there instead of handing off to the visitor's mail client.
+const endpoint =
+  import.meta.env.PUBLIC_OPINIE_ENDPOINT_URL ?? (import.meta.env.DEV ? withBase('/api/opinie/') : '');
+---
+
+<SiteLayout
+  title="Opinie pacjentów — Holimedicine"
+  description="Opinie pacjentów Holimedicine. Zobacz, co mówią osoby, które u nas były, i zostaw swoją opinię po akceptacji moderacji."
+>
+  <PageHeader eyebrow={page.eyebrow} title={page.heading} lead={page.lead} compact />
+
+  <OpinieSection page={page} opinie={opinie} variant="full" />
+
+  <section class="section site-container page-body-tight" id="dodaj-opinie">
+    <div class="section-head reveal">
+      <h2>{page.formHeading}</h2>
+      <p>
+        Wypełnij formularz — opinia trafi do moderacji i pojawi się na stronie po akceptacji.
+        Zasady znajdziesz w{' '}
+        <a class="opinie-inline-link" href={withBase('/regulamin-opinii/')}>Regulaminie opinii</a>,
+        a informacje o przetwarzaniu danych w{' '}
+        <a class="opinie-inline-link" href={withBase('/polityka-prywatnosci/')}>
+          Polityce prywatności
+        </a>.
+      </p>
+    </div>
+    <div class="opinie-form-box reveal">
+      <OpinieForm fallbackEmail={contactEntry.data.email} endpoint={endpoint} />
+    </div>
+  </section>
+
+  <script>
+    import { initOpinieForm } from '../scripts/opinie-form';
+    initOpinieForm();
+  </script>
+</SiteLayout>

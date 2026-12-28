@@ -18,4 +18,5 @@ export const navigation = {
   Kąciki: group(['kacikCzytelniczy', 'kacikFilmowy']),
   Przepisy: group(['przepisy', 'kategoriePrzepisow']),
   Współpraca: group(['wspolpraca', 'professions']),
+  Opinie: group(['opiniePage', 'opinie']),
 };

@@ -560,8 +560,20 @@
   .home-closing-layout {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas:
+      'zakres kontakt'
+      'opinie kontakt';
     align-items: start;
     gap: clamp(2rem, 4vw, 3.5rem);
+  }
+  #zakres {
+    grid-area: zakres;
+  }
+  #opinie {
+    grid-area: opinie;
+  }
+  #kontakt {
+    grid-area: kontakt;
   }
   .home-closing-layout .contact-box {
     padding: clamp(1.75rem, 3.5vw, 2.75rem);
@@ -569,6 +581,12 @@
   @media (max-width: 900px) {
     .home-closing-layout {
       grid-template-columns: minmax(0, 1fr);
+      /* Kontakt before Opinie on mobile: the box must not push the
+         booking contact down (ADR 0040). */
+      grid-template-areas:
+        'zakres'
+        'kontakt'
+        'opinie';
     }
   }
 
@@ -1518,9 +1536,249 @@
     }
   }
 
+  /* OPINIE (ADR 0040): cards, summary/meta, external-portals block */
+  /* Homepage teaser box: left column under „Zakres opieki”, beside Kontakt. */
+  .opinie-box {
+    @apply rounded-[20px] border border-line bg-bg-card p-6;
+    background: linear-gradient(135deg, #ffffff 0%, #eef5f3 100%);
+    box-shadow: 0 20px 50px rgba(27, 58, 75, 0.08);
+  }
+  @media (min-width: 760px) {
+    .opinie-box {
+      @apply p-8;
+    }
+  }
+  .opinie-box .section-head {
+    @apply mb-6;
+  }
+  .opinie-box .opinie-grid {
+    @apply grid-cols-1 gap-4;
+  }
+  .opinie-box .opinia-card {
+    @apply p-5;
+  }
+  .opinie-box .opinia-empty {
+    @apply px-5 py-6 text-left;
+  }
+  .opinie-box .opinia-empty p {
+    @apply mx-0;
+  }
+  .opinie-box-external {
+    @apply mt-8 border-t border-line pt-6;
+  }
+  .opinie-box-external h3 {
+    @apply text-[1.05rem];
+  }
+  .opinie-box-external p {
+    @apply mb-0 mt-2 text-[0.9rem] text-text-muted;
+  }
+  .opinie-grid {
+    @apply m-0 grid list-none grid-cols-3 gap-6 p-0;
+  }
+  .opinia-card {
+    @apply flex h-full flex-col rounded-[20px] border border-line bg-bg-card p-6;
+    box-shadow: 0 12px 30px rgba(27, 58, 75, 0.05);
+  }
+  .opinia-stars {
+    @apply m-0 text-[1.15rem] leading-none tracking-[0.12em];
+    color: #b7791f;
+  }
+  .opinia-card blockquote {
+    @apply m-0 flex-1;
+  }
+  .opinia-card blockquote p {
+    @apply mb-0 mt-3 text-[0.95rem] leading-[1.65];
+  }
+  .opinia-author {
+    @apply mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.85rem] text-text-muted;
+  }
+  .opinia-author strong {
+    @apply text-text-primary;
+  }
+  .opinia-empty {
+    @apply rounded-[20px] border border-dashed border-accent-soft bg-bg-soft px-8 py-10 text-center text-text-muted;
+  }
+  .opinia-empty p {
+    @apply m-0 mx-auto max-w-[560px];
+  }
+  .opinie-meta {
+    @apply mt-8 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2;
+  }
+  .opinie-summary {
+    @apply m-0 font-display text-[0.95rem] font-semibold text-accent-strong;
+  }
+  .opinie-note {
+    @apply m-0 text-[0.85rem] text-text-muted;
+  }
+  .opinie-actions {
+    @apply mt-6 items-center;
+  }
+  .opinie-all-link {
+    @apply font-semibold text-accent-strong underline-offset-4 hover:underline;
+  }
+  .opinie-inline-link {
+    @apply font-semibold text-accent-strong underline-offset-4 hover:underline;
+  }
+  /* /opinie/ split: own opinions left, ZnanyLekarz right; stacked on mobile */
+  .opinie-split {
+    @apply grid grid-cols-2 gap-x-12 gap-y-14;
+    align-items: start;
+  }
+  .opinie-column-title {
+    @apply mb-5 text-[clamp(1.35rem,2.2vw,1.7rem)];
+  }
+  .opinie-column .opinie-grid {
+    @apply grid-cols-1;
+  }
+  .opinie-column-lead {
+    @apply mb-0 mt-3 text-text-muted;
+  }
+  @media (max-width: 900px) {
+    .opinie-split {
+      @apply grid-cols-1;
+    }
+  }
+  /* Official ZnanyLekarz embed (ADR 0040): reserve space for the „big”
+     widget card so the page does not jump while widget.js loads. The anchor
+     doubles as the no-JS fallback button. The card itself is ~210px tall
+     before „Pokaż opinie” expands it (widget.js then grows the iframe). */
+  .zl-widget-box {
+    @apply mt-5 flex min-h-[210px] justify-center overflow-hidden;
+  }
+  /* On /opinie/ the card itself is ~360px wide; keep the iframe to card
+     width instead of stretching the full content column. */
+  .opinie-column-external .zl-widget-box {
+    @apply mx-auto max-w-[420px];
+  }
+  .zl-url {
+    @apply inline-flex items-center justify-center gap-2 self-start rounded-full border border-accent bg-accent px-[26px] py-[13px] text-[0.92rem] font-semibold text-white;
+  }
+  @media (max-width: 960px) {
+    .opinie-grid {
+      @apply grid-cols-2;
+    }
+  }
+  @media (max-width: 620px) {
+    .opinie-grid {
+      @apply grid-cols-1;
+    }
+  }
+
+  /* OPINIE form */
+  .opinie-form-box {
+    @apply rounded-[20px] border border-line bg-bg-card p-6;
+    box-shadow: 0 20px 50px rgba(27, 58, 75, 0.08);
+  }
+  @media (min-width: 760px) {
+    .opinie-form-box {
+      @apply p-10;
+    }
+  }
+  .opinie-form {
+    @apply grid gap-6;
+  }
+  .form-row {
+    @apply grid gap-6;
+  }
+  @media (min-width: 700px) {
+    .form-row {
+      @apply grid-cols-2;
+    }
+  }
+  .form-field {
+    @apply m-0 grid content-start gap-2 border-0 p-0;
+  }
+  .form-field label,
+  .form-field legend {
+    @apply font-display text-[0.92rem] font-semibold text-text-primary;
+  }
+  .form-field input[type='text'],
+  .form-field input[type='email'],
+  .form-field textarea {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-[0.95rem] text-text-primary;
+  }
+  .form-field textarea {
+    @apply resize-y leading-[1.6];
+  }
+  .form-hint {
+    @apply m-0 text-[0.82rem] text-text-muted;
+  }
+  .rating-inputs {
+    @apply flex items-center gap-1.5;
+  }
+  .rating-option {
+    @apply relative inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center;
+  }
+  .rating-option input {
+    @apply absolute inset-0 h-full w-full cursor-pointer opacity-0;
+  }
+  .rating-star {
+    @apply text-[1.7rem] leading-none text-text-muted transition-colors;
+  }
+  .rating-option:hover .rating-star,
+  .rating-option:focus-within .rating-star {
+    color: #b7791f;
+  }
+  .rating-option input:checked + .rating-star {
+    color: #b7791f;
+  }
+  .rating-sr-text {
+    @apply absolute h-px w-px overflow-hidden whitespace-nowrap;
+    clip-path: inset(50%);
+  }
+  .form-consents {
+    @apply grid gap-3.5;
+  }
+  .consent {
+    @apply flex cursor-pointer items-start gap-3 text-[0.9rem] leading-[1.6] text-text-muted;
+  }
+  .consent input {
+    @apply mt-1 h-4 w-4 shrink-0 accent-[#3a7d71];
+  }
+  .consent a {
+    @apply font-semibold text-accent-strong underline-offset-4 hover:underline;
+  }
+  .hp-field {
+    /* Honeypot: removed from layout and tab order, invisible to people. */
+    @apply absolute -left-[9999px] top-auto h-px w-px overflow-hidden;
+  }
+  .form-status {
+    @apply m-0 rounded-xl border border-accent-soft bg-bg-soft px-4 py-3 text-[0.9rem] text-text-primary;
+  }
+  .form-status-error {
+    @apply border-[#c0392b] text-[#922b21];
+  }
+
+  /* Legal pages (Polityka prywatności / Regulamin opinii) */
+  .legal-content {
+    @apply max-w-[760px] text-[0.98rem] leading-[1.75] text-text-primary;
+  }
+  .legal-content h2 {
+    @apply mb-3 mt-10 text-[1.35rem];
+  }
+  .legal-content p {
+    @apply mt-3 text-text-muted;
+  }
+  .legal-content ul {
+    @apply mt-3 list-disc space-y-2 pl-6 text-text-muted;
+  }
+  .legal-content a {
+    @apply font-semibold text-accent-strong underline-offset-4 hover:underline;
+  }
+  .legal-content strong {
+    @apply text-text-primary;
+  }
+
   .site-footer {
     @apply border-t border-line px-6 py-8 text-center text-[0.8rem] text-text-muted;
     background: #eef5f3;
+  }
+
+  .site-footer-legal {
+    @apply mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5;
+  }
+  .site-footer-legal a {
+    @apply font-semibold text-accent-strong;
   }
 
   .site-footer-meta {

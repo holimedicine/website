@@ -1,0 +1,28 @@
+---
+// Official ZnanyLekarz embed (generated for Donat Cupiał's profile in the
+// ZnanyLekarz panel: type "big", opinions on). The anchor is the no-JS
+// fallback; widget.js replaces it with the live rating/opinions card.
+// Keep the snippet verbatim — `is:inline` stops Astro from bundling it.
+// Gotcha: widget.js sends document.location.href as `referer`, and
+// widgets.znanylekarz.pl answers 403 for IP-literal referers
+// (http://127.0.0.1:…) while localhost and the production domain work —
+// preview locally via http://localhost:4324, not 127.0.0.1. See ADR 0040.
+---
+
+<div class="zl-widget-box">
+  <a
+    id="zl-url"
+    class="zl-url"
+    href="https://www.znanylekarz.pl/profil/donat-cupial"
+    rel="nofollow"
+    data-zlw-doctor="donat-cupial"
+    data-zlw-type="big"
+    data-zlw-opinion="true"
+    data-zlw-hide-branding="true"
+    data-zlw-saas-only="true"
+    data-zlw-a11y-title="Widget umówienia wizyty lekarskiej">Umów wizytę</a
+  >
+  <script is:inline>
+    !function($_x,_s,id){var js,fjs=$_x.getElementsByTagName(_s)[0];if(!$_x.getElementById(id)){js=$_x.createElement(_s);js.id=id;js.src="//platform.docplanner.com/js/widget.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","zl-widget-s");
+  </script>
+</div>

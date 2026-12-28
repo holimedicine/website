@@ -10,6 +10,7 @@ import {
 import { kategoriePrzepisow, przepisy } from './przepisy';
 import { produkty, produktyPage, sekcjeProduktow } from './produkty';
 import { professions, wspolpraca } from './wspolpraca';
+import { opinie, opiniePage } from './opinie';
 
 export const singletons = {
   about,
@@ -19,6 +20,7 @@ export const singletons = {
   wspolpraca,
   produktyPage,
   bazaWiedzyPage,
+  opiniePage,
 };
 
 export const collections = {
@@ -32,6 +34,7 @@ export const collections = {
   professions,
   sekcjeBazyWiedzy,
   tematyBazyWiedzy,
+  opinie,
 };
 
 export { navigation } from './navigation';

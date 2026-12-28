@@ -18,6 +18,9 @@ yarn-error.log*
 pnpm-debug.log*
 
 
+# local opinion-form submissions awaiting moderation (astro dev only, ADR 0040)
+.opinie-pending/
+
 # environment variables
 .env
 .env.production

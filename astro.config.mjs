@@ -1,4 +1,6 @@
 // @ts-check
+import fs from 'node:fs/promises';
+import path from 'node:path';
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
@@ -277,6 +279,104 @@ const keystaticDevHost = {
   },
 };
 
+/**
+ * Dev-only local queue for opinion-form submissions (ADR 0040).
+ *
+ * The production site is static (GitHub Pages), so the /opinie/ form cannot post
+ * anywhere there yet. While running `astro dev` this middleware accepts
+ * POST /api/opinie/, validates the payload, and writes the submission to
+ * `.opinie-pending/<timestamp>.json` (gitignored) for manual moderation:
+ * an accepted opinion becomes a `src/content/opinie/*.json` entry in Keystatic.
+ * In production the form posts to PUBLIC_OPINIE_ENDPOINT_URL (e.g. a Cloudflare
+ * Worker) when configured, or falls back to the visitor's mail client.
+ */
+const opinieLocalIntegration = {
+  name: 'opinie-local-queue',
+  hooks: {
+    /** @param {{ server: import('vite').ViteDevServer }} ctx */
+    'astro:server:setup': ({ server }) => {
+      server.middlewares.use(async (req, res, next) => {
+        const url = new URL(req.url ?? '/', 'http://localhost');
+        if (req.method !== 'POST' || !['/api/opinie', '/api/opinie/'].includes(url.pathname)) {
+          next();
+          return;
+        }
+
+        const send = (/** @type {number} */ status, /** @type {unknown} */ payload) => {
+          res.statusCode = status;
+          res.setHeader('content-type', 'application/json; charset=utf-8');
+          res.end(JSON.stringify(payload));
+        };
+
+        let data;
+        try {
+          data = JSON.parse((await readRequestBody(req)).toString('utf8'));
+        } catch {
+          send(400, { ok: false, error: 'Nieprawidłowe dane formularza.' });
+          return;
+        }
+
+        const fields = {
+          firstName: String(data?.firstName ?? '').trim(),
+          lastName: String(data?.lastName ?? '').trim(),
+          email: String(data?.email ?? '').trim().toLowerCase(),
+          rating: Number(data?.rating ?? 0),
+          body: String(data?.body ?? '').trim(),
+          usedService: data?.usedService === true,
+          acceptTerms: data?.acceptTerms === true,
+          consentRodo: data?.consentRodo === true,
+          company: String(data?.company ?? ''),
+        };
+
+        const valid =
+          fields.company === '' &&
+          fields.firstName.length >= 1 &&
+          fields.firstName.length <= 60 &&
+          fields.lastName.length >= 1 &&
+          fields.lastName.length <= 60 &&
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email) &&
+          fields.email.length <= 120 &&
+          Number.isInteger(fields.rating) &&
+          fields.rating >= 1 &&
+          fields.rating <= 5 &&
+          fields.body.length >= 1 &&
+          fields.body.length <= 1000 &&
+          fields.usedService &&
+          fields.acceptTerms &&
+          fields.consentRodo;
+
+        if (!valid) {
+          send(400, { ok: false, error: 'Nieprawidłowe lub niekompletne zgłoszenie.' });
+          return;
+        }
+
+        const now = new Date();
+        const pending = {
+          authorDisplay: `${fields.firstName} ${fields.lastName.charAt(0).toUpperCase()}.`,
+          firstName: fields.firstName,
+          lastName: fields.lastName,
+          email: fields.email,
+          rating: fields.rating,
+          body: fields.body,
+          submittedAt: now.toISOString(),
+        };
+
+        try {
+          const dir = path.join(process.cwd(), '.opinie-pending');
+          await fs.mkdir(dir, { recursive: true });
+          const fileName = `${now.toISOString().replace(/[:.]/g, '-')}.json`;
+          await fs.writeFile(path.join(dir, fileName), JSON.stringify(pending, null, 2) + '\n');
+          console.log(`[opinie] zgłoszenie zapisane lokalnie: .opinie-pending/${fileName}`);
+          send(201, { ok: true });
+        } catch (error) {
+          console.error('[opinie] nie udało się zapisać zgłoszenia', error);
+          send(500, { ok: false, error: 'Nie udało się zapisać zgłoszenia.' });
+        }
+      });
+    },
+  },
+};
+
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
   site: 'https://holimedicine.eu',
@@ -304,6 +404,7 @@ export default defineConfig({
     ...(keystaticEnabled
       ? [keystatic(), keystaticGithubProxyIntegration]
       : []),
+    opinieLocalIntegration,
   ],
   vite: {
     // `astro build` and `astro dev` must not share a dependency cache: the

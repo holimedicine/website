@@ -1,0 +1,96 @@
+---
+import { getEntry } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { withBase } from '../utils/url';
+
+const contactEntry = await getEntry('contact', 'index');
+if (!contactEntry) throw new Error('Brak treści strony Kontakt w CMS.');
+const contact = contactEntry.data;
+const administrator = contact.companyName || 'Natalia i Donat Cupiał';
+---
+
+<SiteLayout
+  title="Regulamin opinii — Holimedicine"
+  description="Regulamin opinii pacjentów na stronie holimedicine.eu: kto może dodać opinię, jak przebiega moderacja i kiedy opinia może zostać usunięta."
+>
+  <PageHeader eyebrow="Dokumenty" title="Regulamin opinii" compact />
+
+  <section class="section site-container page-body-tight">
+    <div class="legal-content">
+      <p>
+        Regulamin określa zasady dodawania i publikowania opinii o działalności {administrator}
+        w serwisie holimedicine.eu, na stronie <a href={withBase('/opinie/')}>/opinie/</a>.
+      </p>
+
+      <h2>1. Kto może dodać opinię</h2>
+      <ul>
+        <li>Opinię może dodać osoba, która korzystała z usług gabinetu.</li>
+        <li>
+          Dodając opinię oświadczasz, że opisane doświadczenia są prawdziwe i dotyczą usług
+          świadczonych przez gabinet.
+        </li>
+        <li>Jeden autor może dodać jedną opinię dotyczącą tej samej wizyty.</li>
+      </ul>
+
+      <h2>2. Formularz i zgody</h2>
+      <p>
+        Aby wysłać opinię, podaj imię, nazwisko i adres e-mail, oceń wizytę w skali 1–5 i wpisz
+        treść opinii (maks. 1000 znaków). Wymagane jest także: oświadczenie o skorzystaniu z usług,
+        akceptacja niniejszego Regulaminu oraz zgoda na przetwarzanie danych i publikację opinii.
+        Szczegóły przetwarzania danych opisuje{' '}
+        <a href={withBase('/polityka-prywatnosci/')}>Polityka prywatności</a>. Publicznie
+        wyświetlamy tylko imię i inicjał nazwiska (np. „Anna K.”). Osoby niepełnoletnie mogą
+        dodać opinię wyłącznie za zgodą opiekuna prawnego.
+      </p>
+
+      <h2>3. Moderacja przed publikacją</h2>
+      <p>
+        Opinie nie są publikowane automatycznie. Każde zgłoszenie jest najpierw sprawdzane przez
+        gabinet (zwykle w ciągu kilku dni roboczych). Weryfikacja obejmuje m.in. kompletność
+        formularza i zgodny z prawem charakter treści; prosimy o cierpliwość.
+      </p>
+
+      <h2>4. Zasady równego traktowania opinii</h2>
+      <p>
+        Publikujemy wszystkie opinie, które przejdą moderację — pozytywne i negatywne — w
+        kolejności chronologicznej, bez wyróżniania i ukrywania żadnej grupy. Średnia ocen
+        widoczna na stronie jest liczona ze wszystkich opublikowanych opinii z naszej strony;
+        oceny pochodzące z zewnętrznych portali (np. ZnanyLekarz) są prezentowane odrębnie i
+        nigdy nie są łączone z ocenami z naszej strony.
+      </p>
+
+      <h2>5. Kiedy opinia może nie zostać opublikowana lub zostać usunięta</h2>
+      <p>Opinię odrzucamy albo usuwamy, gdy:</p>
+      <ul>
+        <li>narusza prawo, w tym zniesławia osoby lub instytucje albo wzywa do nienawiści;</li>
+        <li>zawiera wulgaryzmy, treści reklamowe lub spam, w tym próby promowania innych podmiotów;</li>
+        <li>ujawnia dane osobowe innych osób (np. nazwiska pacjentów, pracowników, rodziny);</li>
+        <li>zawiera dane zdrowotne — swoje lub innych osób (diagnozy, wyniki badań, przebieg leczenia);</li>
+        <li>jest ewidentnie nieprawdziwa, w tym została dodana przez konkurencję lub osobę, która nie korzystała z naszych usług;</li>
+        <li>narusza niniejszy Regulamin albo nie zawiera wymaganych zgód.</li>
+      </ul>
+      <p>
+        Sama krytyka usług — nawet ostra — nie jest powodem odrzucenia opinii. Możemy jedynie
+        dokonać drobnej redakcji (np. usunąć wulgaryzm albo dane wrażliwe), zachowując sens
+        wypowiedzi.
+      </p>
+
+      <h2>6. Usunięcie opinii na żądanie autora</h2>
+      <p>
+        Autor może w każdej chwili wycofać zgodę i zażądać usunięcia swojej opinii, pisząc na adres{' '}
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>. Opinię usuwamy bez zbędnej
+        zwłoki, a dane osobowe związane ze zgłoszeniem — zgodnie z{' '}
+        <a href={withBase('/polityka-prywatnosci/')}>Polityką prywatności</a>.
+      </p>
+
+      <h2>7. Postanowienia końcowe</h2>
+      <p>
+        Gabinet może zaktualizować Regulamin; zmiany nie dotyczą opinii już opublikowanych,
+        chyba że wymaga tego prawo. W sprawach nieuregulowanych stosuje się{' '}
+        <a href={withBase('/polityka-prywatnosci/')}>Politykę prywatności</a> i przepisy prawa
+        polskiego.
+      </p>
+    </div>
+  </section>
+</SiteLayout>

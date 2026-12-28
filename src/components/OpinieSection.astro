@@ -1,0 +1,158 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ZnanyLekarzWidget from './ZnanyLekarzWidget.astro';
+import { withBase } from '../utils/url';
+import { averageRating, formatOpiniaDate, type Opinia } from '../utils/opinie';
+
+interface Props {
+  page: CollectionEntry<'opiniePage'>['data'];
+  opinie: Opinia[];
+  /**
+   * `teaser`: homepage box in the left column under „Zakres opieki”, beside Kontakt.
+   * `full`: /opinie/ — two columns (own opinions | ZnanyLekarz), stacked on mobile.
+   */
+  variant?: 'teaser' | 'full';
+}
+
+const { page, opinie, variant = 'teaser' } = Astro.props;
+const isTeaser = variant === 'teaser';
+const visible = isTeaser ? opinie.slice(0, 3) : opinie;
+const average = averageRating(opinie);
+const stars = (rating: number) => '★'.repeat(rating) + '☆'.repeat(5 - rating);
+const Wrapper = isTeaser ? 'div' : 'section';
+---
+
+<Wrapper
+  class:list={[isTeaser ? 'opinie-box reveal' : 'section wide-container']}
+  id="opinie"
+>
+  {
+    isTeaser && (
+      <div class="section-head">
+        <p class="eyebrow">{page.eyebrow}</p>
+        <h2>{page.heading}</h2>
+        {page.lead && <p>{page.lead}</p>}
+      </div>
+    )
+  }
+
+  {
+    isTeaser ? (
+      <>
+        {visible.length > 0 ? (
+          <ul class="opinie-grid">
+            {visible.map((opinia) => (
+              <li>
+                <article class="opinia-card">
+                  <p class="opinia-stars" role="img" aria-label={`Ocena: ${opinia.rating}/5`}>
+                    <span aria-hidden="true">{stars(opinia.rating)}</span>
+                  </p>
+                  <blockquote>
+                    <p>{opinia.body}</p>
+                  </blockquote>
+                  <p class="opinia-author">
+                    <strong>{opinia.authorDisplay}</strong>
+                    <time datetime={opinia.date}>{formatOpiniaDate(opinia.date)}</time>
+                  </p>
+                </article>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="opinia-empty">
+            <p>{page.emptyText}</p>
+          </div>
+        )}
+
+        <div class="opinie-meta">
+          {average && (
+            <p class="opinie-summary">
+              Opinie na naszej stronie: {opinie.length}{' '}
+              {opinie.length === 1 ? 'opinia' : opinie.length < 5 ? 'opinie' : 'opinii'}, średnia{' '}
+              {average}/5
+            </p>
+          )}
+          <p class="opinie-note">{page.moderationNote}</p>
+        </div>
+
+        <div class="hero-actions opinie-actions">
+          <a class="btn-primary" href={withBase('/opinie/#dodaj-opinie')}>
+            {page.addReviewLabel}
+          </a>
+          {opinie.length > 3 && (
+            <a class="opinie-all-link" href={withBase('/opinie/')}>
+              {page.allReviewsLabel} →
+            </a>
+          )}
+        </div>
+
+        <div class="opinie-box-external">
+          <h3>{page.externalHeading}</h3>
+          <p>{page.externalLead}</p>
+          {page.externalUrl ? (
+            <ZnanyLekarzWidget />
+          ) : (
+            <p class="opinie-note">Lub zostaw opinię na ZnanyLekarz.pl.</p>
+          )}
+        </div>
+      </>
+    ) : (
+      <div class="opinie-split">
+        <div class="opinie-column opinie-column-own reveal">
+          <h2 class="opinie-column-title">{page.ownHeading}</h2>
+          {visible.length > 0 ? (
+            <ul class="opinie-grid">
+              {visible.map((opinia) => (
+                <li>
+                  <article class="opinia-card">
+                    <p class="opinia-stars" role="img" aria-label={`Ocena: ${opinia.rating}/5`}>
+                      <span aria-hidden="true">{stars(opinia.rating)}</span>
+                    </p>
+                    <blockquote>
+                      <p>{opinia.body}</p>
+                    </blockquote>
+                    <p class="opinia-author">
+                      <strong>{opinia.authorDisplay}</strong>
+                      <time datetime={opinia.date}>{formatOpiniaDate(opinia.date)}</time>
+                    </p>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div class="opinia-empty">
+              <p>{page.emptyText}</p>
+            </div>
+          )}
+
+          <div class="opinie-meta">
+            {average && (
+              <p class="opinie-summary">
+                Opinie na naszej stronie: {opinie.length}{' '}
+                {opinie.length === 1 ? 'opinia' : opinie.length < 5 ? 'opinie' : 'opinii'}, średnia{' '}
+                {average}/5
+              </p>
+            )}
+            <p class="opinie-note">{page.moderationNote}</p>
+          </div>
+
+          <div class="hero-actions opinie-actions">
+            <a class="btn-primary" href={withBase('/opinie/#dodaj-opinie')}>
+              {page.addReviewLabel}
+            </a>
+          </div>
+        </div>
+
+        <div class="opinie-column opinie-column-external reveal">
+          <h2 class="opinie-column-title">{page.externalHeading}</h2>
+          <p class="opinie-column-lead">{page.externalLead}</p>
+          {page.externalUrl ? (
+            <ZnanyLekarzWidget />
+          ) : (
+            <p class="opinie-note">Lub zostaw opinię na ZnanyLekarz.pl.</p>
+          )}
+        </div>
+      </div>
+    )
+  }
+</Wrapper>
