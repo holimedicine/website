@@ -7,19 +7,19 @@
   "pricingItems": [
     {
       "name": "Konsultacja pierwszorazowa bez terapii manualnej",
-      "price": "200 zł"
-    },
-    {
-      "name": "Konsultacja pierwszorazowa z Terapią Manualną    ",
       "price": "220 zł"
     },
     {
+      "name": "Konsultacja pierwszorazowa z Terapią Manualną    ",
+      "price": "250 zł"
+    },
+    {
       "name": "Konsultacja (kolejna wizyta) ",
-      "price": "170 zł"
+      "price": "180 zł"
     },
     {
       "name": " Konsultacja z Terapią Manualną   (kolejna wizyta) ",
-      "price": "190 zł"
+      "price": "200 zł"
     },
     {
       "name": "Wizyta domowa z terapią manualną",
